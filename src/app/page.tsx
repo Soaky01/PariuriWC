@@ -53,18 +53,21 @@ export default async function HomePage() {
             × Ciucu · {finishedCount}/72 meciuri jucate
           </p>
         </div>
-        <div className="flex items-center gap-5">
+        <div className="flex items-start gap-6">
           {leader && (
             <HeroStat
+              tone="lider"
+              label="Primul"
               emoji="🦁"
               name={leader.player.name}
               points={leader.points}
               href={`/jucator/${leader.player.slug}`}
-              accent
             />
           )}
           {penguin && penguin.player.slug !== leader?.player.slug && (
             <HeroStat
+              tone="ultim"
+              label="Ultimul"
               emoji="🐧"
               name={penguin.player.name}
               points={penguin.points}
@@ -181,27 +184,34 @@ function HeroStat({
   name,
   points,
   href,
-  accent,
+  label,
+  tone,
 }: {
   emoji: string;
   name: string;
   points: number;
   href: string;
-  accent?: boolean;
+  label: string;
+  tone: "lider" | "ultim";
 }) {
+  const labelColor = tone === "lider" ? "text-amber" : "text-penguin";
+  const pointsColor = tone === "lider" ? "text-lime" : "text-ink-faint";
   return (
-    <Link href={href} className="group flex items-center gap-2">
-      <span className="text-2xl" aria-hidden>
-        {emoji}
+    <Link href={href} className="group block text-left">
+      <span
+        className={`mb-1 block font-mono text-[9px] font-bold uppercase tracking-[0.18em] ${labelColor}`}
+      >
+        {label}
       </span>
-      <span className="leading-tight">
-        <span className="block font-display text-lg font-extrabold uppercase tracking-tight group-hover:text-lime">
-          {name}
+      <span className="flex items-center gap-2">
+        <span className="text-2xl" aria-hidden>
+          {emoji}
         </span>
-        <span
-          className={`block font-mono text-xs ${accent ? "text-lime" : "text-ink-faint"}`}
-        >
-          {points} p
+        <span className="leading-tight">
+          <span className="block font-display text-lg font-extrabold uppercase tracking-tight group-hover:text-lime">
+            {name}
+          </span>
+          <span className={`block font-mono text-xs ${pointsColor}`}>{points} p</span>
         </span>
       </span>
     </Link>

@@ -45,9 +45,9 @@ export function FeaturedMatch({
         </p>
 
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-6">
-          <TeamSide name={match.home} align="right" />
+          <TeamSide name={match.home} align="right" tone="home" />
           <Scoreline home={match.home_goals} away={match.away_goals} status={match.status} />
-          <TeamSide name={match.away} align="left" />
+          <TeamSide name={match.away} align="left" tone="away" />
         </div>
 
         {finished && match.outcome && (
@@ -85,7 +85,15 @@ export function FeaturedMatch({
   );
 }
 
-function TeamSide({ name, align }: { name: string; align: "left" | "right" }) {
+function TeamSide({
+  name,
+  align,
+  tone,
+}: {
+  name: string;
+  align: "left" | "right";
+  tone: "home" | "away";
+}) {
   return (
     <div
       className={`flex min-w-0 flex-col gap-1 ${
@@ -95,7 +103,11 @@ function TeamSide({ name, align }: { name: string; align: "left" | "right" }) {
       <span className="text-3xl leading-none sm:text-4xl" aria-hidden>
         {flag(name)}
       </span>
-      <span className="font-display text-xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-2xl">
+      <span
+        className={`font-display text-xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-2xl ${
+          tone === "home" ? "text-lime" : "text-amber"
+        }`}
+      >
         {name}
       </span>
     </div>

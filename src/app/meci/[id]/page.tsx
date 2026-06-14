@@ -72,13 +72,13 @@ export default async function MatchPage({
           </div>
 
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6">
-            <Team name={match.home} align="right" />
+            <Team name={match.home} align="right" tone="home" />
             <Scoreline
               home={match.home_goals}
               away={match.away_goals}
               status={match.status}
             />
-            <Team name={match.away} align="left" />
+            <Team name={match.away} align="left" tone="away" />
           </div>
 
           {finished && match.outcome && (
@@ -114,7 +114,15 @@ export default async function MatchPage({
   );
 }
 
-function Team({ name, align }: { name: string; align: "left" | "right" }) {
+function Team({
+  name,
+  align,
+  tone,
+}: {
+  name: string;
+  align: "left" | "right";
+  tone: "home" | "away";
+}) {
   return (
     <div
       className={cn(
@@ -125,7 +133,12 @@ function Team({ name, align }: { name: string; align: "left" | "right" }) {
       <span className="text-3xl leading-none sm:text-4xl" aria-hidden>
         {flag(name)}
       </span>
-      <span className="font-display text-xl font-bold uppercase leading-[0.95] tracking-tight sm:text-3xl">
+      <span
+        className={cn(
+          "font-display text-xl font-bold uppercase leading-[0.95] tracking-tight sm:text-3xl",
+          tone === "home" ? "text-lime" : "text-amber"
+        )}
+      >
         {name}
       </span>
     </div>
