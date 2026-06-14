@@ -1,5 +1,7 @@
-import { format, isToday, isTomorrow, isYesterday } from "date-fns";
-import { ro } from "date-fns/locale";
+// Everything is shown in Romanian local time, regardless of where the server
+// runs (Vercel runs in UTC). Kickoffs are stored with an explicit offset, so we
+// just re-present the instant in Europe/Bucharest.
+const TZ = "Europe/Bucharest";
 
 export function kickoffDate(iso: string | null): Date | null {
   if (!iso) return null;
@@ -9,34 +11,61 @@ export function kickoffDate(iso: string | null): Date | null {
 
 export function formatTime(iso: string | null): string {
   const d = kickoffDate(iso);
-  return d ? format(d, "HH:mm") : "--:--";
+  if (!d) return "--:--";
+  return new Intl.DateTimeFormat("ro-RO", {
+    timeZone: TZ,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(d);
 }
 
 export function formatDay(iso: string | null): string {
   const d = kickoffDate(iso);
   if (!d) return "";
-  return format(d, "EEE d MMM", { locale: ro });
+  return new Intl.DateTimeFormat("ro-RO", {
+    timeZone: TZ,
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  }).format(d);
 }
 
 export function formatDayLong(iso: string | null): string {
   const d = kickoffDate(iso);
   if (!d) return "";
-  return format(d, "EEEE, d MMMM", { locale: ro });
+  return new Intl.DateTimeFormat("ro-RO", {
+    timeZone: TZ,
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(d);
+}
+
+/** Romania-local calendar day key (yyyy-MM-dd) for bucketing & comparisons. */
+function bucharestKey(d: Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(d);
+}
+
+export function dayKey(iso: string | null): string {
+  const d = kickoffDate(iso);
+  return d ? bucharestKey(d) : "tbd";
 }
 
 export function relativeDay(iso: string | null): string | null {
   const d = kickoffDate(iso);
   if (!d) return null;
-  if (isToday(d)) return "Azi";
-  if (isTomorrow(d)) return "Mâine";
-  if (isYesterday(d)) return "Ieri";
+  const now = new Date();
+  const key = bucharestKey(d);
+  if (key === bucharestKey(now)) return "Azi";
+  if (key === bucharestKey(new Date(now.getTime() + 86_400_000))) return "Mâine";
+  if (key === bucharestKey(new Date(now.getTime() - 86_400_000))) return "Ieri";
   return null;
-}
-
-/** Group key (yyyy-MM-dd) for bucketing matches by day. */
-export function dayKey(iso: string | null): string {
-  const d = kickoffDate(iso);
-  return d ? format(d, "yyyy-MM-dd") : "tbd";
 }
 
 export function percent(n: number): string {
