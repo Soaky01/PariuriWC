@@ -1,0 +1,179 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { cn } from "@/lib/utils/cn";
+import { getMatches, getPicks, getPlayers } from "@/lib/dal/data";
+import { computeStandings, TIER_META } from "@/lib/dal/standings";
+import { contrarianScore, playerBySlug, playerTimeline } from "@/lib/dal/insights";
+import { Panel, SectionHeading } from "@/components/ui/panel";
+import { PickPill } from "@/components/ui/pick";
+import { flag } from "@/lib/utils/teams";
+import { formatDay, formatTime, percent } from "@/lib/utils/format";
+
+export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const player = playerBySlug(await getPlayers(), slug);
+  return { title: player ? `${player.name} — CM 2026 × Ciucu` : "Jucător" };
+}
+
+export async function generateStaticParams() {
+  const players = await getPlayers();
+  return players.map((p) => ({ slug: p.slug }));
+}
+
+export default async function PlayerPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const [players, matches, picks] = await Promise.all([
+    getPlayers(),
+    getMatches(),
+    getPicks(),
+  ]);
+  const player = playerBySlug(players, slug);
+  if (!player) notFound();
+
+  const standings = computeStandings(players, matches, picks);
+  const me = standings.find((s) => s.player.slug === slug)!;
+  const ai = standings.find((s) => s.player.is_ai);
+  const tier = TIER_META[me.tier];
+  const contrarian = contrarianScore(slug, matches, picks);
+  const timeline = playerTimeline(slug, matches, picks);
+  const vsAiDiff = ai && !player.is_ai ? me.points - ai.points : null;
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      <Link
+        href="/clasament"
+        className="font-mono text-xs uppercase tracking-wider text-ink-dim hover:text-lime"
+      >
+        ← Clasament
+      </Link>
+
+      {/* hero */}
+      <Panel className="relative mt-4 overflow-hidden p-6 sm:p-8">
+        <div className="chalk-grid pointer-events-none absolute inset-0 opacity-25" />
+        <div className="relative">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-4xl" aria-hidden>
+              {tier.emoji}
+            </span>
+            <h1 className="font-display text-5xl font-black uppercase leading-[0.85] tracking-tight sm:text-7xl">
+              {player.name}
+            </h1>
+            {player.is_ai && (
+              <span className="border border-amber/50 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber">
+                Robot
+              </span>
+            )}
+          </div>
+          <p className="mt-2 font-mono text-sm uppercase tracking-wider text-ink-dim">
+            Locul {me.rank} ·{" "}
+            <span style={{ color: tier.color }}>{tier.label}</span>
+          </p>
+
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <BigStat value={me.points} label="puncte" accent />
+            <BigStat value={me.played ? percent(me.accuracy) : "—"} label="acuratețe" />
+            <BigStat value={me.bestStreak} label="cea mai bună serie" />
+            <BigStat value={contrarian} label="ponturi contrarianiste" />
+          </div>
+
+          {vsAiDiff !== null && (
+            <p className="mt-6 border-t border-line pt-4 font-sans text-base text-ink-dim">
+              Față de AI:{" "}
+              {vsAiDiff > 0 ? (
+                <span className="font-mono font-bold text-lime">
+                  +{vsAiDiff} — îl bați 🦁
+                </span>
+              ) : vsAiDiff < 0 ? (
+                <span className="font-mono font-bold text-red">
+                  {vsAiDiff} — robotul e în față
+                </span>
+              ) : (
+                <span className="font-mono font-bold text-amber">la egalitate</span>
+              )}
+            </p>
+          )}
+        </div>
+      </Panel>
+
+      {/* timeline */}
+      <SectionHeading className="mt-10" kicker="Istoric" title="Toate pronosticurile" />
+      <div className="mt-5 divide-y divide-line border border-line-strong bg-surface clip-notch">
+        {timeline.map(({ match, pick, correct }) => {
+          const state =
+            correct === null
+              ? pick
+                ? "neutral"
+                : "pending"
+              : correct
+                ? "correct"
+                : "wrong";
+          return (
+            <Link
+              key={match.id}
+              href={`/meci/${match.id}`}
+              className={cn(
+                "flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-surface-2 sm:px-4",
+                correct === true && "bg-lime/[0.05]"
+              )}
+            >
+              <span className="hidden w-24 shrink-0 font-mono text-[11px] uppercase tracking-wider text-ink-faint sm:block">
+                {formatDay(match.kickoff_at)}
+                <br />
+                {formatTime(match.kickoff_at)}
+              </span>
+              <span className="flex min-w-0 flex-1 items-center gap-2 font-display text-lg font-bold uppercase tracking-tight">
+                <span aria-hidden>{flag(match.home)}</span>
+                <span className="truncate">{match.home}</span>
+                <span className="px-1 font-mono text-sm text-ink-faint">
+                  {match.status === "finished"
+                    ? `${match.home_goals}-${match.away_goals}`
+                    : "v"}
+                </span>
+                <span className="truncate text-ink-dim">{match.away}</span>
+                <span aria-hidden>{flag(match.away)}</span>
+              </span>
+              <PickPill pick={pick} state={state} size="sm" />
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function BigStat({
+  value,
+  label,
+  accent,
+}: {
+  value: string | number;
+  label: string;
+  accent?: boolean;
+}) {
+  return (
+    <div className="border border-line bg-bg-2 p-3">
+      <p
+        className={cn(
+          "font-mono text-3xl font-bold leading-none tabular sm:text-4xl",
+          accent ? "text-lime" : "text-ink"
+        )}
+      >
+        {value}
+      </p>
+      <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+        {label}
+      </p>
+    </div>
+  );
+}

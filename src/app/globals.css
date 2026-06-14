@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * Cupa Mondială 2026 × Ciucu — liga de pronosticuri
+ * ------------------------------------------------------------------ */
+
+:root {
+  /* dark is the default theme — clean neutral slate */
+  --bg: #0e1116;
+  --bg-2: #131820;
+  --surface: #171d26;
+  --surface-2: #1e2530;
+  --ink: #e8edf3;
+  --ink-dim: #9aa5b3;
+  --ink-faint: #6a7380;
+  --line: #232b36;
+  --line-strong: #313b48;
+
+  --lime: #22c55e;      /* pitch green — primary accent */
+  --lime-deep: #16a34a;
+  --amber: #f5a623;     /* gold — leader */
+  --red: #ef4444;       /* live */
+  --penguin: #38bdf8;   /* last place */
+
+  --on-lime: #04210f;
+  --on-amber: #221500;
+
+  --shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.55);
+  --grain-opacity: 0.025;
+}
+
+html.light {
+  --bg: #f6f8fa;
+  --bg-2: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #f3f5f8;
+  --ink: #1a1f27;
+  --ink-dim: #57606a;
+  --ink-faint: #8c95a1;
+  --line: #e2e6ea;
+  --line-strong: #ccd3da;
+
+  --lime: #15803d;
+  --lime-deep: #166534;
+  --amber: #b45309;
+  --red: #dc2626;
+  --penguin: #0a6fa8;
+
+  --on-lime: #ffffff;
+  --on-amber: #ffffff;
+
+  --shadow: 3px 3px 0 0 rgba(26, 31, 39, 0.12);
+  --grain-opacity: 0;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-lime: var(--lime);
+  --color-lime-deep: var(--lime-deep);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-penguin: var(--penguin);
+  --color-on-lime: var(--on-lime);
+  --color-on-amber: var(--on-amber);
+
+  --font-display: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* film grain over everything — printed-paper tactility */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--on-lime);
+}
+
+/* ---- utilities ---------------------------------------------------- */
+
+/* notched ticket-stub corners (no lazy rounded buttons) */
+.clip-notch {
+  clip-path: polygon(
+    0 10px, 10px 0, calc(100% - 10px) 0, 100% 10px,
+    100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px)
+  );
+}
+.clip-tab {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.clip-chip {
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+/* hard printed-sticker shadow */
+.shadow-hard {
+  box-shadow: var(--shadow);
+}
+.shadow-hard-lime {
+  box-shadow: 4px 4px 0 0 var(--lime);
+}
+
+/* chalk-grid backdrop, like a tactics board */
+.chalk-grid {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* perforation strip (ticket tear) */
+.perf-x {
+  background-image: radial-gradient(circle, var(--bg) 3px, transparent 3.5px);
+  background-size: 14px 14px;
+  background-position: center;
+  background-repeat: repeat-x;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1.5px var(--ink);
+  color: transparent;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* marquee ticker */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.animate-marquee:hover { animation-play-state: paused; }
+
+/* live pulse */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.animate-live {
+  animation: live-pulse 1.2s ease-in-out infinite;
+}
+
+/* split-flap drop */
+@keyframes flap {
+  0% { transform: rotateX(-90deg); opacity: 0; }
+  100% { transform: rotateX(0); opacity: 1; }
+}
+.animate-flap {
+  animation: flap 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}

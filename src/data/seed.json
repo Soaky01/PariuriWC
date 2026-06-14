@@ -1,0 +1,6521 @@
+{
+  "players": [
+    {
+      "id": 1,
+      "name": "Ba$$yl",
+      "slug": "bassyl",
+      "is_ai": false,
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "name": "Gabi Danila",
+      "slug": "gabi-danila",
+      "is_ai": false,
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "name": "ADI",
+      "slug": "adi",
+      "is_ai": false,
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "name": "JULIA",
+      "slug": "julia",
+      "is_ai": false,
+      "sort_order": 4
+    },
+    {
+      "id": 5,
+      "name": "Tiberiu",
+      "slug": "tiberiu",
+      "is_ai": false,
+      "sort_order": 5
+    },
+    {
+      "id": 6,
+      "name": "Ovidiu",
+      "slug": "ovidiu",
+      "is_ai": false,
+      "sort_order": 6
+    },
+    {
+      "id": 7,
+      "name": "Bunicu'",
+      "slug": "bunicu",
+      "is_ai": false,
+      "sort_order": 7
+    },
+    {
+      "id": 8,
+      "name": "Darth Decebalus",
+      "slug": "darth-decebalus",
+      "is_ai": false,
+      "sort_order": 8
+    },
+    {
+      "id": 9,
+      "name": "Bogdan",
+      "slug": "bogdan",
+      "is_ai": false,
+      "sort_order": 9
+    },
+    {
+      "id": 10,
+      "name": "BRadu",
+      "slug": "bradu",
+      "is_ai": false,
+      "sort_order": 10
+    },
+    {
+      "id": 11,
+      "name": "Gabi Duru",
+      "slug": "gabi-duru",
+      "is_ai": false,
+      "sort_order": 11
+    },
+    {
+      "id": 12,
+      "name": "Dinu",
+      "slug": "dinu",
+      "is_ai": false,
+      "sort_order": 12
+    },
+    {
+      "id": 13,
+      "name": "Cici",
+      "slug": "cici",
+      "is_ai": false,
+      "sort_order": 13
+    },
+    {
+      "id": 14,
+      "name": "Ionescu",
+      "slug": "ionescu",
+      "is_ai": false,
+      "sort_order": 14
+    },
+    {
+      "id": 15,
+      "name": "AI",
+      "slug": "ai",
+      "is_ai": true,
+      "sort_order": 15
+    }
+  ],
+  "matches": [
+    {
+      "id": 1,
+      "kickoff_at": "2026-06-11T22:00:00+03:00",
+      "home": "Mexic",
+      "away": "Africa de Sud",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": 2,
+      "away_goals": 0,
+      "status": "finished",
+      "outcome": "1",
+      "result_source": null
+    },
+    {
+      "id": 2,
+      "kickoff_at": "2026-06-12T05:00:00+03:00",
+      "home": "Coreea de Sud",
+      "away": "Cehia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": 2,
+      "away_goals": 1,
+      "status": "finished",
+      "outcome": "1",
+      "result_source": null
+    },
+    {
+      "id": 3,
+      "kickoff_at": "2026-06-12T22:00:00+03:00",
+      "home": "Canada",
+      "away": "Bosnia si Hertegovina",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": 1,
+      "away_goals": 1,
+      "status": "finished",
+      "outcome": "X",
+      "result_source": null
+    },
+    {
+      "id": 4,
+      "kickoff_at": "2026-06-13T04:00:00+03:00",
+      "home": "SUA",
+      "away": "Paraguay",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": 4,
+      "away_goals": 1,
+      "status": "finished",
+      "outcome": "1",
+      "result_source": null
+    },
+    {
+      "id": 5,
+      "kickoff_at": "2026-06-13T22:00:00+03:00",
+      "home": "Qatar",
+      "away": "Elvetia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": 1,
+      "away_goals": 1,
+      "status": "finished",
+      "outcome": "X",
+      "result_source": null
+    },
+    {
+      "id": 6,
+      "kickoff_at": "2026-06-14T01:00:00+03:00",
+      "home": "Brazilia",
+      "away": "Maroc",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": 1,
+      "away_goals": 1,
+      "status": "finished",
+      "outcome": "X",
+      "result_source": null
+    },
+    {
+      "id": 7,
+      "kickoff_at": "2026-06-14T04:00:00+03:00",
+      "home": "Haiti",
+      "away": "Scotia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": 0,
+      "away_goals": 1,
+      "status": "finished",
+      "outcome": "2",
+      "result_source": null
+    },
+    {
+      "id": 8,
+      "kickoff_at": "2026-06-14T07:00:00+03:00",
+      "home": "Australia",
+      "away": "Turcia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": 2,
+      "away_goals": 0,
+      "status": "finished",
+      "outcome": "1",
+      "result_source": null
+    },
+    {
+      "id": 9,
+      "kickoff_at": "2026-06-14T20:00:00+03:00",
+      "home": "Germania",
+      "away": "Curacao",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 10,
+      "kickoff_at": "2026-06-14T23:00:00+03:00",
+      "home": "Olanda",
+      "away": "Japonia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 11,
+      "kickoff_at": "2026-06-15T02:00:00+03:00",
+      "home": "Coasta de Fildes",
+      "away": "Ecuador",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 12,
+      "kickoff_at": "2026-06-15T05:00:00+03:00",
+      "home": "Suedia",
+      "away": "Tunisia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 13,
+      "kickoff_at": "2026-06-15T19:00:00+03:00",
+      "home": "Spania",
+      "away": "Capul Verde",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 14,
+      "kickoff_at": "2026-06-15T22:00:00+03:00",
+      "home": "Belgia",
+      "away": "Egipt",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 15,
+      "kickoff_at": "2026-06-16T01:00:00+03:00",
+      "home": "Arabia Saudita",
+      "away": "Uruguay",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 16,
+      "kickoff_at": "2026-06-16T04:00:00+03:00",
+      "home": "Iran",
+      "away": "Noua Zeelanda",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 17,
+      "kickoff_at": "2026-06-16T22:00:00+03:00",
+      "home": "Franta",
+      "away": "Senegal",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 18,
+      "kickoff_at": "2026-06-17T01:00:00+03:00",
+      "home": "Irak",
+      "away": "Norvegia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 19,
+      "kickoff_at": "2026-06-17T04:00:00+03:00",
+      "home": "Argentina",
+      "away": "Algeria",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 20,
+      "kickoff_at": "2026-06-17T07:00:00+03:00",
+      "home": "Austria",
+      "away": "Iordania",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 21,
+      "kickoff_at": "2026-06-17T20:00:00+03:00",
+      "home": "Portugalia",
+      "away": "RD Congo",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 22,
+      "kickoff_at": "2026-06-17T23:00:00+03:00",
+      "home": "Anglia",
+      "away": "Croatia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 23,
+      "kickoff_at": "2026-06-18T02:00:00+03:00",
+      "home": "Ghana",
+      "away": "Panama",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 24,
+      "kickoff_at": "2026-06-18T05:00:00+03:00",
+      "home": "Uzbekistan",
+      "away": "Columbia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 25,
+      "kickoff_at": "2026-06-18T19:00:00+03:00",
+      "home": "Cehia",
+      "away": "Africa de Sud",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 26,
+      "kickoff_at": "2026-06-18T22:00:00+03:00",
+      "home": "Elvetia",
+      "away": "Bosnia si Hertegovina",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 27,
+      "kickoff_at": "2026-06-19T01:00:00+03:00",
+      "home": "Canada",
+      "away": "Qatar",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 28,
+      "kickoff_at": "2026-06-19T04:00:00+03:00",
+      "home": "Mexic",
+      "away": "Coreea de Sud",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 29,
+      "kickoff_at": "2026-06-19T22:00:00+03:00",
+      "home": "SUA",
+      "away": "Australia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 30,
+      "kickoff_at": "2026-06-20T01:00:00+03:00",
+      "home": "Scotia",
+      "away": "Maroc",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 31,
+      "kickoff_at": "2026-06-20T03:00:00+03:00",
+      "home": "Brazilia",
+      "away": "Haiti",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 32,
+      "kickoff_at": "2026-06-20T06:00:00+03:00",
+      "home": "Turcia",
+      "away": "Paraguay",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 33,
+      "kickoff_at": "2026-06-20T20:00:00+03:00",
+      "home": "Olanda",
+      "away": "Suedia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 34,
+      "kickoff_at": "2026-06-20T23:00:00+03:00",
+      "home": "Germania",
+      "away": "Coasta de Fildes",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 35,
+      "kickoff_at": "2026-06-21T03:00:00+03:00",
+      "home": "Ecuador",
+      "away": "Curacao",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 36,
+      "kickoff_at": "2026-06-21T07:00:00+03:00",
+      "home": "Tunisia",
+      "away": "Japonia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 37,
+      "kickoff_at": "2026-06-21T18:00:00+03:00",
+      "home": "Spania",
+      "away": "Arabia Saudita",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 38,
+      "kickoff_at": "2026-06-21T22:00:00+03:00",
+      "home": "Belgia",
+      "away": "Iran",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 39,
+      "kickoff_at": "2026-06-22T01:00:00+03:00",
+      "home": "Uruguay",
+      "away": "Capul Verde",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 40,
+      "kickoff_at": "2026-06-22T04:00:00+03:00",
+      "home": "Noua Zeelanda",
+      "away": "Egipt",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 41,
+      "kickoff_at": "2026-06-22T20:00:00+03:00",
+      "home": "Argentina",
+      "away": "Austria",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 42,
+      "kickoff_at": "2026-06-23T00:00:00+03:00",
+      "home": "Franta",
+      "away": "Irak",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 43,
+      "kickoff_at": "2026-06-23T03:00:00+03:00",
+      "home": "Norvegia",
+      "away": "Senegal",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 44,
+      "kickoff_at": "2026-06-23T06:00:00+03:00",
+      "home": "Iordania",
+      "away": "Algeria",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 45,
+      "kickoff_at": "2026-06-23T20:00:00+03:00",
+      "home": "Portugalia",
+      "away": "Uzbekistan",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 46,
+      "kickoff_at": "2026-06-23T23:00:00+03:00",
+      "home": "Anglia",
+      "away": "Ghana",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 47,
+      "kickoff_at": "2026-06-24T02:00:00+03:00",
+      "home": "Panama",
+      "away": "Croatia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 48,
+      "kickoff_at": "2026-06-24T05:00:00+03:00",
+      "home": "Columbia",
+      "away": "RD Congo",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 49,
+      "kickoff_at": "2026-06-24T22:00:00+03:00",
+      "home": "Elvetia",
+      "away": "Canada",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 50,
+      "kickoff_at": "2026-06-24T22:00:00+03:00",
+      "home": "Bosnia si Hertegovina",
+      "away": "Qatar",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 51,
+      "kickoff_at": "2026-06-25T01:00:00+03:00",
+      "home": "Scotia",
+      "away": "Brazilia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 52,
+      "kickoff_at": "2026-06-25T01:00:00+03:00",
+      "home": "Maroc",
+      "away": "Haiti",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 53,
+      "kickoff_at": "2026-06-25T04:00:00+03:00",
+      "home": "Cehia",
+      "away": "Mexic",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 54,
+      "kickoff_at": "2026-06-25T04:00:00+03:00",
+      "home": "Africa de Sud",
+      "away": "Coreea de Sud",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 55,
+      "kickoff_at": "2026-06-25T23:00:00+03:00",
+      "home": "Curacao",
+      "away": "Coasta de Fildes",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 56,
+      "kickoff_at": "2026-06-25T23:00:00+03:00",
+      "home": "Ecuador",
+      "away": "Germania",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 57,
+      "kickoff_at": "2026-06-26T02:00:00+03:00",
+      "home": "Japonia",
+      "away": "Suedia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 58,
+      "kickoff_at": "2026-06-26T02:00:00+03:00",
+      "home": "Tunisia",
+      "away": "Olanda",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 59,
+      "kickoff_at": "2026-06-26T05:00:00+03:00",
+      "home": "Turcia",
+      "away": "SUA",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 60,
+      "kickoff_at": "2026-06-26T05:00:00+03:00",
+      "home": "Paraguay",
+      "away": "Australia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 61,
+      "kickoff_at": "2026-06-26T22:00:00+03:00",
+      "home": "Norvegia",
+      "away": "Franta",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 62,
+      "kickoff_at": "2026-06-26T22:00:00+03:00",
+      "home": "Senegal",
+      "away": "Irak",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 63,
+      "kickoff_at": "2026-06-27T03:00:00+03:00",
+      "home": "Capul Verde",
+      "away": "Arabia Saudita",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 64,
+      "kickoff_at": "2026-06-27T03:00:00+03:00",
+      "home": "Uruguay",
+      "away": "Spania",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 65,
+      "kickoff_at": "2026-06-27T06:00:00+03:00",
+      "home": "Egipt",
+      "away": "Iran",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 66,
+      "kickoff_at": "2026-06-27T06:00:00+03:00",
+      "home": "Noua Zeelanda",
+      "away": "Belgia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 67,
+      "kickoff_at": "2026-06-28T00:00:00+03:00",
+      "home": "Panama",
+      "away": "Anglia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 68,
+      "kickoff_at": "2026-06-28T00:00:00+03:00",
+      "home": "Croatia",
+      "away": "Ghana",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 69,
+      "kickoff_at": "2026-06-28T02:30:00+03:00",
+      "home": "Columbia",
+      "away": "Portugalia",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 70,
+      "kickoff_at": "2026-06-28T02:30:00+03:00",
+      "home": "RD Congo",
+      "away": "Uzbekistan",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 71,
+      "kickoff_at": "2026-06-28T05:00:00+03:00",
+      "home": "Algeria",
+      "away": "Austria",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    },
+    {
+      "id": 72,
+      "kickoff_at": "2026-06-28T05:00:00+03:00",
+      "home": "Iordania",
+      "away": "Argentina",
+      "group_label": null,
+      "stage": "group",
+      "provider_fixture_id": null,
+      "home_goals": null,
+      "away_goals": null,
+      "status": "scheduled",
+      "outcome": null,
+      "result_source": null
+    }
+  ],
+  "picks": [
+    {
+      "match_id": 1,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 1,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "bassyl",
+      "pick": "X"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "ovidiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "darth-decebalus",
+      "pick": "X"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 2,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "bassyl",
+      "pick": "X"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "bradu",
+      "pick": "X"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 3,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "adi",
+      "pick": "X"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 4,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 5,
+      "player_slug": "ai",
+      "pick": "2"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "adi",
+      "pick": "X"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "bradu",
+      "pick": "X"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 6,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 7,
+      "player_slug": "ai",
+      "pick": "2"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "bradu",
+      "pick": "X"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "gabi-duru",
+      "pick": "X"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 8,
+      "player_slug": "ai",
+      "pick": "2"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 9,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "adi",
+      "pick": "X"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "bradu",
+      "pick": "X"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 10,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "ovidiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 11,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 12,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 13,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "bassyl",
+      "pick": "X"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 14,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "tiberiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 15,
+      "player_slug": "ai",
+      "pick": "2"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 16,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 17,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 18,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 19,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 20,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 21,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "tiberiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 22,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 23,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "darth-decebalus",
+      "pick": "X"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 24,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "adi",
+      "pick": "X"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 25,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "darth-decebalus",
+      "pick": "X"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "gabi-duru",
+      "pick": "X"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 26,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 27,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "bassyl",
+      "pick": "X"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "darth-decebalus",
+      "pick": "X"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "bogdan",
+      "pick": "X"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "bradu",
+      "pick": "X"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 28,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "darth-decebalus",
+      "pick": "X"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "bradu",
+      "pick": "X"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 29,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "bogdan",
+      "pick": "X"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 30,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 31,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "adi",
+      "pick": "X"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "bradu",
+      "pick": "X"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 32,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "bradu",
+      "pick": "X"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 33,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "bassyl",
+      "pick": "X"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 34,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "tiberiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 35,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "gabi-duru",
+      "pick": "X"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 36,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 37,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 38,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 39,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 40,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 41,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 42,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "adi",
+      "pick": "X"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "tiberiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "ovidiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 43,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "adi",
+      "pick": "X"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 44,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 45,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 46,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 47,
+      "player_slug": "ai",
+      "pick": "2"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "darth-decebalus",
+      "pick": "X"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 48,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "adi",
+      "pick": "X"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "ovidiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "bradu",
+      "pick": "X"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 49,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 50,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "bogdan",
+      "pick": "X"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 51,
+      "player_slug": "ai",
+      "pick": "2"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 52,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "bassyl",
+      "pick": "X"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "adi",
+      "pick": "X"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 53,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "bradu",
+      "pick": "X"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "gabi-duru",
+      "pick": "X"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 54,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 55,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 56,
+      "player_slug": "ai",
+      "pick": "2"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "ovidiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 57,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 58,
+      "player_slug": "ai",
+      "pick": "2"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "ovidiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "darth-decebalus",
+      "pick": "X"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "bradu",
+      "pick": "X"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 59,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "bogdan",
+      "pick": "X"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 60,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "gabi-duru",
+      "pick": "X"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 61,
+      "player_slug": "ai",
+      "pick": "2"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 62,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "darth-decebalus",
+      "pick": "X"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 63,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "bassyl",
+      "pick": "X"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "ovidiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 64,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 65,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 66,
+      "player_slug": "ai",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "ovidiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 67,
+      "player_slug": "ai",
+      "pick": "2"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "gabi-danila",
+      "pick": "1"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "adi",
+      "pick": "1"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "julia",
+      "pick": "1"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "tiberiu",
+      "pick": "1"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "bunicu",
+      "pick": "1"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "darth-decebalus",
+      "pick": "1"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "gabi-duru",
+      "pick": "X"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 68,
+      "player_slug": "ai",
+      "pick": "1"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "bassyl",
+      "pick": "X"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "adi",
+      "pick": "X"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "tiberiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "cici",
+      "pick": "1"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 69,
+      "player_slug": "ai",
+      "pick": "2"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "gabi-danila",
+      "pick": "X"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "julia",
+      "pick": "X"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "tiberiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "darth-decebalus",
+      "pick": "X"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "bogdan",
+      "pick": "1"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "dinu",
+      "pick": "1"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "ionescu",
+      "pick": "1"
+    },
+    {
+      "match_id": 70,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "bassyl",
+      "pick": "1"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "ovidiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "bunicu",
+      "pick": "X"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "bradu",
+      "pick": "1"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "gabi-duru",
+      "pick": "1"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "dinu",
+      "pick": "X"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "cici",
+      "pick": "2"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "ionescu",
+      "pick": "X"
+    },
+    {
+      "match_id": 71,
+      "player_slug": "ai",
+      "pick": "X"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "bassyl",
+      "pick": "2"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "gabi-danila",
+      "pick": "2"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "adi",
+      "pick": "2"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "julia",
+      "pick": "2"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "tiberiu",
+      "pick": "2"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "ovidiu",
+      "pick": "X"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "bunicu",
+      "pick": "2"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "darth-decebalus",
+      "pick": "2"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "bogdan",
+      "pick": "2"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "bradu",
+      "pick": "2"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "gabi-duru",
+      "pick": "2"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "dinu",
+      "pick": "2"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "cici",
+      "pick": "X"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "ionescu",
+      "pick": "2"
+    },
+    {
+      "match_id": 72,
+      "player_slug": "ai",
+      "pick": "2"
+    }
+  ]
+}

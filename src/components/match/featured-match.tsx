@@ -1,0 +1,103 @@
+import Link from "next/link";
+import type { Match, Pick, Player } from "@/lib/types";
+import { Scoreline, StatusPill } from "@/components/ui/score";
+import { OutcomeTag } from "@/components/ui/pick";
+import { ConsensusBar } from "@/components/ui/consensus-bar";
+import { PickGrid } from "@/components/match/pick-grid";
+import { flag } from "@/lib/utils/teams";
+import { formatDayLong, formatTime, relativeDay } from "@/lib/utils/format";
+
+export function FeaturedMatch({
+  match,
+  players,
+  picks,
+  consensus,
+  label,
+}: {
+  match: Match;
+  players: Player[];
+  picks: Map<string, Pick | null>;
+  consensus: { counts: Record<Pick, number>; total: number };
+  label: string;
+}) {
+  const rel = relativeDay(match.kickoff_at);
+  const finished = match.status === "finished" && match.outcome !== null;
+
+  return (
+    <div className="border border-line-strong bg-surface clip-notch">
+      {/* header band */}
+      <div className="flex items-center justify-between border-b border-line bg-bg-2 px-4 py-2.5 sm:px-6">
+        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-lime">
+          {label}
+        </span>
+        <StatusPill
+          status={match.status}
+          time={formatTime(match.kickoff_at)}
+          minute={match.minute}
+        />
+      </div>
+
+      {/* matchup */}
+      <div className="px-4 py-6 sm:px-6">
+        <p className="mb-4 text-center font-mono text-[11px] uppercase tracking-wider text-ink-faint">
+          {rel ? <span className="text-amber">{rel} · </span> : null}
+          {formatDayLong(match.kickoff_at)} · ora {formatTime(match.kickoff_at)}
+        </p>
+
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-6">
+          <TeamSide name={match.home} align="right" />
+          <Scoreline home={match.home_goals} away={match.away_goals} status={match.status} />
+          <TeamSide name={match.away} align="left" />
+        </div>
+
+        {finished && match.outcome && (
+          <div className="mt-5 flex justify-center">
+            <OutcomeTag outcome={match.outcome} />
+          </div>
+        )}
+
+        {consensus.total > 0 && (
+          <div className="mx-auto mt-5 max-w-sm">
+            <ConsensusBar
+              counts={consensus.counts}
+              total={consensus.total}
+              outcome={match.outcome}
+            />
+          </div>
+        )}
+      </div>
+
+      {/* who guessed what */}
+      <div className="border-t border-line px-4 py-5 sm:px-6">
+        <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-ink-dim">
+          Ce a zis fiecare
+        </p>
+        <PickGrid players={players} picks={picks} match={match} />
+      </div>
+
+      <Link
+        href={`/meci/${match.id}`}
+        className="block border-t border-line px-4 py-3 text-center font-display text-sm font-bold uppercase tracking-wide text-ink-dim transition-colors hover:bg-surface-2 hover:text-lime"
+      >
+        Detalii meci →
+      </Link>
+    </div>
+  );
+}
+
+function TeamSide({ name, align }: { name: string; align: "left" | "right" }) {
+  return (
+    <div
+      className={`flex min-w-0 flex-col gap-1 ${
+        align === "right" ? "items-end text-right" : "items-start text-left"
+      }`}
+    >
+      <span className="text-3xl leading-none sm:text-4xl" aria-hidden>
+        {flag(name)}
+      </span>
+      <span className="font-display text-xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-2xl">
+        {name}
+      </span>
+    </div>
+  );
+}

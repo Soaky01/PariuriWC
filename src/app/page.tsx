@@ -1,0 +1,209 @@
+import Link from "next/link";
+import { getMatches, getPicks, getPlayers } from "@/lib/dal/data";
+import {
+  computeStandings,
+  consensus,
+  finishedMatches,
+  picksForMatch,
+} from "@/lib/dal/standings";
+import { brainCalls, humanVsAi, splitMatches } from "@/lib/dal/insights";
+import { SectionHeading, ButtonLink } from "@/components/ui/panel";
+import { MatchCard } from "@/components/match/match-card";
+import { FeaturedMatch } from "@/components/match/featured-match";
+import { StandingsTable } from "@/components/standings/standings-table";
+import { flag } from "@/lib/utils/teams";
+
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const [players, matches, picks] = await Promise.all([
+    getPlayers(),
+    getMatches(),
+    getPicks(),
+  ]);
+  const standings = computeStandings(players, matches, picks);
+  const { live, upcoming, finished } = splitMatches(matches);
+  const finishedCount = finishedMatches(matches).length;
+  const vsAi = humanVsAi(standings);
+  const calls = brainCalls(matches, picks, 3);
+
+  const leader = standings[0];
+  const penguin = [...standings].reverse().find((s) => s.tier === "penguin");
+
+  // The match everyone wants to see first: live > next up > last played.
+  const featured = live[0] ?? upcoming[0] ?? finished[0] ?? null;
+  const featuredLabel = live[0]
+    ? "Acum live"
+    : upcoming[0]
+      ? "Următorul meci"
+      : "Ultimul rezultat";
+
+  const nextOnes = upcoming.filter((m) => m.id !== featured?.id).slice(0, 3);
+  const recent = finished.filter((m) => m.id !== featured?.id).slice(0, 3);
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      {/* ---------- COMPACT HERO ---------- */}
+      <section className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+        <div>
+          <h1 className="font-display text-4xl font-black uppercase leading-[0.95] tracking-tight sm:text-5xl">
+            Cupa Mondială <span className="text-lime">2026</span>
+          </h1>
+          <p className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-ink-dim">
+            × Ciucu · {finishedCount}/72 meciuri jucate
+          </p>
+        </div>
+        <div className="flex items-center gap-5">
+          {leader && (
+            <HeroStat
+              emoji="🦁"
+              name={leader.player.name}
+              points={leader.points}
+              href={`/jucator/${leader.player.slug}`}
+              accent
+            />
+          )}
+          {penguin && penguin.player.slug !== leader?.player.slug && (
+            <HeroStat
+              emoji="🐧"
+              name={penguin.player.name}
+              points={penguin.points}
+              href={`/jucator/${penguin.player.slug}`}
+            />
+          )}
+        </div>
+      </section>
+
+      {/* ---------- FEATURED MATCH + PICKS ---------- */}
+      {featured && (
+        <section className="mt-6">
+          <FeaturedMatch
+            match={featured}
+            players={players}
+            picks={picksForMatch(picks, featured.id)}
+            consensus={consensus(picks, featured.id)}
+            label={featuredLabel}
+          />
+        </section>
+      )}
+
+      {/* ---------- STANDINGS + SIDE ---------- */}
+      <section className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <SectionHeading kicker="Cursa pentru 🦁" title="Clasament" href="/clasament" />
+          <div className="mt-5">
+            <StandingsTable rows={standings} compact />
+          </div>
+        </div>
+
+        <div className="space-y-10">
+          {vsAi && (
+            <div className="border border-amber/40 bg-amber/[0.06] p-5 clip-notch">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-amber">
+                Om vs. Mașină
+              </p>
+              <p className="mt-1 font-display text-2xl font-black uppercase leading-none tracking-tight">
+                Bați AI-ul?
+              </p>
+              <p className="mt-3 font-sans text-sm text-ink-dim">
+                <span className="font-mono text-xl font-bold text-lime">{vsAi.above}</span>{" "}
+                îl bat ·{" "}
+                <span className="font-mono text-xl font-bold text-red">{vsAi.below}</span>{" "}
+                sub el · AI are{" "}
+                <span className="font-mono font-bold text-ink">{vsAi.ai.points}</span> p
+                (locul {vsAi.ai.rank}).
+              </p>
+            </div>
+          )}
+
+          {nextOnes.length > 0 && (
+            <div>
+              <SectionHeading kicker="Urmează" title="Meciuri" href="/meciuri" />
+              <div className="mt-5 space-y-3">
+                {nextOnes.map((m) => (
+                  <MatchCard key={m.id} match={m} consensus={consensus(picks, m.id)} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {recent.length > 0 && (
+            <div>
+              <SectionHeading kicker="Tocmai jucate" title="Rezultate" href="/meciuri" />
+              <div className="mt-5 space-y-3">
+                {recent.map((m) => (
+                  <MatchCard key={m.id} match={m} consensus={consensus(picks, m.id)} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ---------- BRAIN CALLS ---------- */}
+      {calls.length > 0 && (
+        <section className="mt-12">
+          <SectionHeading kicker="Genii contrarianiste" title="Cele mai tari ponturi" />
+          <div className="mt-5 grid gap-2 sm:grid-cols-3">
+            {calls.map((c) => (
+              <Link
+                key={c.match.id}
+                href={`/meci/${c.match.id}`}
+                className="flex items-center justify-between gap-3 border border-line bg-surface px-4 py-3 transition-colors hover:border-lime"
+              >
+                <span className="flex min-w-0 items-center gap-2 font-display text-base font-bold uppercase tracking-tight">
+                  <span aria-hidden>{flag(c.match.home)}</span>
+                  <span className="truncate">
+                    {c.match.home} {c.match.home_goals}-{c.match.away_goals} {c.match.away}
+                  </span>
+                </span>
+                <span className="shrink-0 font-mono text-xs uppercase tracking-wider text-lime">
+                  {c.correctCount}/{c.totalPicks}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="mt-12 flex flex-wrap gap-3">
+        <ButtonLink href="/clasament">Clasament complet</ButtonLink>
+        <ButtonLink href="/meciuri" variant="outline">
+          Toate meciurile
+        </ButtonLink>
+      </div>
+    </div>
+  );
+}
+
+function HeroStat({
+  emoji,
+  name,
+  points,
+  href,
+  accent,
+}: {
+  emoji: string;
+  name: string;
+  points: number;
+  href: string;
+  accent?: boolean;
+}) {
+  return (
+    <Link href={href} className="group flex items-center gap-2">
+      <span className="text-2xl" aria-hidden>
+        {emoji}
+      </span>
+      <span className="leading-tight">
+        <span className="block font-display text-lg font-extrabold uppercase tracking-tight group-hover:text-lime">
+          {name}
+        </span>
+        <span
+          className={`block font-mono text-xs ${accent ? "text-lime" : "text-ink-faint"}`}
+        >
+          {points} p
+        </span>
+      </span>
+    </Link>
+  );
+}
