@@ -19,6 +19,12 @@ export function SiteFooter() {
           <Link href="/meciuri" className="text-ink-dim hover:text-lime">
             Meciuri
           </Link>
+          <Link href="/grupe" className="text-ink-dim hover:text-lime">
+            Grupe
+          </Link>
+          <Link href="/premii" className="text-ink-dim hover:text-lime">
+            Premii
+          </Link>
           <Link href="/admin" className="text-ink-dim hover:text-lime">
             Admin
           </Link>

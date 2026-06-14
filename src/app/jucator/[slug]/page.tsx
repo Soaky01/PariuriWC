@@ -7,6 +7,7 @@ import { computeStandings, TIER_META } from "@/lib/dal/standings";
 import { contrarianScore, playerBySlug, playerTimeline } from "@/lib/dal/insights";
 import { Panel, SectionHeading } from "@/components/ui/panel";
 import { PickPill } from "@/components/ui/pick";
+import { PlayerChip } from "@/components/ui/player-chip";
 import { flag } from "@/lib/utils/teams";
 import { formatDay, formatTime, percent } from "@/lib/utils/format";
 
@@ -63,6 +64,7 @@ export default async function PlayerPage({
         <div className="chalk-grid pointer-events-none absolute inset-0 opacity-25" />
         <div className="relative">
           <div className="flex flex-wrap items-center gap-3">
+            <PlayerChip player={player} size="lg" />
             <span className="text-4xl" aria-hidden>
               {tier.emoji}
             </span>

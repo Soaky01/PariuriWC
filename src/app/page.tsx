@@ -6,11 +6,14 @@ import {
   finishedMatches,
   picksForMatch,
 } from "@/lib/dal/standings";
-import { brainCalls, humanVsAi, splitMatches } from "@/lib/dal/insights";
+import { brainCalls, dailyRecap, humanVsAi, splitMatches } from "@/lib/dal/insights";
+import { PlayerChip } from "@/components/ui/player-chip";
+import { formatDay } from "@/lib/utils/format";
 import { SectionHeading, ButtonLink } from "@/components/ui/panel";
 import { MatchCard } from "@/components/match/match-card";
 import { FeaturedMatch } from "@/components/match/featured-match";
 import { StandingsTable } from "@/components/standings/standings-table";
+import { LiveRefresher } from "@/components/live/live-refresher";
 import { flag } from "@/lib/utils/teams";
 
 export const revalidate = 60;
@@ -26,6 +29,7 @@ export default async function HomePage() {
   const finishedCount = finishedMatches(matches).length;
   const vsAi = humanVsAi(standings);
   const calls = brainCalls(matches, picks, 3);
+  const recap = dailyRecap(players, matches, picks);
 
   const leader = standings[0];
   const penguin = [...standings].reverse().find((s) => s.tier === "penguin");
@@ -43,6 +47,7 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      {live.length > 0 && <LiveRefresher />}
       {/* ---------- COMPACT HERO ---------- */}
       <section className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
         <div>
@@ -100,6 +105,34 @@ export default async function HomePage() {
         </div>
 
         <div className="space-y-10">
+          {recap && recap.winners.length > 0 && (
+            <div className="border border-line-strong bg-surface p-5 clip-notch">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-lime">
+                Recapitulare · {formatDay(recap.kickoff)}
+              </p>
+              <p className="mt-1 font-sans text-sm text-ink-dim">
+                {recap.matchCount} meciuri jucate. Cel mai bun:
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {recap.winners.slice(0, 3).map((w) => (
+                  <Link
+                    key={w.slug}
+                    href={`/jucator/${w.slug}`}
+                    className="flex items-center gap-2 border border-line bg-bg-2 px-2.5 py-1.5 transition-colors hover:border-lime"
+                  >
+                    <PlayerChip player={w} size="sm" />
+                    <span className="font-display text-base font-bold uppercase tracking-tight">
+                      {w.name}
+                    </span>
+                  </Link>
+                ))}
+                <span className="font-mono text-sm font-bold text-lime">
+                  {recap.topCorrect}/{recap.matchCount}
+                </span>
+              </div>
+            </div>
+          )}
+
           {vsAi && (
             <div className="border border-amber/40 bg-amber/[0.06] p-5 clip-notch">
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-amber">

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -17,10 +17,33 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600", "700"],
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+
+const DESCRIPTION =
+  "Pronosticuri pentru Campionatul Mondial 2026. Clasament live, scoruri automate și cursa pentru 🦁.";
+
 export const metadata: Metadata = {
-  title: SITE_NAME,
-  description:
-    "Pronosticuri pentru Campionatul Mondial 2026. Clasament live, scoruri automate și cursa pentru 🦁.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s` },
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
+  appleWebApp: { capable: true, title: "CM 2026", statusBarStyle: "black-translucent" },
+  openGraph: {
+    title: SITE_NAME,
+    description: DESCRIPTION,
+    type: "website",
+    locale: "ro_RO",
+    siteName: SITE_NAME,
+  },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description: DESCRIPTION },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0e1116",
+  width: "device-width",
+  initialScale: 1,
 };
 
 // Set the theme before paint to avoid a flash. Dark is the default.

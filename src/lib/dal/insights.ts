@@ -1,5 +1,6 @@
 import type { Match, Pick, PickRow, Player, StandingRow } from "@/lib/types";
 import { consensus, finishedMatches, isFinished } from "./standings";
+import { dayKey } from "@/lib/utils/format";
 
 export function splitMatches(matches: Match[]) {
   const live = matches.filter((m) => m.status === "live");
@@ -108,4 +109,128 @@ export function contrarianScore(
 
 export function playerBySlug(players: Player[], slug: string): Player | undefined {
   return players.find((p) => p.slug === slug);
+}
+
+export interface DailyRecap {
+  kickoff: string | null;
+  matchCount: number;
+  topCorrect: number;
+  winners: Player[];
+}
+
+/** Summary of the most recent finished match-day. */
+export function dailyRecap(
+  players: Player[],
+  matches: Match[],
+  picks: PickRow[]
+): DailyRecap | null {
+  const finished = finishedMatches(matches);
+  if (!finished.length) return null;
+  const lastDay = dayKey(finished[finished.length - 1].kickoff_at);
+  const dayMatches = finished.filter((m) => dayKey(m.kickoff_at) === lastDay);
+
+  const scored = players.map((p) => {
+    let correct = 0;
+    for (const m of dayMatches) {
+      const pick = picks.find((x) => x.match_id === m.id && x.player_slug === p.slug)?.pick;
+      if (pick && pick === m.outcome) correct++;
+    }
+    return { player: p, correct };
+  });
+  const topCorrect = Math.max(...scored.map((s) => s.correct));
+  return {
+    kickoff: dayMatches[0]?.kickoff_at ?? null,
+    matchCount: dayMatches.length,
+    topCorrect,
+    winners: topCorrect > 0 ? scored.filter((s) => s.correct === topCorrect).map((s) => s.player) : [],
+  };
+}
+
+export interface Award {
+  key: string;
+  emoji: string;
+  title: string;
+  player: Player | null;
+  detail: string;
+}
+
+/** Fun superlatives for the awards page. */
+export function awards(
+  players: Player[],
+  matches: Match[],
+  picks: PickRow[],
+  standings: StandingRow[]
+): Award[] {
+  const played = standings.filter((s) => s.played > 0);
+  const list: Award[] = [];
+
+  const leader = standings.find((s) => s.tier === "lion");
+  if (leader)
+    list.push({
+      key: "lider",
+      emoji: "🦁",
+      title: "Liderul",
+      player: leader.player,
+      detail: `${leader.points} puncte`,
+    });
+
+  const sniper = [...played].sort((a, b) => b.accuracy - a.accuracy)[0];
+  if (sniper)
+    list.push({
+      key: "precizie",
+      emoji: "🎯",
+      title: "Cel mai precis",
+      player: sniper.player,
+      detail: `${Math.round(sniper.accuracy * 100)}% acuratețe`,
+    });
+
+  const streaker = [...standings].sort((a, b) => b.bestStreak - a.bestStreak)[0];
+  if (streaker && streaker.bestStreak > 0)
+    list.push({
+      key: "serie",
+      emoji: "🔥",
+      title: "Cea mai lungă serie",
+      player: streaker.player,
+      detail: `${streaker.bestStreak} la rând`,
+    });
+
+  const contrarians = players
+    .map((p) => ({ player: p, n: contrarianScore(p.slug, matches, picks) }))
+    .sort((a, b) => b.n - a.n)[0];
+  if (contrarians && contrarians.n > 0)
+    list.push({
+      key: "contrarian",
+      emoji: "🧠",
+      title: "Cel mai contrarian",
+      player: contrarians.player,
+      detail: `${contrarians.n} ponturi pe contrasens`,
+    });
+
+  const ai = standings.find((s) => s.player.is_ai);
+  if (ai) {
+    const slayer = standings
+      .filter((s) => !s.player.is_ai)
+      .map((s) => ({ s, lead: s.points - ai.points }))
+      .sort((a, b) => b.lead - a.lead)[0];
+    if (slayer && slayer.lead > 0)
+      list.push({
+        key: "vs-ai",
+        emoji: "🤖",
+        title: "Cel mai tare peste AI",
+        player: slayer.s.player,
+        detail: `+${slayer.lead} față de robot`,
+      });
+  }
+
+  const penguin = [...standings].reverse().find((s) => s.tier === "penguin");
+  if (penguin)
+    list.push({
+      key: "penguin",
+      emoji: "🐧",
+      title: "Lanterna roșie",
+      player: penguin.player,
+      detail: `${penguin.points} puncte`,
+    });
+
+  return list;
 }

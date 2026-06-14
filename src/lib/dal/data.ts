@@ -9,9 +9,9 @@ import { overlayResults } from "@/lib/providers/overlay";
 const SEED = seedJson as unknown as SeedData;
 
 // How long (seconds) to cache live fixtures on the read path. ESPN is free with
-// no quota, so we can refresh often — 2 min keeps scores fresh for anyone who
-// opens the site, even mid-match.
-const SCORES_REVALIDATE = 120;
+// no quota, so we refresh often — 45s keeps scores + the match minute fresh,
+// pairing with the client auto-refresh during live matches.
+const SCORES_REVALIDATE = 45;
 
 /**
  * Data strategy: everything renders from the committed seed by default.

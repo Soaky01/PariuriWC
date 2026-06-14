@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getMatches, getPicks, getPlayers } from "@/lib/dal/data";
-import { computeStandings, finishedMatches } from "@/lib/dal/standings";
+import { computeStandings, finishedMatches, standingsMovement } from "@/lib/dal/standings";
 import { humanVsAi } from "@/lib/dal/insights";
-import { StandingsTable } from "@/components/standings/standings-table";
+import { ClasamentBoard } from "@/components/standings/clasament-board";
 import { Panel } from "@/components/ui/panel";
 
 export const revalidate = 60;
@@ -15,6 +15,8 @@ export default async function ClasamentPage() {
     getPicks(),
   ]);
   const standings = computeStandings(players, matches, picks);
+  const movement = standingsMovement(players, matches, picks);
+  const rows = standings.map((r) => ({ ...r, delta: movement.get(r.player.slug) }));
   const finishedCount = finishedMatches(matches).length;
   const vsAi = humanVsAi(standings);
 
@@ -33,7 +35,7 @@ export default async function ClasamentPage() {
       </header>
 
       <div className="mt-8">
-        <StandingsTable rows={standings} />
+        <ClasamentBoard rows={rows} />
       </div>
 
       {/* legend */}

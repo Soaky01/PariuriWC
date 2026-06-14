@@ -6,6 +6,7 @@ import { ConsensusBar } from "@/components/ui/consensus-bar";
 import { PickGrid } from "@/components/match/pick-grid";
 import { flag } from "@/lib/utils/teams";
 import { formatDayLong, formatTime, relativeDay } from "@/lib/utils/format";
+import { Countdown } from "@/components/live/countdown";
 
 export function FeaturedMatch({
   match,
@@ -39,10 +40,15 @@ export function FeaturedMatch({
 
       {/* matchup */}
       <div className="px-4 py-6 sm:px-6">
-        <p className="mb-4 text-center font-mono text-[11px] uppercase tracking-wider text-ink-faint">
+        <p className="mb-2 text-center font-mono text-[11px] uppercase tracking-wider text-ink-faint">
           {rel ? <span className="text-amber">{rel} · </span> : null}
           {formatDayLong(match.kickoff_at)} · ora {formatTime(match.kickoff_at)}
         </p>
+        {match.status === "scheduled" && (
+          <p className="mb-4 text-center">
+            <Countdown to={match.kickoff_at} />
+          </p>
+        )}
 
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-6">
           <TeamSide name={match.home} align="right" tone="home" />

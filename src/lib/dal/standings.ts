@@ -128,6 +128,32 @@ export function computeStandings(
   return base;
 }
 
+/**
+ * Rank movement caused by the most recent finished match: compares current
+ * ranks to the ranks computed as if that last match hadn't happened.
+ * Positive delta = climbed. Returns a slug -> delta map.
+ */
+export function standingsMovement(
+  players: Player[],
+  matches: Match[],
+  picks: PickRow[]
+): Map<string, number> {
+  const finished = finishedMatches(matches);
+  const result = new Map<string, number>();
+  if (finished.length === 0) return result;
+
+  const lastId = finished[finished.length - 1].id;
+  const before = matches.filter((m) => m.id !== lastId);
+  const prevRank = new Map(
+    computeStandings(players, before, picks).map((r) => [r.player.slug, r.rank])
+  );
+  for (const r of computeStandings(players, matches, picks)) {
+    const prev = prevRank.get(r.player.slug) ?? r.rank;
+    result.set(r.player.slug, prev - r.rank);
+  }
+  return result;
+}
+
 export const TIER_META: Record<Tier, { emoji: string; label: string; color: string }> = {
   lion: { emoji: "🦁", label: "Lider", color: "var(--amber)" },
   chicken: { emoji: "🐔", label: "În pluton", color: "var(--ink-dim)" },

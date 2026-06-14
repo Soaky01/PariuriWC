@@ -8,6 +8,7 @@ import { Scoreline, StatusPill } from "@/components/ui/score";
 import { OutcomeTag } from "@/components/ui/pick";
 import { ConsensusBar } from "@/components/ui/consensus-bar";
 import { PickGrid } from "@/components/match/pick-grid";
+import { LiveRefresher } from "@/components/live/live-refresher";
 import { Panel, SectionHeading } from "@/components/ui/panel";
 import { flag } from "@/lib/utils/teams";
 import { formatDayLong, formatTime } from "@/lib/utils/format";
@@ -49,6 +50,7 @@ export default async function MatchPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      {match.status === "live" && <LiveRefresher />}
       <Link
         href="/meciuri"
         className="font-mono text-xs uppercase tracking-wider text-ink-dim hover:text-lime"

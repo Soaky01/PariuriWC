@@ -52,4 +52,5 @@ export interface StandingRow {
   rank: number;         // 1-based, ties share a rank
   streak: number;       // current correct streak (chronological)
   bestStreak: number;
+  delta?: number;       // rank change vs before the last finished match (+ = up)
 }

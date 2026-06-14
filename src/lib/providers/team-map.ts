@@ -81,6 +81,15 @@ export function matchKeys(enName: string): string[] {
   return keys;
 }
 
+/** Resolve an API (English) team name back to our Romanian label. */
+export function resolveRoTeam(apiName: string): string {
+  const key = normalizeTeam(apiName);
+  for (const [ro, en] of Object.entries(RO_TO_EN)) {
+    if (matchKeys(en).includes(key)) return ro;
+  }
+  return apiName;
+}
+
 /** Unordered, normalized key for a match's team pair. */
 export function pairKey(homeRo: string, awayRo: string): string {
   const h = RO_TO_EN[homeRo] ?? homeRo;
