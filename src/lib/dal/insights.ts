@@ -227,7 +227,7 @@ export function awards(
     list.push({
       key: "penguin",
       emoji: "🐧",
-      title: "Lanterna roșie",
+      title: "Râma",
       player: penguin.player,
       detail: `${penguin.points} puncte`,
     });

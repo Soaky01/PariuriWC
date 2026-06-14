@@ -35,10 +35,16 @@ export interface PickRow {
   pick: Pick | null;
 }
 
+export interface ChampionPick {
+  player_slug: string;
+  team: string;
+}
+
 export interface SeedData {
   players: Player[];
   matches: Match[];
   picks: PickRow[];
+  champions: ChampionPick[];
 }
 
 /** Per-player computed standing row. */

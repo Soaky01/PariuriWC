@@ -146,7 +146,30 @@ def main():
             pick = parse_pick(ws.cell(row, col).value)
             picks.append({"match_id": ri, "player_slug": slug, "pick": pick})
 
-    seed = {"players": players, "matches": matches, "picks": picks}
+    # ---- champion bets (the "Campioana" row below the matches) ----
+    canon = {}
+    for m in matches:
+        for t in (m["home"], m["away"]):
+            canon[t.upper()] = t
+    champ_row = None
+    for r in range(LAST_MATCH_ROW + 1, LAST_MATCH_ROW + 60):
+        for c in range(1, 8):
+            v = ws.cell(r, c).value
+            if v and str(v).strip().lower() == "campioana":
+                champ_row = r
+                break
+        if champ_row:
+            break
+    champions = []
+    if champ_row:
+        for col, slug in col_to_player.items():
+            v = ws.cell(champ_row, col).value
+            if v and str(v).strip():
+                name = clean_name(v)
+                team = canon.get(name.upper(), name.title())
+                champions.append({"player_slug": slug, "team": team})
+
+    seed = {"players": players, "matches": matches, "picks": picks, "champions": champions}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(seed, ensure_ascii=False, indent=2), encoding="utf-8")
 

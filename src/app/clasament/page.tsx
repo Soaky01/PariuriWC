@@ -42,7 +42,7 @@ export default async function ClasamentPage() {
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
         <Legend emoji="🦁" title="Liderul" text="Cel mai mare punctaj. Regele junglei." />
         <Legend emoji="🐔" title="Plutonul" text="Toți cei dintre lider și ultimul." />
-        <Legend emoji="🐧" title="Lanterna roșie" text="Cel mai mic punctaj. Curaj!" />
+        <Legend emoji="🐧" title="Râma" text="Cel mai mic punctaj. Curaj!" />
       </div>
 
       {vsAi && (

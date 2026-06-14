@@ -157,5 +157,5 @@ export function standingsMovement(
 export const TIER_META: Record<Tier, { emoji: string; label: string; color: string }> = {
   lion: { emoji: "🦁", label: "Lider", color: "var(--amber)" },
   chicken: { emoji: "🐔", label: "În pluton", color: "var(--ink-dim)" },
-  penguin: { emoji: "🐧", label: "Lanterna roșie", color: "var(--penguin)" },
+  penguin: { emoji: "🐧", label: "Râma", color: "var(--penguin)" },
 };

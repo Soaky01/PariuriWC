@@ -1,6 +1,6 @@
 import { cache } from "react";
 import seedJson from "@/data/seed.json";
-import type { Match, Player, PickRow, SeedData } from "@/lib/types";
+import type { ChampionPick, Match, Player, PickRow, SeedData } from "@/lib/types";
 import { supabaseEnabled } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { autoScoresEnabled, fetchFixtures } from "@/lib/providers/scores";
@@ -77,6 +77,11 @@ function sortMatches(matches: Match[]): Match[] {
     return a.id - b.id;
   });
 }
+
+/** World Cup winner bets (frozen from the Excel). */
+export const getChampions = cache(async (): Promise<ChampionPick[]> => {
+  return SEED.champions ?? [];
+});
 
 /** Read-only access to the raw seed (used by the seed script & tests). */
 export const seed = SEED;

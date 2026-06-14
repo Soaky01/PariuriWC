@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getMatches, getPicks, getPlayers } from "@/lib/dal/data";
+import { getChampions, getMatches, getPicks, getPlayers } from "@/lib/dal/data";
+import { ChampionBoard } from "@/components/champions/champion-board";
 import {
   computeStandings,
   consensus,
@@ -19,10 +20,11 @@ import { flag } from "@/lib/utils/teams";
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [players, matches, picks] = await Promise.all([
+  const [players, matches, picks, champions] = await Promise.all([
     getPlayers(),
     getMatches(),
     getPicks(),
+    getChampions(),
   ]);
   const standings = computeStandings(players, matches, picks);
   const { live, upcoming, finished } = splitMatches(matches);
@@ -198,6 +200,18 @@ export default async function HomePage() {
                 </span>
               </Link>
             ))}
+          </div>
+        </section>
+      )}
+
+      {champions.length > 0 && (
+        <section className="mt-12">
+          <SectionHeading
+            kicker="Pariul cel mare 🏆"
+            title="Cine câștigă Mondialul?"
+          />
+          <div className="mt-5">
+            <ChampionBoard champions={champions} players={players} />
           </div>
         </section>
       )}

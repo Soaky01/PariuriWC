@@ -6517,5 +6517,47 @@
       "player_slug": "ai",
       "pick": "2"
     }
+  ],
+  "champions": [
+    {
+      "player_slug": "bassyl",
+      "team": "Franta"
+    },
+    {
+      "player_slug": "gabi-danila",
+      "team": "Spania"
+    },
+    {
+      "player_slug": "adi",
+      "team": "Japonia"
+    },
+    {
+      "player_slug": "julia",
+      "team": "Franta"
+    },
+    {
+      "player_slug": "darth-decebalus",
+      "team": "Spania"
+    },
+    {
+      "player_slug": "bogdan",
+      "team": "Anglia"
+    },
+    {
+      "player_slug": "gabi-duru",
+      "team": "Anglia"
+    },
+    {
+      "player_slug": "dinu",
+      "team": "Franta"
+    },
+    {
+      "player_slug": "cici",
+      "team": "Spania"
+    },
+    {
+      "player_slug": "ionescu",
+      "team": "Brazilia"
+    }
   ]
 }

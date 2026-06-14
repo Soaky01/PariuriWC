@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
-import { getMatches, getPicks, getPlayers } from "@/lib/dal/data";
+import { getChampions, getMatches, getPicks, getPlayers } from "@/lib/dal/data";
 import { computeStandings, TIER_META } from "@/lib/dal/standings";
 import { contrarianScore, playerBySlug, playerTimeline } from "@/lib/dal/insights";
 import { Panel, SectionHeading } from "@/components/ui/panel";
@@ -34,10 +34,11 @@ export default async function PlayerPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [players, matches, picks] = await Promise.all([
+  const [players, matches, picks, champions] = await Promise.all([
     getPlayers(),
     getMatches(),
     getPicks(),
+    getChampions(),
   ]);
   const player = playerBySlug(players, slug);
   if (!player) notFound();
@@ -49,6 +50,7 @@ export default async function PlayerPage({
   const contrarian = contrarianScore(slug, matches, picks);
   const timeline = playerTimeline(slug, matches, picks);
   const vsAiDiff = ai && !player.is_ai ? me.points - ai.points : null;
+  const champion = champions.find((c) => c.player_slug === slug)?.team ?? null;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
@@ -89,21 +91,32 @@ export default async function PlayerPage({
             <BigStat value={contrarian} label="ponturi contrarianiste" />
           </div>
 
-          {vsAiDiff !== null && (
-            <p className="mt-6 border-t border-line pt-4 font-sans text-base text-ink-dim">
-              Față de AI:{" "}
-              {vsAiDiff > 0 ? (
-                <span className="font-mono font-bold text-lime">
-                  +{vsAiDiff} — îl bați 🦁
-                </span>
-              ) : vsAiDiff < 0 ? (
-                <span className="font-mono font-bold text-red">
-                  {vsAiDiff} — robotul e în față
-                </span>
-              ) : (
-                <span className="font-mono font-bold text-amber">la egalitate</span>
+          {(champion || vsAiDiff !== null) && (
+            <div className="mt-6 space-y-2 border-t border-line pt-4 font-sans text-base text-ink-dim">
+              {champion && (
+                <p>
+                  Mizează la titlu pe{" "}
+                  <span className="font-bold text-ink">{champion}</span>{" "}
+                  <span aria-hidden>{flag(champion)}</span>
+                </p>
               )}
-            </p>
+              {vsAiDiff !== null && (
+                <p>
+                  Față de AI:{" "}
+                  {vsAiDiff > 0 ? (
+                    <span className="font-mono font-bold text-lime">
+                      +{vsAiDiff} — îl bați 🦁
+                    </span>
+                  ) : vsAiDiff < 0 ? (
+                    <span className="font-mono font-bold text-red">
+                      {vsAiDiff} — robotul e în față
+                    </span>
+                  ) : (
+                    <span className="font-mono font-bold text-amber">la egalitate</span>
+                  )}
+                </p>
+              )}
+            </div>
           )}
         </div>
       </Panel>
