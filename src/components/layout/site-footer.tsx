@@ -25,9 +25,6 @@ export function SiteFooter() {
           <Link href="/premii" className="text-ink-dim hover:text-lime">
             Premii
           </Link>
-          <Link href="/admin" className="text-ink-dim hover:text-lime">
-            Admin
-          </Link>
         </nav>
       </div>
       <div className="perf-x h-3.5 w-full opacity-40" />

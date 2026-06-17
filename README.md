@@ -24,12 +24,13 @@ football API, with a manual override for the admin (the uncle).
      live + final). No API key, no signup, no quota form — so auto-scores work out of the box.
   3. **Seed** — offline fallback, so the site is never blank.
 - A Vercel Cron hits `/api/cron/sync` every 30 min (only needed with Supabase) to persist
-  scores. Manually-set scores (from the admin) are never overwritten.
+  scores. Manually-set scores (`result_source: "manual"`) are never overwritten.
 - Set `DISABLE_AUTO_SCORES=true` to turn the live overlay off and manage scores by hand.
 
 > The ESPN endpoint is undocumented but has been stable for years and is widely used. The
-> provider is abstracted (`src/lib/providers/`), so another source (e.g. a paid API-Football
-> plan, `src/lib/providers/api-football.ts`) can be swapped in without touching the UI.
+> provider is abstracted (`src/lib/providers/`), so another source can be swapped in
+> without touching the UI. Per-match goal scorers come from ESPN's `summary` endpoint
+> (`src/lib/providers/espn-summary.ts`), fetched on demand on each match page.
 
 ## Local development
 
@@ -44,23 +45,22 @@ Re-generate the seed from the Excel (needs Python + openpyxl):
 npm run parse
 ```
 
-## Enabling live scores + admin (Supabase)
+## Enabling persisted live scores (Supabase, optional)
+
+Live scores already work with no setup (ESPN overlay). Supabase only adds a persisted
+copy written by the cron — useful if you want to edit results by hand in the DB.
 
 1. Create a free Supabase project. In the SQL editor, run `supabase/schema.sql`.
-2. Copy `.env.example` to `.env.local` and fill in the Supabase keys + `API_FOOTBALL_KEY`
-   (free from api-sports.io) + a random `CRON_SECRET`.
+2. Copy `.env.example` to `.env.local` and fill in the Supabase keys + a random `CRON_SECRET`.
 3. Seed the database:
    ```bash
    npm run seed
    ```
-4. Create the admin user (the uncle) in Supabase → Authentication → Users → "Add user"
-   (email + password). That account logs in at `/admin`.
 
 ## Deploy (Vercel)
 
 - Push the repo, import it in Vercel, add the same env vars.
-- The cron in `vercel.json` runs the sync automatically. You can also trigger it from the
-  **Sincronizează acum** button in `/admin`, or visit
+- The cron in `vercel.json` runs the sync automatically. You can also trigger it manually:
   `/api/cron/sync?secret=YOUR_CRON_SECRET`.
 
 ## Tech
