@@ -12,6 +12,7 @@ import { LiveRefresher } from "@/components/live/live-refresher";
 import { Panel, SectionHeading } from "@/components/ui/panel";
 import { flag } from "@/lib/utils/teams";
 import { formatDayLong, formatTime } from "@/lib/utils/format";
+import { fetchMatchEvents, type GoalEvent } from "@/lib/providers/espn-summary";
 
 export const revalidate = 60;
 
@@ -39,6 +40,16 @@ export default async function MatchPage({
   ]);
   const match = matches.find((m) => m.id === Number(id));
   if (!match) notFound();
+
+  const goals =
+    match.provider_fixture_id && match.status !== "scheduled"
+      ? await fetchMatchEvents(
+          match.provider_fixture_id,
+          match.home,
+          match.away,
+          { revalidate: 60 }
+        )
+      : [];
 
   const matchPicks = picksForMatch(picks, match.id);
   const cons = consensus(picks, match.id);
@@ -83,6 +94,8 @@ export default async function MatchPage({
             <Team name={match.away} align="left" tone="away" />
           </div>
 
+          {goals.length > 0 && <GoalEvents goals={goals} />}
+
           {finished && match.outcome && (
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <OutcomeTag outcome={match.outcome} />
@@ -111,6 +124,40 @@ export default async function MatchPage({
       />
       <div className="mt-5">
         <PickGrid players={players} picks={matchPicks} match={match} />
+      </div>
+    </div>
+  );
+}
+
+function GoalEvents({ goals }: { goals: GoalEvent[] }) {
+  const tag = (g: GoalEvent) =>
+    g.type === "own-goal" ? "ag" : g.type === "penalty" ? "pen" : null;
+  const Line = ({ g, right }: { g: GoalEvent; right?: boolean }) => (
+    <div className={cn("flex items-baseline gap-1.5", right && "flex-row-reverse")}>
+      <span className="font-mono text-xs tabular-nums text-lime">{g.minute}</span>
+      <span className="text-sm text-ink">{g.scorerName}</span>
+      {tag(g) && (
+        <span className="font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+          ({tag(g)})
+        </span>
+      )}
+    </div>
+  );
+  return (
+    <div className="mt-6 grid grid-cols-2 gap-x-4 border-t border-line pt-5">
+      <div className="flex flex-col gap-1.5">
+        {goals
+          .filter((g) => g.team === "home")
+          .map((g, i) => (
+            <Line key={i} g={g} />
+          ))}
+      </div>
+      <div className="flex flex-col items-end gap-1.5">
+        {goals
+          .filter((g) => g.team === "away")
+          .map((g, i) => (
+            <Line key={i} g={g} right />
+          ))}
       </div>
     </div>
   );
