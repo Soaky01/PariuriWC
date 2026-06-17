@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getMatches, getPicks, getPlayers } from "@/lib/dal/data";
 import { consensus } from "@/lib/dal/standings";
+import { missingPickers } from "@/lib/dal/insights";
 import { MatchCard } from "@/components/match/match-card";
 import { dayKey, formatDayLong, relativeDay } from "@/lib/utils/format";
 import { cn } from "@/lib/utils/cn";
@@ -30,8 +31,14 @@ export default async function MeciuriPage({
   searchParams: Promise<{ f?: string }>;
 }) {
   const { f = "toate" } = await searchParams;
-  const [matches, picks] = await Promise.all([getMatches(), getPicks()]);
-  await getPlayers();
+  const [matches, picks, players] = await Promise.all([
+    getMatches(),
+    getPicks(),
+    getPlayers(),
+  ]);
+
+  const missingFor = (m: Match) =>
+    m.status === "scheduled" ? missingPickers(m, players, picks).length : undefined;
 
   const filtered = applyFilter(matches, f);
 
@@ -97,7 +104,12 @@ export default async function MeciuriPage({
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {dayMatches.map((m) => (
-                  <MatchCard key={m.id} match={m} consensus={consensus(picks, m.id)} />
+                  <MatchCard
+                    key={m.id}
+                    match={m}
+                    consensus={consensus(picks, m.id)}
+                    missing={missingFor(m)}
+                  />
                 ))}
               </div>
             </section>

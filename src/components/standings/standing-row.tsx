@@ -3,12 +3,14 @@ import { cn } from "@/lib/utils/cn";
 import type { StandingRow } from "@/lib/types";
 import { TierBadge } from "@/components/ui/tier-badge";
 import { PlayerChip } from "@/components/ui/player-chip";
+import { Sparkline } from "@/components/ui/sparkline";
 import { percent } from "@/lib/utils/format";
 
-function Movement({ delta }: { delta?: number }) {
+function Movement({ delta, tone }: { delta?: number; tone: "default" | "live" }) {
   if (delta === undefined) return null;
+  const up = tone === "live" ? "text-red" : "text-lime";
   if (delta > 0)
-    return <span className="font-mono text-[10px] font-bold text-lime">▲{delta}</span>;
+    return <span className={cn("font-mono text-[10px] font-bold", up)}>▲{delta}</span>;
   if (delta < 0)
     return <span className="font-mono text-[10px] font-bold text-red">▼{-delta}</span>;
   return <span className="font-mono text-[10px] text-ink-faint">–</span>;
@@ -19,11 +21,15 @@ export function StandingRowItem({
   maxPoints,
   compact = false,
   showMovement = false,
+  movementTone = "default",
+  spark,
 }: {
   row: StandingRow;
   maxPoints: number;
   compact?: boolean;
   showMovement?: boolean;
+  movementTone?: "default" | "live";
+  spark?: number[];
 }) {
   const leader = row.rank === 1 && row.tier === "lion";
   return (
@@ -45,7 +51,7 @@ export function StandingRowItem({
 
       {showMovement && (
         <span className="w-7 shrink-0 text-center">
-          <Movement delta={row.delta} />
+          <Movement delta={row.delta} tone={movementTone} />
         </span>
       )}
 
@@ -77,6 +83,14 @@ export function StandingRowItem({
           </span>
         )}
       </span>
+
+      {!compact && spark && spark.length > 1 && (
+        <Sparkline
+          data={spark}
+          className="hidden h-7 w-16 shrink-0 md:block"
+          stroke={leader ? "var(--lime)" : "var(--ink-faint)"}
+        />
+      )}
 
       {!compact && (
         <span className="hidden w-14 shrink-0 text-right font-mono text-xs uppercase tracking-wider text-ink-dim sm:block">

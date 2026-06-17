@@ -4,10 +4,19 @@ import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
 import { getChampions, getMatches, getPicks, getPlayers } from "@/lib/dal/data";
 import { computeStandings, TIER_META } from "@/lib/dal/standings";
-import { contrarianScore, playerBySlug, playerTimeline } from "@/lib/dal/insights";
+import {
+  contrarianScore,
+  nemesis,
+  pickBias,
+  playerBySlug,
+  playerTimeline,
+  pointsTimeline,
+} from "@/lib/dal/insights";
 import { Panel, SectionHeading } from "@/components/ui/panel";
 import { PickPill } from "@/components/ui/pick";
 import { PlayerChip } from "@/components/ui/player-chip";
+import { Sparkline } from "@/components/ui/sparkline";
+import { CountUp } from "@/components/ui/count-up";
 import { flag } from "@/lib/utils/teams";
 import { formatDay, formatTime, percent } from "@/lib/utils/format";
 
@@ -51,6 +60,9 @@ export default async function PlayerPage({
   const timeline = playerTimeline(slug, matches, picks);
   const vsAiDiff = ai && !player.is_ai ? me.points - ai.points : null;
   const champion = champions.find((c) => c.player_slug === slug)?.team ?? null;
+  const nem = nemesis(slug, players, matches, picks);
+  const bias = pickBias(slug, picks);
+  const spark = pointsTimeline(slug, matches, picks);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
@@ -85,11 +97,20 @@ export default async function PlayerPage({
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <BigStat value={me.points} label="puncte" accent />
+            <BigStat value={<CountUp value={me.points} />} label="puncte" accent />
             <BigStat value={me.played ? percent(me.accuracy) : "—"} label="acuratețe" />
             <BigStat value={me.bestStreak} label="cea mai bună serie" />
             <BigStat value={contrarian} label="ponturi contrarianiste" />
           </div>
+
+          {spark.length > 1 && (
+            <div className="mt-6 border-t border-line pt-4">
+              <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+                Evoluția punctelor
+              </p>
+              <Sparkline data={spark} className="h-12 w-full" />
+            </div>
+          )}
 
           {(champion || vsAiDiff !== null) && (
             <div className="mt-6 space-y-2 border-t border-line pt-4 font-sans text-base text-ink-dim">
@@ -120,6 +141,51 @@ export default async function PlayerPage({
           )}
         </div>
       </Panel>
+
+      {/* style & rivalry */}
+      {(bias.total > 0 || nem) && (
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {bias.total > 0 && (
+            <div className="border border-line bg-surface p-5 clip-notch">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-ink-dim">
+                Cum votează
+              </p>
+              <div className="mt-4 space-y-2.5">
+                <BiasBar label="1 · Gazde" value={bias.counts["1"]} total={bias.total} tone="text-lime" bar="bg-lime" />
+                <BiasBar label="X · Egal" value={bias.counts.X} total={bias.total} tone="text-ink-dim" bar="bg-ink-dim" />
+                <BiasBar label="2 · Oaspeți" value={bias.counts["2"]} total={bias.total} tone="text-amber" bar="bg-amber" />
+              </div>
+            </div>
+          )}
+
+          <div className="flex flex-col gap-4">
+            {nem && (
+              <Link
+                href={`/jucator/${nem.player.slug}`}
+                className="group block border border-line bg-surface p-5 transition-colors clip-notch hover:border-amber"
+              >
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-amber">
+                  Nemesis 😤
+                </p>
+                <p className="mt-2 font-display text-2xl font-black uppercase leading-none tracking-tight group-hover:text-amber">
+                  {nem.player.name}
+                </p>
+                <p className="mt-1 font-sans text-sm text-ink-dim">
+                  Te-a depășit de {nem.edge}{" "}
+                  {nem.edge === 1 ? "ori" : "ori"} la meciuri unde tu ai ratat.
+                </p>
+              </Link>
+            )}
+            <Link
+              href={`/cap-la-cap?a=${slug}`}
+              className="flex items-center justify-between border border-line-strong bg-bg-2 px-5 py-4 font-display text-lg font-bold uppercase tracking-tight transition-colors clip-notch hover:border-lime hover:text-lime"
+            >
+              Compară cap la cap
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* timeline */}
       <SectionHeading className="mt-10" kicker="Istoric" title="Toate pronosticurile" />
@@ -172,7 +238,7 @@ function BigStat({
   label,
   accent,
 }: {
-  value: string | number;
+  value: React.ReactNode;
   label: string;
   accent?: boolean;
 }) {
@@ -189,6 +255,35 @@ function BigStat({
       <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
         {label}
       </p>
+    </div>
+  );
+}
+
+function BiasBar({
+  label,
+  value,
+  total,
+  tone,
+  bar,
+}: {
+  label: string;
+  value: number;
+  total: number;
+  tone: string;
+  bar: string;
+}) {
+  const pct = total > 0 ? Math.round((value / total) * 100) : 0;
+  return (
+    <div>
+      <div className="mb-1 flex items-baseline justify-between">
+        <span className={cn("font-mono text-[11px] uppercase tracking-wider", tone)}>
+          {label}
+        </span>
+        <span className="font-mono text-xs tabular-nums text-ink-dim">{pct}%</span>
+      </div>
+      <div className="h-1.5 w-full overflow-hidden bg-bg">
+        <div className={cn("h-full", bar)} style={{ width: `${pct}%` }} />
+      </div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import type { Match, Pick, PickRow, Player, StandingRow } from "@/lib/types";
-import { consensus, finishedMatches, isFinished } from "./standings";
+import { computeStandings, consensus, finishedMatches, isFinished } from "./standings";
 import { dayKey } from "@/lib/utils/format";
 
 export function splitMatches(matches: Match[]) {
@@ -109,6 +109,174 @@ export function contrarianScore(
 
 export function playerBySlug(players: Player[], slug: string): Player | undefined {
   return players.find((p) => p.slug === slug);
+}
+
+/** Provisional 1/X/2 from a match's current goals (for live projections). */
+export function liveOutcome(m: Match): Pick | null {
+  if (m.home_goals == null || m.away_goals == null) return null;
+  return m.home_goals > m.away_goals ? "1" : m.home_goals < m.away_goals ? "2" : "X";
+}
+
+/** Picks lock the moment a match kicks off (or once it's live/finished). */
+export function isLocked(m: Match): boolean {
+  if (m.status !== "scheduled") return true;
+  const d = m.kickoff_at ? new Date(m.kickoff_at).getTime() : null;
+  return d != null && d <= Date.now();
+}
+
+/** Human players who haven't placed a pick on an upcoming match yet. */
+export function missingPickers(
+  match: Match,
+  players: Player[],
+  picks: PickRow[]
+): Player[] {
+  const have = new Set(
+    picks.filter((p) => p.match_id === match.id && p.pick).map((p) => p.player_slug)
+  );
+  return players.filter((p) => !p.is_ai && !have.has(p.slug));
+}
+
+/**
+ * Standings as if every live match ended at its current score — the "if it ends
+ * now" projection. Live matches are treated as finished with their provisional
+ * outcome; everything else is unchanged.
+ */
+export function projectedStandings(
+  players: Player[],
+  matches: Match[],
+  picks: PickRow[]
+): StandingRow[] {
+  const projected = matches.map((m) => {
+    if (m.status === "live") {
+      const o = liveOutcome(m);
+      if (o) return { ...m, status: "finished" as const, outcome: o };
+    }
+    return m;
+  });
+  return computeStandings(players, projected, picks);
+}
+
+/** Rank delta (current → projected) keyed by slug. Positive = climbing. */
+export function projectedMovement(
+  players: Player[],
+  matches: Match[],
+  picks: PickRow[]
+): Map<string, number> {
+  const now = new Map(
+    computeStandings(players, matches, picks).map((r) => [r.player.slug, r.rank])
+  );
+  const out = new Map<string, number>();
+  for (const r of projectedStandings(players, matches, picks)) {
+    const cur = now.get(r.player.slug) ?? r.rank;
+    out.set(r.player.slug, cur - r.rank);
+  }
+  return out;
+}
+
+export interface H2HRow {
+  match: Match;
+  a: Pick | null;
+  b: Pick | null;
+  aRight: boolean;
+  bRight: boolean;
+}
+export interface H2HResult {
+  rows: H2HRow[];
+  aWins: number; // shared matches a nailed and b missed
+  bWins: number;
+  agreed: number; // both picked the same
+  shared: number; // matches both placed a pick on
+  aPoints: number; // overall correct picks (whole tournament)
+  bPoints: number;
+}
+
+/** Head-to-head between two players across finished matches. */
+export function headToHead(
+  aSlug: string,
+  bSlug: string,
+  matches: Match[],
+  picks: PickRow[]
+): H2HResult {
+  const pick = (slug: string, id: number) =>
+    picks.find((p) => p.match_id === id && p.player_slug === slug)?.pick ?? null;
+
+  const rows: H2HRow[] = [];
+  let aWins = 0;
+  let bWins = 0;
+  let agreed = 0;
+  let shared = 0;
+  let aPoints = 0;
+  let bPoints = 0;
+
+  for (const m of finishedMatches(matches)) {
+    if (!m.outcome) continue;
+    const a = pick(aSlug, m.id);
+    const b = pick(bSlug, m.id);
+    const aRight = a !== null && a === m.outcome;
+    const bRight = b !== null && b === m.outcome;
+    if (aRight) aPoints++;
+    if (bRight) bPoints++;
+    if (a === null && b === null) continue;
+    rows.push({ match: m, a, b, aRight, bRight });
+    if (a !== null && b !== null) {
+      shared++;
+      if (a === b) agreed++;
+      if (aRight && !bRight) aWins++;
+      if (bRight && !aRight) bWins++;
+    }
+  }
+  return { rows: rows.reverse(), aWins, bWins, agreed, shared, aPoints, bPoints };
+}
+
+export interface Nemesis {
+  player: Player;
+  edge: number; // net matches the opponent called right while you missed
+}
+
+/** The rival who most often nailed it when you blew it (min 1 net edge). */
+export function nemesis(
+  slug: string,
+  players: Player[],
+  matches: Match[],
+  picks: PickRow[]
+): Nemesis | null {
+  let best: Nemesis | null = null;
+  for (const opp of players) {
+    if (opp.slug === slug) continue;
+    const { aWins, bWins } = headToHead(slug, opp.slug, matches, picks);
+    const edge = bWins - aWins; // opponent's net advantage over me
+    if (edge > 0 && (!best || edge > best.edge)) best = { player: opp, edge };
+  }
+  return best;
+}
+
+/** Share of a player's 1 / X / 2 calls (only non-null picks). */
+export function pickBias(slug: string, picks: PickRow[]): { counts: Record<Pick, number>; total: number } {
+  const counts: Record<Pick, number> = { "1": 0, X: 0, "2": 0 };
+  let total = 0;
+  for (const p of picks) {
+    if (p.player_slug === slug && p.pick) {
+      counts[p.pick]++;
+      total++;
+    }
+  }
+  return { counts, total };
+}
+
+/** Points-after-each-finished-match, chronological — feeds the sparkline. */
+export function pointsTimeline(
+  slug: string,
+  matches: Match[],
+  picks: PickRow[]
+): number[] {
+  const own = new Map<number, Pick | null>();
+  for (const p of picks) if (p.player_slug === slug) own.set(p.match_id, p.pick);
+  let running = 0;
+  return finishedMatches(matches).map((m) => {
+    const pick = own.get(m.id) ?? null;
+    if (pick !== null && pick === m.outcome) running++;
+    return running;
+  });
 }
 
 export interface DailyRecap {

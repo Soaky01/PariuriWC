@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getMatches, getPicks, getPlayers } from "@/lib/dal/data";
 import { computeStandings, finishedMatches, standingsMovement } from "@/lib/dal/standings";
-import { humanVsAi } from "@/lib/dal/insights";
+import {
+  humanVsAi,
+  pointsTimeline,
+  projectedMovement,
+  projectedStandings,
+} from "@/lib/dal/insights";
 import { ClasamentBoard } from "@/components/standings/clasament-board";
+import { LiveRefresher } from "@/components/live/live-refresher";
 import { Panel } from "@/components/ui/panel";
 
 export const revalidate = 60;
@@ -16,12 +23,32 @@ export default async function ClasamentPage() {
   ]);
   const standings = computeStandings(players, matches, picks);
   const movement = standingsMovement(players, matches, picks);
-  const rows = standings.map((r) => ({ ...r, delta: movement.get(r.player.slug) }));
+  const sparks = new Map(
+    players.map((p) => [p.slug, pointsTimeline(p.slug, matches, picks)])
+  );
+  const rows = standings.map((r) => ({
+    ...r,
+    delta: movement.get(r.player.slug),
+    spark: sparks.get(r.player.slug) ?? [],
+  }));
   const finishedCount = finishedMatches(matches).length;
   const vsAi = humanVsAi(standings);
 
+  const hasLive = matches.some((m) => m.status === "live");
+  const projected = hasLive
+    ? (() => {
+        const move = projectedMovement(players, matches, picks);
+        return projectedStandings(players, matches, picks).map((r) => ({
+          ...r,
+          delta: move.get(r.player.slug),
+          spark: sparks.get(r.player.slug) ?? [],
+        }));
+      })()
+    : undefined;
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      {hasLive && <LiveRefresher />}
       <header className="border-b border-line-strong pb-6">
         <p className="font-mono text-xs font-bold uppercase tracking-[0.34em] text-lime">
           Cursa pentru 🦁
@@ -32,10 +59,16 @@ export default async function ClasamentPage() {
         <p className="mt-3 font-mono text-sm uppercase tracking-wider text-ink-dim">
           După {finishedCount} meciuri din 72 · 1 punct pentru fiecare 1/X/2 corect
         </p>
+        <Link
+          href="/cap-la-cap"
+          className="mt-4 inline-flex items-center gap-2 border border-line-strong bg-surface px-3.5 py-1.5 font-display text-base font-bold uppercase tracking-wide transition-colors clip-chip hover:border-lime hover:text-lime"
+        >
+          Duel cap la cap <span aria-hidden>→</span>
+        </Link>
       </header>
 
       <div className="mt-8">
-        <ClasamentBoard rows={rows} />
+        <ClasamentBoard rows={rows} projected={projected} />
       </div>
 
       {/* legend */}

@@ -7,7 +7,13 @@ import {
   finishedMatches,
   picksForMatch,
 } from "@/lib/dal/standings";
-import { brainCalls, dailyRecap, humanVsAi, splitMatches } from "@/lib/dal/insights";
+import {
+  brainCalls,
+  dailyRecap,
+  humanVsAi,
+  missingPickers,
+  splitMatches,
+} from "@/lib/dal/insights";
 import { PlayerChip } from "@/components/ui/player-chip";
 import { formatDay } from "@/lib/utils/format";
 import { SectionHeading, ButtonLink } from "@/components/ui/panel";
@@ -159,7 +165,12 @@ export default async function HomePage() {
               <SectionHeading kicker="Urmează" title="Meciuri" href="/meciuri" />
               <div className="mt-5 space-y-3">
                 {nextOnes.map((m) => (
-                  <MatchCard key={m.id} match={m} consensus={consensus(picks, m.id)} />
+                  <MatchCard
+                    key={m.id}
+                    match={m}
+                    consensus={consensus(picks, m.id)}
+                    missing={missingPickers(m, players, picks).length}
+                  />
                 ))}
               </div>
             </div>

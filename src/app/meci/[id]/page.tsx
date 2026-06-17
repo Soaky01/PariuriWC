@@ -4,6 +4,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
 import { getMatches, getPicks, getPlayers } from "@/lib/dal/data";
 import { consensus, picksForMatch } from "@/lib/dal/standings";
+import { isLocked, missingPickers } from "@/lib/dal/insights";
 import { Scoreline, StatusPill } from "@/components/ui/score";
 import { OutcomeTag } from "@/components/ui/pick";
 import { ConsensusBar } from "@/components/ui/consensus-bar";
@@ -12,7 +13,8 @@ import { LiveRefresher } from "@/components/live/live-refresher";
 import { Panel, SectionHeading } from "@/components/ui/panel";
 import { flag } from "@/lib/utils/teams";
 import { formatDayLong, formatTime } from "@/lib/utils/format";
-import { fetchMatchEvents, type GoalEvent } from "@/lib/providers/espn-summary";
+import { fetchMatchSummary, type GoalEvent } from "@/lib/providers/espn-summary";
+import { MatchDetails } from "@/components/match/match-details";
 
 export const revalidate = 60;
 
@@ -41,18 +43,17 @@ export default async function MatchPage({
   const match = matches.find((m) => m.id === Number(id));
   if (!match) notFound();
 
-  const goals =
-    match.provider_fixture_id && match.status !== "scheduled"
-      ? await fetchMatchEvents(
-          match.provider_fixture_id,
-          match.home,
-          match.away,
-          { revalidate: 60 }
-        )
-      : [];
+  const summary = match.provider_fixture_id
+    ? await fetchMatchSummary(match.provider_fixture_id, match.home, match.away, {
+        revalidate: 60,
+      })
+    : null;
+  const goals = summary?.goals ?? [];
 
   const matchPicks = picksForMatch(picks, match.id);
   const cons = consensus(picks, match.id);
+  const locked = isLocked(match);
+  const missing = match.status === "scheduled" ? missingPickers(match, players, picks) : [];
   const finished = match.status === "finished" && match.outcome !== null;
   const correct =
     finished
@@ -116,12 +117,55 @@ export default async function MatchPage({
         </div>
       </Panel>
 
+      {summary && (
+        <MatchDetails
+          home={match.home}
+          away={match.away}
+          goals={summary.goals}
+          cards={summary.cards}
+          subs={summary.subs}
+          info={summary.info}
+          stats={summary.stats}
+          lineups={summary.lineups}
+          form={summary.form}
+        />
+      )}
+
       {/* picks */}
       <SectionHeading
         className="mt-10"
         kicker="Pronosticuri"
         title="Cine ce a zis"
       />
+
+      {match.status === "scheduled" && (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {locked ? (
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-ink-dim">
+              🔒 Pronosticuri închise
+            </span>
+          ) : missing.length === 0 ? (
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-lime">
+              ✓ Toți au pariat
+            </span>
+          ) : (
+            <>
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-amber">
+                {missing.length} lipsesc:
+              </span>
+              {missing.map((p) => (
+                <span
+                  key={p.slug}
+                  className="border border-line bg-bg-2 px-2 py-0.5 font-display text-sm font-bold uppercase tracking-tight text-ink-dim"
+                >
+                  {p.name}
+                </span>
+              ))}
+            </>
+          )}
+        </div>
+      )}
+
       <div className="mt-5">
         <PickGrid players={players} picks={matchPicks} match={match} />
       </div>
