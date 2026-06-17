@@ -47,10 +47,12 @@ function TeamRow({
 export function MatchCard({
   match,
   consensus,
+  missing,
   className,
 }: {
   match: Match;
   consensus?: { counts: Record<Pick, number>; total: number };
+  missing?: number;
   className?: string;
 }) {
   const shown = match.status === "finished" || match.status === "live";
@@ -71,11 +73,18 @@ export function MatchCard({
           {rel ? <span className="text-amber">{rel} · </span> : null}
           {formatDay(match.kickoff_at)} · {formatTime(match.kickoff_at)}
         </span>
-        <StatusPill
-          status={match.status}
-          time={formatTime(match.kickoff_at)}
-          minute={match.minute}
-        />
+        <span className="flex items-center gap-2">
+          {match.status === "scheduled" && missing != null && missing > 0 && (
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber">
+              {missing} lipsesc
+            </span>
+          )}
+          <StatusPill
+            status={match.status}
+            time={formatTime(match.kickoff_at)}
+            minute={match.minute}
+          />
+        </span>
       </div>
 
       <div className="space-y-1.5">

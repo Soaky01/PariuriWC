@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils/cn";
 import type { StandingRow } from "@/lib/types";
 import { StandingRowItem } from "./standing-row";
 
+export type BoardRow = StandingRow & { delta?: number; spark?: number[] };
+
 const SORTS = [
   { key: "puncte", label: "Puncte" },
   { key: "acuratete", label: "Acuratețe" },
@@ -12,20 +14,30 @@ const SORTS = [
 ] as const;
 
 type SortKey = (typeof SORTS)[number]["key"];
+type Mode = SortKey | "live";
 
-export function ClasamentBoard({ rows }: { rows: StandingRow[] }) {
-  const [sort, setSort] = useState<SortKey>("puncte");
+export function ClasamentBoard({
+  rows,
+  projected,
+}: {
+  rows: BoardRow[];
+  projected?: BoardRow[];
+}) {
+  const [mode, setMode] = useState<Mode>("puncte");
   const maxPoints = Math.max(1, ...rows.map((r) => r.points));
 
+  const live = mode === "live" && projected;
+
   const sorted = useMemo(() => {
+    if (mode === "live" && projected) return projected; // already rank-sorted
     const copy = [...rows];
-    if (sort === "acuratete")
+    if (mode === "acuratete")
       copy.sort((a, b) => b.accuracy - a.accuracy || b.points - a.points);
-    else if (sort === "serie")
+    else if (mode === "serie")
       copy.sort((a, b) => b.streak - a.streak || b.bestStreak - a.bestStreak || b.points - a.points);
     // "puncte" keeps the incoming (official) order
     return copy;
-  }, [rows, sort]);
+  }, [rows, projected, mode]);
 
   return (
     <div>
@@ -34,10 +46,10 @@ export function ClasamentBoard({ rows }: { rows: StandingRow[] }) {
           <button
             key={opt.key}
             type="button"
-            onClick={() => setSort(opt.key)}
+            onClick={() => setMode(opt.key)}
             className={cn(
               "border px-3.5 py-1.5 font-display text-base font-bold uppercase tracking-wide transition-colors clip-chip",
-              sort === opt.key
+              mode === opt.key
                 ? "border-lime bg-lime text-on-lime"
                 : "border-line-strong bg-surface text-ink-dim hover:border-lime hover:text-ink"
             )}
@@ -45,7 +57,28 @@ export function ClasamentBoard({ rows }: { rows: StandingRow[] }) {
             {opt.label}
           </button>
         ))}
+        {projected && (
+          <button
+            type="button"
+            onClick={() => setMode("live")}
+            className={cn(
+              "inline-flex items-center gap-1.5 border px-3.5 py-1.5 font-display text-base font-bold uppercase tracking-wide transition-colors clip-chip",
+              mode === "live"
+                ? "border-red bg-red text-bg"
+                : "border-red/60 bg-red/10 text-red hover:bg-red/20"
+            )}
+          >
+            <span className="h-1.5 w-1.5 animate-live bg-current" aria-hidden />
+            Dacă se termină acum
+          </button>
+        )}
       </div>
+
+      {live && (
+        <p className="mb-3 font-mono text-[11px] uppercase tracking-wider text-red">
+          Clasament proiectat cu scorul de pe teren chiar acum
+        </p>
+      )}
 
       <div className="divide-y divide-line border border-line-strong bg-surface clip-notch">
         {sorted.map((row) => (
@@ -53,7 +86,9 @@ export function ClasamentBoard({ rows }: { rows: StandingRow[] }) {
             key={row.player.slug}
             row={row}
             maxPoints={maxPoints}
-            showMovement={sort === "puncte"}
+            spark={row.spark}
+            showMovement={mode === "puncte" || mode === "live"}
+            movementTone={mode === "live" ? "live" : "default"}
           />
         ))}
       </div>
