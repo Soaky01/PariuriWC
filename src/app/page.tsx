@@ -15,6 +15,7 @@ import {
   splitMatches,
 } from "@/lib/dal/insights";
 import { PlayerChip } from "@/components/ui/player-chip";
+import { factOfTheDay } from "@/lib/data/fun-facts";
 import { formatDay } from "@/lib/utils/format";
 import { SectionHeading, ButtonLink } from "@/components/ui/panel";
 import { MatchCard } from "@/components/match/match-card";
@@ -49,6 +50,9 @@ export default async function HomePage() {
     : upcoming[0]
       ? "Următorul meci"
       : "Ultimul rezultat";
+  const featuredMissing =
+    featured?.status === "scheduled" ? missingPickers(featured, players, picks) : [];
+  const fact = factOfTheDay();
 
   const nextOnes = upcoming.filter((m) => m.id !== featured?.id).slice(0, 3);
   const recent = finished.filter((m) => m.id !== featured?.id).slice(0, 3);
@@ -90,6 +94,22 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ---------- FUN FACT OF THE DAY ---------- */}
+      <Link
+        href={`/meci/${fact.matchId}`}
+        className="mt-5 flex items-start gap-2.5 border border-line bg-bg-2 px-4 py-3 clip-notch transition-colors hover:border-lime"
+      >
+        <span className="text-lg leading-none" aria-hidden>
+          💡
+        </span>
+        <span className="min-w-0">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-lime">
+            Știai că?
+          </span>
+          <span className="mt-0.5 block text-sm leading-snug text-ink-dim">{fact.fact}</span>
+        </span>
+      </Link>
+
       {/* ---------- FEATURED MATCH + PICKS ---------- */}
       {featured && (
         <section className="mt-6">
@@ -99,6 +119,7 @@ export default async function HomePage() {
             picks={picksForMatch(picks, featured.id)}
             consensus={consensus(picks, featured.id)}
             label={featuredLabel}
+            missing={featuredMissing}
           />
         </section>
       )}

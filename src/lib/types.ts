@@ -27,6 +27,8 @@ export interface Match {
   provider_fixture_id: number | null;
   /** Live clock label (e.g. "45'", "Pauză"), set at read time for live matches. */
   minute?: string | null;
+  /** Short trivia about the fixture, overlaid at read time from data/fun-facts. */
+  fun_fact?: string | null;
 }
 
 export interface PickRow {

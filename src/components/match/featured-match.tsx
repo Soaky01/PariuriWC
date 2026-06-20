@@ -14,15 +14,19 @@ export function FeaturedMatch({
   picks,
   consensus,
   label,
+  missing = [],
 }: {
   match: Match;
   players: Player[];
   picks: Map<string, Pick | null>;
   consensus: { counts: Record<Pick, number>; total: number };
   label: string;
+  /** Human players who haven't picked this (scheduled) match yet. */
+  missing?: Player[];
 }) {
   const rel = relativeDay(match.kickoff_at);
   const finished = match.status === "finished" && match.outcome !== null;
+  const scheduled = match.status === "scheduled";
 
   return (
     <div className="border border-line-strong bg-surface clip-notch">
@@ -69,6 +73,30 @@ export function FeaturedMatch({
               total={consensus.total}
               outcome={match.outcome}
             />
+          </div>
+        )}
+
+        {scheduled && (
+          <div className="mx-auto mt-5 max-w-md">
+            {missing.length === 0 ? (
+              <p className="text-center font-mono text-xs font-bold uppercase tracking-wider text-lime">
+                ✓ Toți au pariat
+              </p>
+            ) : (
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-amber">
+                  🔔 {missing.length} încă n-au pariat:
+                </span>
+                {missing.map((p) => (
+                  <span
+                    key={p.slug}
+                    className="border border-line bg-bg-2 px-2 py-0.5 font-display text-sm font-bold uppercase tracking-tight text-ink-dim"
+                  >
+                    {p.name}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>

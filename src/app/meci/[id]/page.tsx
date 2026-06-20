@@ -60,6 +60,21 @@ export default async function MatchPage({
       ? [...matchPicks.values()].filter((p) => p === match.outcome).length
       : 0;
 
+  // Hit/miss highlight: who nailed the result, and was it an upset?
+  const callers = finished
+    ? players.filter((p) => matchPicks.get(p.slug) === match.outcome)
+    : [];
+  const missedCount = finished
+    ? players.filter((p) => {
+        const pk = matchPicks.get(p.slug);
+        return pk != null && pk !== match.outcome;
+      }).length
+    : 0;
+  const surprise =
+    finished && match.outcome != null && cons.total > 0
+      ? cons.counts[match.outcome] / cons.total <= 0.4
+      : false;
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       {match.status === "live" && <LiveRefresher />}
@@ -116,6 +131,62 @@ export default async function MatchPage({
           )}
         </div>
       </Panel>
+
+      {finished && (
+        <div
+          className={cn(
+            "mt-4 border px-4 py-3 clip-notch",
+            surprise ? "border-amber/50 bg-amber/[0.06]" : "border-line bg-bg-2"
+          )}
+        >
+          <div className="flex items-center gap-2">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-lime">
+              Cine a prins
+            </p>
+            {surprise && (
+              <span className="border border-amber/60 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-amber">
+                🔥 Surpriză
+              </span>
+            )}
+            {missedCount > 0 && (
+              <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+                {missedCount} au ratat
+              </span>
+            )}
+          </div>
+          {callers.length > 0 ? (
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {callers.map((p) => (
+                <Link
+                  key={p.slug}
+                  href={`/jucator/${p.slug}`}
+                  className="border border-lime/40 bg-lime/[0.06] px-2 py-0.5 font-display text-sm font-bold uppercase tracking-tight text-lime transition-colors hover:border-lime"
+                >
+                  {p.name}
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-2 font-display text-base font-bold uppercase tracking-tight text-ink-dim">
+              Nimeni n-a prins-o 😅
+            </p>
+          )}
+        </div>
+      )}
+
+      {match.fun_fact && (
+        <div className="mt-4 flex items-start gap-2.5 border border-line bg-bg-2 px-4 py-3 clip-notch">
+          <span className="text-lg leading-none" aria-hidden>
+            💡
+          </span>
+          <div>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-lime">
+              Fun fact
+            </p>
+            <p className="mt-1 text-sm leading-snug text-ink-dim">{match.fun_fact}</p>
+          </div>
+        </div>
+      )}
 
       {summary && (
         <MatchDetails

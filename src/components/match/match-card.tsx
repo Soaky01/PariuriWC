@@ -100,6 +100,13 @@ export function MatchCard({
           outcome={match.outcome}
         />
       )}
+
+      {match.fun_fact && (
+        <p className="mt-3 flex gap-1.5 border-t border-line pt-2.5 font-mono text-[11px] leading-snug text-ink-faint">
+          <span aria-hidden>💡</span>
+          <span className="italic">{match.fun_fact}</span>
+        </p>
+      )}
     </Link>
   );
 }

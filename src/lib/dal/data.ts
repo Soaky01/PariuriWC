@@ -5,8 +5,16 @@ import { supabaseEnabled } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import { autoScoresEnabled, fetchFixtures } from "@/lib/providers/scores";
 import { overlayResults } from "@/lib/providers/overlay";
+import { FUN_FACTS } from "@/lib/data/fun-facts";
 
 const SEED = seedJson as unknown as SeedData;
+
+/** Attach the per-match fun fact (by id) to every match, whatever the source. */
+function attachFunFacts(matches: Match[]): Match[] {
+  return matches.map((m) =>
+    m.fun_fact ? m : { ...m, fun_fact: FUN_FACTS[m.id] ?? null }
+  );
+}
 
 // How long (seconds) to cache live fixtures on the read path. ESPN is free with
 // no quota, so we refresh often — 45s keeps scores + the match minute fresh,
@@ -39,7 +47,7 @@ export const getMatches = cache(async (): Promise<Match[]> => {
     try {
       const sb = await createClient();
       const { data } = await sb.from("matches").select("*");
-      if (data && data.length) return sortMatches(data as Match[]);
+      if (data && data.length) return attachFunFacts(sortMatches(data as Match[]));
     } catch {
       // fall through to seed/API
     }
@@ -49,11 +57,12 @@ export const getMatches = cache(async (): Promise<Match[]> => {
   //    Falls back silently to the seed on any error.
   if (autoScoresEnabled()) {
     const { fixtures } = await fetchFixtures({ revalidate: SCORES_REVALIDATE });
-    if (fixtures.length) return sortMatches(overlayResults(SEED.matches, fixtures));
+    if (fixtures.length)
+      return attachFunFacts(sortMatches(overlayResults(SEED.matches, fixtures)));
   }
 
   // 3) Plain seed.
-  return sortMatches(SEED.matches);
+  return attachFunFacts(sortMatches(SEED.matches));
 });
 
 export const getPicks = cache(async (): Promise<PickRow[]> => {
