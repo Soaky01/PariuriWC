@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { fetchGroups } from "@/lib/providers/espn-groups";
-import { flag } from "@/lib/utils/teams";
+import { teamSlug, teamNameFromSlug } from "@/lib/utils/teams";
+import { Flag } from "@/components/ui/flag";
 import { cn } from "@/lib/utils/cn";
 
 export const revalidate = 300;
@@ -59,12 +61,19 @@ export default async function GrupePage() {
                       {i + 1}
                     </span>
                     <span className="flex min-w-0 items-center gap-1.5">
-                      <span className="text-sm" aria-hidden>
-                        {flag(t.name)}
-                      </span>
-                      <span className="truncate font-display text-sm font-bold uppercase tracking-tight">
-                        {t.name}
-                      </span>
+                      <Flag name={t.name} size="xs" />
+                      {teamNameFromSlug(teamSlug(t.name)) ? (
+                        <Link
+                          href={`/echipa/${teamSlug(t.name)}`}
+                          className="truncate font-display text-sm font-bold uppercase tracking-tight transition-colors hover:text-lime"
+                        >
+                          {t.name}
+                        </Link>
+                      ) : (
+                        <span className="truncate font-display text-sm font-bold uppercase tracking-tight">
+                          {t.name}
+                        </span>
+                      )}
                     </span>
                     <span className="text-center font-mono text-xs tabular text-ink-dim">
                       {t.played}

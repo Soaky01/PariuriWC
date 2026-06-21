@@ -4,7 +4,8 @@ import { Scoreline, StatusPill } from "@/components/ui/score";
 import { OutcomeTag } from "@/components/ui/pick";
 import { ConsensusBar } from "@/components/ui/consensus-bar";
 import { PickGrid } from "@/components/match/pick-grid";
-import { flag } from "@/lib/utils/teams";
+import { teamSlug } from "@/lib/utils/teams";
+import { Flag } from "@/components/ui/flag";
 import { formatDayLong, formatTime, relativeDay } from "@/lib/utils/format";
 import { Countdown } from "@/components/live/countdown";
 
@@ -134,16 +135,15 @@ function TeamSide({
         align === "right" ? "items-end text-right" : "items-start text-left"
       }`}
     >
-      <span className="text-3xl leading-none sm:text-4xl" aria-hidden>
-        {flag(name)}
-      </span>
-      <span
-        className={`font-display text-xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-2xl ${
+      <Flag name={name} size="lg" className="shadow-hard sm:h-9 sm:w-[3.375rem]" />
+      <Link
+        href={`/echipa/${teamSlug(name)}`}
+        className={`font-display text-xl font-extrabold uppercase leading-[0.95] tracking-tight transition-opacity hover:opacity-80 sm:text-2xl ${
           tone === "home" ? "text-lime" : "text-amber"
         }`}
       >
         {name}
-      </span>
+      </Link>
     </div>
   );
 }

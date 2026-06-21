@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ChampionPick, Player } from "@/lib/types";
 import { PlayerChip } from "@/components/ui/player-chip";
-import { flag } from "@/lib/utils/teams";
+import { Flag } from "@/components/ui/flag";
 
 /** Who bet on which team to win the World Cup, grouped by team. */
 export function ChampionBoard({
@@ -31,9 +31,7 @@ export function ChampionBoard({
         <div key={team} className="border border-line-strong bg-surface p-4 clip-notch">
           <div className="flex items-center justify-between gap-2 border-b border-line pb-3">
             <span className="flex min-w-0 items-center gap-2">
-              <span className="text-2xl" aria-hidden>
-                {flag(team)}
-              </span>
+              <Flag name={team} size="md" />
               <span className="truncate font-display text-2xl font-black uppercase tracking-tight">
                 {team}
               </span>

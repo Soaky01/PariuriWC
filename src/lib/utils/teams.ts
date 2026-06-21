@@ -88,3 +88,25 @@ export function flag(name: string): string {
     A + cc.charCodeAt(1) - 65
   );
 }
+
+/** URL-friendly slug for a team name, e.g. "Arabia Saudita" -> "arabia-saudita". */
+export function teamSlug(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** Every team name we know about (the canonical tournament roster). */
+export const ALL_TEAM_NAMES = Object.keys(TEAM_CODES);
+
+const SLUG_TO_NAME: Record<string, string> = Object.fromEntries(
+  ALL_TEAM_NAMES.map((name) => [teamSlug(name), name])
+);
+
+/** Reverse a slug back to the Romanian team name, or null if unknown. */
+export function teamNameFromSlug(slug: string): string | null {
+  return SLUG_TO_NAME[slug] ?? null;
+}

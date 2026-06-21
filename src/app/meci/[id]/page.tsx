@@ -11,10 +11,12 @@ import { ConsensusBar } from "@/components/ui/consensus-bar";
 import { PickGrid } from "@/components/match/pick-grid";
 import { LiveRefresher } from "@/components/live/live-refresher";
 import { Panel, SectionHeading } from "@/components/ui/panel";
-import { flag } from "@/lib/utils/teams";
+import { teamSlug } from "@/lib/utils/teams";
+import { Flag } from "@/components/ui/flag";
 import { formatDayLong, formatTime } from "@/lib/utils/format";
 import { fetchMatchSummary, type GoalEvent } from "@/lib/providers/espn-summary";
 import { MatchDetails } from "@/components/match/match-details";
+import { TeamSchedule } from "@/components/match/team-schedule";
 
 export const revalidate = 60;
 
@@ -42,6 +44,13 @@ export default async function MatchPage({
   ]);
   const match = matches.find((m) => m.id === Number(id));
   if (!match) notFound();
+
+  const homeMatches = matches.filter(
+    (m) => m.home === match.home || m.away === match.home
+  );
+  const awayMatches = matches.filter(
+    (m) => m.home === match.away || m.away === match.away
+  );
 
   const summary = match.provider_fixture_id
     ? await fetchMatchSummary(match.provider_fixture_id, match.home, match.away, {
@@ -100,14 +109,14 @@ export default async function MatchPage({
             />
           </div>
 
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-6">
-            <Team name={match.home} align="right" tone="home" />
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-6">
+            <Team name={match.home} tone="home" />
             <Scoreline
               home={match.home_goals}
               away={match.away_goals}
               status={match.status}
             />
-            <Team name={match.away} align="left" tone="away" />
+            <Team name={match.away} tone="away" />
           </div>
 
           {goals.length > 0 && <GoalEvents goals={goals} />}
@@ -187,6 +196,14 @@ export default async function MatchPage({
           </div>
         </div>
       )}
+
+      <TeamSchedule
+        home={match.home}
+        away={match.away}
+        homeMatches={homeMatches}
+        awayMatches={awayMatches}
+        currentId={match.id}
+      />
 
       {summary && (
         <MatchDetails
@@ -280,31 +297,25 @@ function GoalEvents({ goals }: { goals: GoalEvent[] }) {
 
 function Team({
   name,
-  align,
   tone,
 }: {
   name: string;
-  align: "left" | "right";
   tone: "home" | "away";
 }) {
   return (
-    <div
-      className={cn(
-        "flex min-w-0 flex-col gap-1",
-        align === "right" ? "items-end text-right" : "items-start text-left"
-      )}
+    <Link
+      href={`/echipa/${teamSlug(name)}`}
+      className="group flex min-w-0 flex-col items-center gap-2.5 text-center"
     >
-      <span className="text-3xl leading-none sm:text-4xl" aria-hidden>
-        {flag(name)}
-      </span>
+      <Flag name={name} size="xl" className="shadow-hard transition-transform group-hover:-translate-y-0.5 sm:h-14 sm:w-[5.25rem]" />
       <span
         className={cn(
-          "font-display text-xl font-bold uppercase leading-[0.95] tracking-tight sm:text-3xl",
+          "font-display text-base font-bold uppercase leading-[0.95] tracking-tight transition-colors group-hover:opacity-80 sm:text-2xl",
           tone === "home" ? "text-lime" : "text-amber"
         )}
       >
         {name}
       </span>
-    </div>
+    </Link>
   );
 }

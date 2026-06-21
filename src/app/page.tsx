@@ -22,7 +22,7 @@ import { MatchCard } from "@/components/match/match-card";
 import { FeaturedMatch } from "@/components/match/featured-match";
 import { StandingsTable } from "@/components/standings/standings-table";
 import { LiveRefresher } from "@/components/live/live-refresher";
-import { flag } from "@/lib/utils/teams";
+import { Flag } from "@/components/ui/flag";
 
 export const revalidate = 60;
 
@@ -222,7 +222,7 @@ export default async function HomePage() {
                 className="flex items-center justify-between gap-3 border border-line bg-surface px-4 py-3 transition-colors hover:border-lime"
               >
                 <span className="flex min-w-0 items-center gap-2 font-display text-base font-bold uppercase tracking-tight">
-                  <span aria-hidden>{flag(c.match.home)}</span>
+                  <Flag name={c.match.home} size="xs" />
                   <span className="truncate">
                     {c.match.home} {c.match.home_goals}-{c.match.away_goals} {c.match.away}
                   </span>

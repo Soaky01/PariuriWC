@@ -5,7 +5,7 @@ import { computeStandings, finishedMatches } from "@/lib/dal/standings";
 import { awards, brainCalls } from "@/lib/dal/insights";
 import { PlayerChip } from "@/components/ui/player-chip";
 import { SectionHeading } from "@/components/ui/panel";
-import { flag } from "@/lib/utils/teams";
+import { Flag } from "@/components/ui/flag";
 
 export const revalidate = 60;
 export const metadata: Metadata = { title: "Premii — CM 2026 × Ciucu" };
@@ -82,12 +82,12 @@ export default async function PremiiPage() {
                     className="flex items-center justify-between gap-3 border border-line bg-surface px-4 py-3 transition-colors hover:border-lime"
                   >
                     <span className="flex min-w-0 items-center gap-2 font-display text-lg font-bold uppercase tracking-tight">
-                      <span aria-hidden>{flag(c.match.home)}</span>
+                      <Flag name={c.match.home} size="xs" />
                       <span className="truncate">
                         {c.match.home} {c.match.home_goals}-{c.match.away_goals}{" "}
                         {c.match.away}
                       </span>
-                      <span aria-hidden>{flag(c.match.away)}</span>
+                      <Flag name={c.match.away} size="xs" />
                     </span>
                     <span className="shrink-0 font-mono text-xs uppercase tracking-wider text-lime">
                       doar {c.correctCount}/{c.totalPicks}
