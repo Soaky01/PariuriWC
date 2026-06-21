@@ -7,9 +7,9 @@ import { headToHead } from "@/lib/dal/insights";
 import { H2HSelectors } from "@/components/standings/h2h-selectors";
 import { PlayerChip } from "@/components/ui/player-chip";
 import { PickPill } from "@/components/ui/pick";
-import { flag } from "@/lib/utils/teams";
-import { formatDay } from "@/lib/utils/format";
-import type { Player } from "@/lib/types";
+import { Flag } from "@/components/ui/flag";
+import { formatDay, formatTime } from "@/lib/utils/format";
+import type { Match, Pick, Player } from "@/lib/types";
 
 export const revalidate = 60;
 export const metadata: Metadata = { title: "Cap la cap — CM 2026 × Ciucu" };
@@ -37,6 +37,23 @@ export default async function H2HPage({
   const b = players.find((p) => p.slug === bSlug)!;
   const h2h = headToHead(a.slug, b.slug, matches, picks);
   const disagreements = h2h.rows.filter((r) => r.a !== r.b);
+
+  // Both players' calls side by side, for played and upcoming matches.
+  const aPick = new Map(
+    picks.filter((p) => p.player_slug === a.slug).map((p) => [p.match_id, p.pick])
+  );
+  const bPick = new Map(
+    picks.filter((p) => p.player_slug === b.slug).map((p) => [p.match_id, p.pick])
+  );
+  const toRow = (m: Match) => ({
+    match: m,
+    pa: aPick.get(m.id) ?? null,
+    pb: bPick.get(m.id) ?? null,
+  });
+  // One chronological column: every match in the order it's played.
+  const allRows = [...matches]
+    .sort((x, y) => ((x.kickoff_at ?? "") < (y.kickoff_at ?? "") ? -1 : 1))
+    .map(toRow);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
@@ -75,53 +92,76 @@ export default async function H2HPage({
         <Tale a={h2h.agreed} b={h2h.agreed} label="la fel" single />
       </div>
 
-      {/* disagreements */}
-      <p className="mt-10 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-ink-dim">
-        Unde s-au contrazis · {disagreements.length} meciuri
-      </p>
-      {disagreements.length === 0 ? (
-        <p className="mt-4 font-mono text-sm text-ink-faint">
-          Au pariat la fel peste tot până acum.
-        </p>
-      ) : (
-        <div className="mt-4 divide-y divide-line border border-line-strong bg-surface clip-notch">
-          {disagreements.map(({ match, a: pa, b: pb, aRight, bRight }) => (
-            <Link
-              key={match.id}
-              href={`/meci/${match.id}`}
-              className="flex items-center gap-2 px-3 py-2.5 transition-colors hover:bg-surface-2 sm:px-4"
-            >
-              <PickPill
-                pick={pa}
-                state={aRight ? "correct" : "wrong"}
-                size="sm"
-                className="shrink-0"
-              />
-              <span className="flex min-w-0 flex-1 items-center justify-center gap-1.5 text-center font-display text-sm font-bold uppercase tracking-tight sm:text-base">
-                <span aria-hidden>{flag(match.home)}</span>
-                <span className="truncate">{match.home}</span>
-                <span className="px-1 font-mono text-ink-faint">
-                  {match.home_goals}-{match.away_goals}
-                </span>
-                <span className="truncate text-ink-dim">{match.away}</span>
-                <span aria-hidden>{flag(match.away)}</span>
-              </span>
-              <PickPill
-                pick={pb}
-                state={bRight ? "correct" : "wrong"}
-                size="sm"
-                className="shrink-0"
-              />
-            </Link>
-          ))}
-        </div>
-      )}
-      <p className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider">
+      {/* header legend */}
+      <div className="mt-10 flex items-center justify-between px-1 font-mono text-[10px] uppercase tracking-wider">
         <span className="text-lime">{a.name}</span>
-        <span className="text-ink-faint">{formatDay(disagreements[0]?.match.kickoff_at) || ""}</span>
+        <span className="text-ink-faint">Meci · {disagreements.length} dezacorduri</span>
         <span className="text-amber">{b.name}</span>
-      </p>
+      </div>
+
+      {/* one chronological column */}
+      <div className="mt-2 divide-y divide-line border border-line-strong bg-surface clip-notch">
+        {allRows.map(({ match, pa, pb }) => (
+          <H2HRow
+            key={match.id}
+            match={match}
+            pa={pa}
+            pb={pb}
+            played={match.status === "finished" && match.outcome != null}
+          />
+        ))}
+      </div>
     </div>
+  );
+}
+
+function H2HRow({
+  match,
+  pa,
+  pb,
+  played,
+}: {
+  match: Match;
+  pa: Pick | null;
+  pb: Pick | null;
+  played: boolean;
+}) {
+  const aRight = played && pa !== null && pa === match.outcome;
+  const bRight = played && pb !== null && pb === match.outcome;
+  const disagree = pa !== null && pb !== null && pa !== pb;
+  const bothRight = aRight && bRight;
+  const stateFor = (pick: Pick | null, right: boolean) =>
+    pick === null ? "pending" : !played ? "neutral" : right ? "correct" : "wrong";
+  return (
+    <Link
+      href={`/meci/${match.id}`}
+      className={cn(
+        "flex items-center gap-2 px-3 py-2.5 transition-colors hover:bg-surface-2 sm:px-4",
+        bothRight && "bg-lime/[0.05]",
+        disagree && "border-l-2 border-l-amber/60"
+      )}
+    >
+      <PickPill pick={pa} state={stateFor(pa, aRight)} size="sm" className="shrink-0" />
+      <span className="flex min-w-0 flex-1 flex-col items-center gap-0.5">
+        <span className="font-mono text-[9px] uppercase tracking-wider text-ink-faint">
+          {formatDay(match.kickoff_at)} · {formatTime(match.kickoff_at)}
+        </span>
+        <span className="flex min-w-0 items-center justify-center gap-1.5 text-center font-display text-sm font-bold uppercase tracking-tight sm:text-base">
+          <Flag name={match.home} size="xs" />
+          <span className="hidden truncate sm:inline">{match.home}</span>
+          {played ? (
+            <span className="px-1 font-mono text-ink">
+              {match.home_goals}-{match.away_goals}
+            </span>
+          ) : (
+            <span className="px-1 font-mono text-xs text-ink-faint">vs</span>
+          )}
+          <span className="hidden truncate text-ink-dim sm:inline">{match.away}</span>
+          <Flag name={match.away} size="xs" />
+        </span>
+      </span>
+      <PickPill pick={pb} state={stateFor(pb, bRight)} size="sm" className="shrink-0" />
+    </Link>
   );
 }
 

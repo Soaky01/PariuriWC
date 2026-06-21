@@ -66,6 +66,8 @@ export async function syncResults(): Promise<SyncResult> {
 
     updates.push({
       id: m.id,
+      // Follow ESPN's kickoff time so reschedules / seed typos self-correct.
+      ...(fx.kickoff ? { kickoff_at: fx.kickoff } : {}),
       home_goals: hg,
       away_goals: ag,
       status: fx.status,

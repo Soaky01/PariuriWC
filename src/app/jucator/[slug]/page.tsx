@@ -17,7 +17,7 @@ import { PickPill } from "@/components/ui/pick";
 import { PlayerChip } from "@/components/ui/player-chip";
 import { Sparkline } from "@/components/ui/sparkline";
 import { CountUp } from "@/components/ui/count-up";
-import { flag } from "@/lib/utils/teams";
+import { Flag } from "@/components/ui/flag";
 import { formatDay, formatTime, percent } from "@/lib/utils/format";
 
 export const revalidate = 60;
@@ -118,7 +118,7 @@ export default async function PlayerPage({
                 <p>
                   Mizează la titlu pe{" "}
                   <span className="font-bold text-ink">{champion}</span>{" "}
-                  <span aria-hidden>{flag(champion)}</span>
+                  <Flag name={champion} size="xs" className="ml-0.5 inline-block align-[-2px]" />
                 </p>
               )}
               {vsAiDiff !== null && (
@@ -214,7 +214,7 @@ export default async function PlayerPage({
                 {formatTime(match.kickoff_at)}
               </span>
               <span className="flex min-w-0 flex-1 items-center gap-2 font-display text-lg font-bold uppercase tracking-tight">
-                <span aria-hidden>{flag(match.home)}</span>
+                <Flag name={match.home} size="xs" />
                 <span className="truncate">{match.home}</span>
                 <span className="px-1 font-mono text-sm text-ink-faint">
                   {match.status === "finished"
@@ -222,7 +222,7 @@ export default async function PlayerPage({
                     : "v"}
                 </span>
                 <span className="truncate text-ink-dim">{match.away}</span>
-                <span aria-hidden>{flag(match.away)}</span>
+                <Flag name={match.away} size="xs" />
               </span>
               <PickPill pick={pick} state={state} size="sm" />
             </Link>

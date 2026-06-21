@@ -240,6 +240,105 @@ h1, h2, h3, h4, .font-display {
   border-radius: 1px;
 }
 
+/* ---- knockout bracket: mirrored wallchart with CSS connector elbows ---- */
+.ko-bracket {
+  --ko-gap: 1.25rem;
+  --ko-line: var(--line-strong);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+.ko-half {
+  display: flex;
+  align-items: stretch;
+  gap: var(--ko-gap);
+}
+/* mirror the right half so connectors point inward; un-mirror its content */
+.ko-half--right {
+  transform: scaleX(-1);
+}
+.ko-half--right .ko-card,
+.ko-half--right .ko-collabel {
+  transform: scaleX(-1);
+}
+
+.ko-colwrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 8.5rem;
+}
+.ko-col {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+}
+.ko-cell {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 5.25rem;
+}
+.ko-cell > .ko-card {
+  width: 100%;
+}
+
+/* horizontal feed line toward the next round */
+.ko-feed .ko-cell::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  width: var(--ko-gap);
+  top: 50%;
+  border-top: 2px solid var(--ko-line);
+}
+/* vertical line joining each pair (drawn on the lower cell, up to its sibling) */
+.ko-feed .ko-cell:nth-child(even)::before {
+  content: "";
+  position: absolute;
+  left: calc(100% + var(--ko-gap));
+  bottom: 50%;
+  height: 100%;
+  border-left: 2px solid var(--ko-line);
+}
+
+/* center column holding the final + trophy */
+.ko-center {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-width: 12rem;
+  padding: 0 var(--ko-gap);
+}
+.ko-finalwrap {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+.ko-final {
+  position: relative;
+  width: 100%;
+}
+/* gold stubs linking the final to both semifinals */
+.ko-final::before,
+.ko-final::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: var(--ko-gap);
+  border-top: 2px solid var(--amber);
+}
+.ko-final::before {
+  right: 100%;
+}
+.ko-final::after {
+  left: 100%;
+}
+
 /* honor reduced-motion: kill non-essential animation everywhere */
 @media (prefers-reduced-motion: reduce) {
   *,

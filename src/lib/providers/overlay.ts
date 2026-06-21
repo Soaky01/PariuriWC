@@ -44,6 +44,8 @@ export function applyFixture(m: Match, fixtures: ProviderFixture[]): Match {
       : null;
   return {
     ...m,
+    // Follow ESPN's kickoff time so reschedules / seed typos self-correct.
+    kickoff_at: fx.kickoff ?? m.kickoff_at,
     home_goals: hg,
     away_goals: ag,
     status: fx.status,
