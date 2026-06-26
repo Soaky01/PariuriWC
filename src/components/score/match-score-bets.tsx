@@ -6,6 +6,7 @@ import type { Match, Player } from "@/lib/types";
 import { addBet, listBets, removeBet, settle, type ScoreBet } from "@/lib/score-bets";
 import { SectionHeading } from "@/components/ui/panel";
 import { PlayerChip } from "@/components/ui/player-chip";
+import { flag } from "@/lib/utils/teams";
 
 const INPUT =
   "border border-line-strong bg-bg-2 px-3 py-2.5 font-display text-lg font-bold uppercase tracking-tight text-ink transition-colors clip-chip focus:border-lime";
@@ -88,9 +89,17 @@ export function MatchScoreBets({ match, players }: { match: Match; players: Play
         )}
 
         {bets.length > 0 && (
-          <div className="flex items-center justify-between gap-3 border-b border-line bg-bg-2 px-4 py-2.5">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-ink-dim">
-              Pot {result.pot} lei · {bets.length} {bets.length === 1 ? "pariu" : "pariuri"}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line bg-bg-2 px-4 py-3">
+            <span className="flex items-baseline gap-2.5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">
+                Pot
+              </span>
+              <span className="font-mono text-2xl font-bold leading-none tabular text-lime">
+                {result.pot} lei
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-ink-dim">
+                {bets.length} × {buyIn} lei
+              </span>
             </span>
             {result.status === "pending" && (
               <span className="font-mono text-[11px] uppercase tracking-wider text-ink-faint">
@@ -114,17 +123,23 @@ export function MatchScoreBets({ match, players }: { match: Match; players: Play
                   <span className="min-w-0 flex-1 truncate font-display text-base font-bold uppercase tracking-tight">
                     {nameOf(b.bettor_slug)}
                   </span>
-                  <span
-                    className={cn(
-                      "font-mono text-lg font-bold tabular",
-                      result.status === "pending"
-                        ? "text-ink"
-                        : won
-                          ? "text-lime"
-                          : "text-ink-faint line-through"
-                    )}
-                  >
-                    {b.pred_home}-{b.pred_away}
+                  <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-ink-faint tabular">
+                    {b.stake} lei
+                  </span>
+                  <span className="flex shrink-0 items-center gap-1.5 font-mono text-lg font-bold tabular">
+                    <span aria-hidden>{flag(match.home)}</span>
+                    <span
+                      className={cn(
+                        result.status === "pending"
+                          ? "text-ink"
+                          : won
+                            ? "text-lime"
+                            : "text-ink-faint line-through"
+                      )}
+                    >
+                      {b.pred_home}-{b.pred_away}
+                    </span>
+                    <span aria-hidden>{flag(match.away)}</span>
                   </span>
                   {result.status === "pending" && (
                     <button
@@ -234,14 +249,17 @@ function InlineForm({
         <label className="flex flex-col gap-1">
           <span className="font-mono text-[10px] uppercase tracking-wider text-ink-faint">Scor</span>
           <span className="flex items-center gap-2">
+            <span className="text-xl leading-none" aria-hidden>
+              {flag(match.home)}
+            </span>
             <input
               type="number"
               inputMode="numeric"
               min={0}
               value={home}
               onChange={(e) => setHome(e.target.value)}
-              aria-label="goluri gazde"
-              className={cn(INPUT, "w-16 text-center")}
+              aria-label={`goluri ${match.home}`}
+              className={cn(INPUT, "w-14 text-center")}
             />
             <span className="font-display text-2xl font-black text-ink-faint">–</span>
             <input
@@ -250,9 +268,12 @@ function InlineForm({
               min={0}
               value={away}
               onChange={(e) => setAway(e.target.value)}
-              aria-label="goluri oaspeți"
-              className={cn(INPUT, "w-16 text-center")}
+              aria-label={`goluri ${match.away}`}
+              className={cn(INPUT, "w-14 text-center")}
             />
+            <span className="text-xl leading-none" aria-hidden>
+              {flag(match.away)}
+            </span>
           </span>
         </label>
 

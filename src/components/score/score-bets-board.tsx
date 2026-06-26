@@ -330,9 +330,16 @@ function PotCard({
           <span className="truncate text-ink-dim">{match.away}</span>
           <span aria-hidden>{flag(match.away)}</span>
         </Link>
-        <span className="font-mono text-[11px] uppercase tracking-wider text-ink-dim">
-          Pot {result.pot} lei · miza {buyIn} · {bets.length}{" "}
-          {bets.length === 1 ? "pariu" : "pariuri"}
+        <span className="flex shrink-0 items-baseline gap-2">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">
+            Pot
+          </span>
+          <span className="font-mono text-xl font-bold leading-none tabular text-lime">
+            {result.pot} lei
+          </span>
+          <span className="font-mono text-[11px] uppercase tracking-wider text-ink-dim">
+            {bets.length} × {buyIn} lei
+          </span>
         </span>
       </div>
 
@@ -379,9 +386,12 @@ function PotCard({
               <span className="min-w-0 flex-1 truncate font-display text-base font-bold uppercase tracking-tight">
                 {nameOf(b.bettor_slug)}
               </span>
+              <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-ink-faint tabular">
+                {b.stake} lei
+              </span>
               <span
                 className={cn(
-                  "font-mono text-lg font-bold tabular",
+                  "w-12 shrink-0 text-right font-mono text-lg font-bold tabular",
                   result.status === "pending"
                     ? "text-ink"
                     : won
