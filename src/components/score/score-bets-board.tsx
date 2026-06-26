@@ -143,6 +143,7 @@ function BetForm({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const selMatch = matchId === "" ? null : bettable.find((m) => m.id === matchId) ?? null;
   const existing = matchId === "" ? [] : betsByMatch.get(matchId) ?? [];
   const buyIn = existing.length > 0 ? existing[0].stake : null; // same buy-in per game
   const taken = new Set(existing.map((b) => b.bettor_slug));
@@ -187,43 +188,59 @@ function BetForm({
         Pune un pariu
       </p>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="flex flex-col gap-1.5">
+      <div className="grid gap-3.5 sm:grid-cols-2">
+        <label className="flex flex-col gap-1.5 sm:col-span-2">
           <span className="font-mono text-[10px] uppercase tracking-wider text-ink-faint">Meci</span>
-          <select
-            value={matchId}
-            onChange={(e) => {
-              setMatchId(e.target.value ? Number(e.target.value) : "");
-              setBettor("");
-            }}
-            className={cn(INPUT, "appearance-none")}
-          >
-            <option value="">— alege —</option>
-            {bettable.map((m) => (
-              <option key={m.id} value={m.id}>
-                {matchLabel(m)}
-              </option>
-            ))}
-          </select>
+          <span className="relative block">
+            <select
+              value={matchId}
+              onChange={(e) => {
+                setMatchId(e.target.value ? Number(e.target.value) : "");
+                setBettor("");
+              }}
+              className={cn(INPUT, "w-full appearance-none pr-9")}
+            >
+              <option value="">— alege —</option>
+              {bettable.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {matchLabel(m)}
+                </option>
+              ))}
+            </select>
+            <span
+              className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-ink-faint"
+              aria-hidden
+            >
+              ▾
+            </span>
+          </span>
         </label>
 
         <label className="flex flex-col gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-wider text-ink-faint">
             Cine ești
           </span>
-          <select
-            value={bettor}
-            onChange={(e) => setBettor(e.target.value)}
-            disabled={matchId === ""}
-            className={cn(INPUT, "appearance-none disabled:opacity-40")}
-          >
-            <option value="">{matchId === "" ? "alege meciul întâi" : "— alege —"}</option>
-            {available.map((p) => (
-              <option key={p.slug} value={p.slug}>
-                {p.name}
-              </option>
-            ))}
-          </select>
+          <span className="relative block">
+            <select
+              value={bettor}
+              onChange={(e) => setBettor(e.target.value)}
+              disabled={matchId === ""}
+              className={cn(INPUT, "w-full appearance-none pr-9 disabled:opacity-40")}
+            >
+              <option value="">{matchId === "" ? "alege meciul întâi" : "— alege —"}</option>
+              {available.map((p) => (
+                <option key={p.slug} value={p.slug}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+            <span
+              className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-ink-faint"
+              aria-hidden
+            >
+              ▾
+            </span>
+          </span>
         </label>
 
         <label className="flex flex-col gap-1.5">
@@ -242,24 +259,30 @@ function BetForm({
               value={stake}
               onChange={(e) => setStake(e.target.value)}
               placeholder="ex. 5"
-              className={INPUT}
+              className={cn(INPUT, "w-full")}
             />
           )}
         </label>
 
-        <label className="flex flex-col gap-1.5">
+        <label className="flex flex-col gap-1.5 sm:col-span-2">
           <span className="font-mono text-[10px] uppercase tracking-wider text-ink-faint">
             Scor prezis
           </span>
-          <span className="flex items-center gap-2">
+          <span className="flex items-center justify-center gap-2.5 py-1">
+            {selMatch && (
+              <span className="text-2xl leading-none" aria-hidden>
+                {flag(selMatch.home)}
+              </span>
+            )}
             <input
               type="number"
               inputMode="numeric"
               min={0}
               value={home}
               onChange={(e) => setHome(e.target.value)}
-              aria-label="goluri gazde"
-              className={cn(INPUT, "w-full text-center")}
+              placeholder="0"
+              aria-label={selMatch ? `goluri ${selMatch.home}` : "goluri gazde"}
+              className={cn(INPUT, "w-16 text-center")}
             />
             <span className="font-display text-2xl font-black text-ink-faint">–</span>
             <input
@@ -268,9 +291,15 @@ function BetForm({
               min={0}
               value={away}
               onChange={(e) => setAway(e.target.value)}
-              aria-label="goluri oaspeți"
-              className={cn(INPUT, "w-full text-center")}
+              placeholder="0"
+              aria-label={selMatch ? `goluri ${selMatch.away}` : "goluri oaspeți"}
+              className={cn(INPUT, "w-16 text-center")}
             />
+            {selMatch && (
+              <span className="text-2xl leading-none" aria-hidden>
+                {flag(selMatch.away)}
+              </span>
+            )}
           </span>
         </label>
       </div>
