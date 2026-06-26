@@ -12,6 +12,7 @@ const NAV = [
   { href: "/", label: "Acasă" },
   { href: "/clasament", label: "Clasament" },
   { href: "/meciuri", label: "Meciuri" },
+  { href: "/scor-corect", label: "Scor corect" },
   { href: "/grupe", label: "Grupe" },
   { href: "/premii", label: "Premii" },
 ];
