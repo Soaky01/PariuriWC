@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils/cn";
 import type { KoPickRow, Pick, Player } from "@/lib/types";
 import type { KnockoutFixture } from "@/lib/providers/espn-knockout";
 import { koPicksShared } from "@/lib/ko-picks";
-import { useKoPicks } from "@/components/knockout/use-ko-picks";
+import { useKoPicks, isKoLocked } from "@/components/knockout/use-ko-picks";
 import { PlayerChip } from "@/components/ui/player-chip";
 import { ConsensusBar } from "@/components/ui/consensus-bar";
 import { Flag } from "@/components/ui/flag";
@@ -124,7 +124,7 @@ export function KnockoutBoard({
               players={players}
               busy={busyId === f.id}
               loaded={loaded}
-              onCast={(pick) => cast(f.id, f.status === "scheduled", pick)}
+              onCast={(pick) => cast(f.id, !isKoLocked(f), pick)}
             />
           ))}
         </div>
@@ -199,9 +199,10 @@ function FixturePickCard({
   loaded: boolean;
   onCast: (pick: Pick) => void;
 }) {
-  const open = f.status === "scheduled";
+  const open = !isKoLocked(f); // betting closes at kickoff
   const live = f.status === "live";
   const done = f.status === "finished";
+  const locked = !open && !done; // started but not yet finished
   const ai = aiPick(f);
 
   const counts: Record<Pick, number> = { "1": 0, X: 0, "2": 0 };
@@ -323,9 +324,9 @@ function FixturePickCard({
             {myHit ? "✓ Ai nimerit · +1" : "✗ N-ai nimerit"}
           </p>
         )}
-        {live && (
-          <p className="font-mono text-[10px] uppercase tracking-wider text-ink-faint">
-            Pronosticurile s-au închis la fluierul de start.
+        {locked && (
+          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber">
+            🔒 Pronosticuri închise — meciul a început.
           </p>
         )}
       </div>

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils/cn";
 import type { Pick, Player } from "@/lib/types";
 import type { KnockoutFixture } from "@/lib/providers/espn-knockout";
 import { koPicksShared } from "@/lib/ko-picks";
-import { useKoPicks } from "@/components/knockout/use-ko-picks";
+import { useKoPicks, isKoLocked } from "@/components/knockout/use-ko-picks";
 import { Flag } from "@/components/ui/flag";
 import { ConsensusBar } from "@/components/ui/consensus-bar";
 import { Countdown } from "@/components/live/countdown";
@@ -35,9 +35,10 @@ export function KnockoutFeatured({
 
   const humans = players.filter((p) => !p.is_ai);
   const ai = players.find((p) => p.is_ai);
-  const open = f.status === "scheduled";
+  const open = !isKoLocked(f); // betting closes at kickoff
   const live = f.status === "live";
   const done = f.status === "finished";
+  const locked = !open && !done; // started but not yet finished
 
   const myPick = myPicks.get(f.id) ?? null;
   const aiPick: Pick = f.favorite ?? "1";
@@ -152,7 +153,7 @@ export function KnockoutFeatured({
                 key={pick}
                 type="button"
                 disabled={!open || !me || busyId === f.id}
-                onClick={() => cast(f.id, open, pick)}
+                onClick={() => cast(f.id, !isKoLocked(f), pick)}
                 aria-pressed={selected}
                 className={cn(
                   "flex flex-col items-center gap-0.5 border px-2 py-3 transition-colors clip-chip disabled:cursor-default",
@@ -183,9 +184,9 @@ export function KnockoutFeatured({
             Alege-ți numele ca să pui pronosticul.
           </p>
         )}
-        {live && (
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-ink-faint">
-            Pronosticurile s-au închis la fluierul de start.
+        {locked && (
+          <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-wider text-amber">
+            🔒 Pronosticuri închise — meciul a început.
           </p>
         )}
       </div>

@@ -8,6 +8,19 @@ import { useStoredValue } from "@/lib/utils/use-stored-value";
 const ME_KEY = "me_slug";
 
 /**
+ * Betting closes the instant a game starts. Locked when ESPN already moved the
+ * match off "scheduled" (live/finished) OR the kickoff time has passed — so the
+ * lock is firm at kickoff even if the provider status lags. Re-evaluated at
+ * click time, so a game that starts mid-session still can't be bet on.
+ */
+export function isKoLocked(f: { status: string; kickoff: string | null }): boolean {
+  if (f.status !== "scheduled") return true;
+  if (!f.kickoff) return false;
+  const t = Date.parse(f.kickoff);
+  return Number.isFinite(t) && Date.now() >= t;
+}
+
+/**
  * Shared knockout-pick state: who you are (persisted), everyone's picks, and a
  * `cast` action with optimistic update. Used by both the full board and the
  * home featured block so the casting behaviour stays identical.
