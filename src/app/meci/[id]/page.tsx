@@ -17,6 +17,7 @@ import { formatDayLong, formatTime } from "@/lib/utils/format";
 import { fetchMatchSummary, type GoalEvent } from "@/lib/providers/espn-summary";
 import { MatchDetails } from "@/components/match/match-details";
 import { TeamSchedule } from "@/components/match/team-schedule";
+import { MatchScoreBets } from "@/components/score/match-score-bets";
 
 export const revalidate = 60;
 
@@ -257,6 +258,8 @@ export default async function MatchPage({
       <div className="mt-5">
         <PickGrid players={players} picks={matchPicks} match={match} />
       </div>
+
+      <MatchScoreBets match={match} players={players} />
     </div>
   );
 }
