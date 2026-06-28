@@ -23,7 +23,7 @@ import {
   splitMatches,
 } from "@/lib/dal/insights";
 import { PlayerChip } from "@/components/ui/player-chip";
-import { factOfTheDay } from "@/lib/data/fun-facts";
+import { factForMatch, factOfTheDay } from "@/lib/data/fun-facts";
 import { formatDay, formatTime, relativeDay } from "@/lib/utils/format";
 import { SectionHeading, ButtonLink } from "@/components/ui/panel";
 import { MatchCard } from "@/components/match/match-card";
@@ -46,6 +46,7 @@ export default async function HomePage() {
   const { live, upcoming, finished } = splitMatches(matches);
 
   const koStarted = knockoutStarted(fixtures);
+  const koLive = fixtures.some((f) => f.bothReal && f.status === "live");
   // The knockout games to surface first: live, then the soonest upcoming. If
   // none are pending (round between matches), fall back to the latest played.
   const koPending = fixtures
@@ -76,14 +77,35 @@ export default async function HomePage() {
       : "Ultimul rezultat";
   const featuredMissing =
     featured?.status === "scheduled" ? missingPickers(featured, players, picks) : [];
-  const fact = factOfTheDay();
+
+  // The fun fact prefers whatever match is live right now (knockout first, then
+  // group), so it feels tied to the action. With no live game it falls back to
+  // the daily rotating trivia.
+  const liveKo = fixtures.find((f) => f.bothReal && f.status === "live") ?? null;
+  const liveGroup = live[0] ?? null;
+  let factText: string;
+  let factHref: string;
+  let factLive = false;
+  if (liveKo) {
+    factText = factForMatch(liveKo.home.label, liveKo.away.label) ?? factOfTheDay().fact;
+    factHref = `/eliminatorii/${liveKo.id}`;
+    factLive = true;
+  } else if (liveGroup) {
+    factText = factForMatch(liveGroup.home, liveGroup.away) ?? factOfTheDay().fact;
+    factHref = `/meci/${liveGroup.id}`;
+    factLive = true;
+  } else {
+    const daily = factOfTheDay();
+    factText = daily.fact;
+    factHref = `/meci/${daily.matchId}`;
+  }
 
   const nextOnes = upcoming.filter((m) => m.id !== featured?.id).slice(0, 3);
   const recent = finished.filter((m) => m.id !== featured?.id).slice(0, 3);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-      {live.length > 0 && <LiveRefresher />}
+      {(live.length > 0 || koLive) && <LiveRefresher />}
       {/* ---------- COMPACT HERO ---------- */}
       <section className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
         <div>
@@ -122,7 +144,7 @@ export default async function HomePage() {
 
       {/* ---------- FUN FACT OF THE DAY ---------- */}
       <Link
-        href={`/meci/${fact.matchId}`}
+        href={factHref}
         className="mt-5 flex items-start gap-2.5 border border-line bg-bg-2 px-4 py-3 clip-notch transition-colors hover:border-lime"
       >
         <span className="text-lg leading-none" aria-hidden>
@@ -130,9 +152,9 @@ export default async function HomePage() {
         </span>
         <span className="min-w-0">
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-lime">
-            Știai că?
+            {factLive ? "Despre meciul live" : "Știai că?"}
           </span>
-          <span className="mt-0.5 block text-sm leading-snug text-ink-dim">{fact.fact}</span>
+          <span className="mt-0.5 block text-sm leading-snug text-ink-dim">{factText}</span>
         </span>
       </Link>
 

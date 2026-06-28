@@ -1,3 +1,5 @@
+import { COUNTRY_INFO } from "@/lib/data/countries";
+
 /**
  * One short "fun fact" per match, keyed by the seed match id (1..72).
  * Romanian, light, and meant to be true & widely-known trivia about the
@@ -95,4 +97,228 @@ export function factOfTheDay(now: Date = new Date()): { matchId: number; fact: s
   const dayNumber = Math.floor(now.getTime() / 86_400_000);
   const matchId = ids[dayNumber % ids.length];
   return { matchId, fact: FUN_FACTS[matchId] };
+}
+
+/**
+ * Extra short trivia per team, keyed by the same Romanian team name as
+ * `COUNTRY_INFO` (see lib/data/countries.ts). These are combined with each
+ * country's headline `blurb` to give several rotating facts per team, used to
+ * surface something relevant to whatever match is live right now.
+ */
+export const TEAM_FACTS: Record<string, string[]> = {
+  Brazilia: [
+    "Pelé este singurul fotbalist care a câștigat trei Campionate Mondiale (1958, 1962, 1970).",
+    "Ronaldo «cel original» a marcat ambele goluri în finala câștigată cu Germania în 2002.",
+  ],
+  Germania: [
+    "Miroslav Klose este golgheterul all-time al Campionatelor Mondiale, cu 16 goluri.",
+    "A jucat trei finale de Mondial la rând, în 1982, 1986 și 1990.",
+  ],
+  Argentina: [
+    "Lionel Messi a fost ales cel mai bun jucător al turneului în 2022.",
+    "Diego Maradona a marcat Angliei în 1986 atât «Mâna lui Dumnezeu», cât și «Golul Secolului».",
+  ],
+  Franta: [
+    "Kylian Mbappé a marcat un hat-trick în finala din 2022, pierdută totuși la penalty-uri.",
+    "Zinédine Zidane a marcat două goluri în finala câștigată acasă în 1998.",
+  ],
+  Uruguay: [
+    "Stadionul Centenario din Montevideo a găzduit prima finală mondială, în 1930.",
+    "«Maracanazo» din 1950: Uruguay a învins Brazilia chiar pe Maracanã.",
+  ],
+  Spania: [
+    "Spania a legat trei turnee majore: Euro 2008, Mondialul 2010 și Euro 2012.",
+    "În 2010 a devenit campioană mondială deși pierduse primul meci din grupă.",
+  ],
+  Anglia: [
+    "Geoff Hurst este singurul jucător cu hat-trick într-o finală de Campionat Mondial (1966).",
+    "Harry Kane a fost golgheterul Mondialului din 2018, cu șase goluri.",
+  ],
+  Olanda: [
+    "Johan Cruyff a dat numele celebrei mișcări «Cruyff turn», la Mondialul din 1974.",
+    "A pierdut finalele din 1974 și 1978 chiar în fața gazdelor.",
+  ],
+  Suedia: [
+    "Zlatan Ibrahimović este golgheterul all-time al naționalei Suediei.",
+    "La Mondialul din 1994 Suedia a încheiat pe locul 3.",
+  ],
+  Croatia: [
+    "Luka Modrić a câștigat Balonul de Aur în 2018, anul finalei mondiale.",
+    "Davor Šuker a fost golgheterul Mondialului din 1998, la bronzul croat de la debut.",
+  ],
+  Belgia: [
+    "Belgia a stat pe primul loc în clasamentul FIFA fără să câștige un trofeu major.",
+    "În 2018 a revenit de la 0-2 cu Japonia în optimi și a eliminat apoi Brazilia.",
+  ],
+  Portugalia: [
+    "Cristiano Ronaldo este primul jucător care a marcat la cinci Campionate Mondiale diferite.",
+    "Eusébio a fost golgheterul Mondialului din 1966, cu nouă goluri.",
+  ],
+  Elvetia: [
+    "Elveția nu a primit niciun gol în grupa Mondialului din 2006, dar a fost totuși eliminată.",
+    "Găzduiește sediul FIFA, la Zürich.",
+  ],
+  Austria: [
+    "Meciul Austria–Elveția din 1954 s-a terminat 7-5, recordul de goluri într-un meci de Mondial.",
+    "«Wunderteam»-ul austriac a fost una dintre primele mari echipe ale Europei, în anii '30.",
+  ],
+  Cehia: [
+    "Antonín Panenka a inventat celebra lovitură de penalty care îi poartă numele.",
+    "Pavel Nedvěd a câștigat Balonul de Aur în 2003.",
+  ],
+  Scotia: [
+    "Scoția a jucat primul meci internațional oficial din istorie, în 1872, cu Anglia (0-0).",
+    "Hampden Park din Glasgow a fost ani la rând cel mai mare stadion din lume.",
+  ],
+  Norvegia: [
+    "Erling Haaland, unul dintre cei mai prolifici atacanți ai lumii, debutează acum la Mondial.",
+    "La Mondialul din 1998 Norvegia a învins Brazilia și a ajuns în optimi.",
+  ],
+  Turcia: [
+    "Hakan Şükür a marcat în 2002 cel mai rapid gol din istoria Mondialelor: 11 secunde.",
+    "Turcia a ajuns pe locul 3 la prima sa prezență din epoca modernă, în 2002.",
+  ],
+  Columbia: [
+    "James Rodríguez a marcat în 2014 un gol-voleu ales golul turneului.",
+    "Carlos Valderrama, cu părul inconfundabil, e una dintre legendele fotbalului columbian.",
+  ],
+  Ecuador: [
+    "Ecuador joacă acasă la Quito, la peste 2.800 m altitudine — un avantaj notoriu.",
+    "S-a calificat la trei dintre ultimele cinci Campionate Mondiale.",
+  ],
+  Paraguay: [
+    "Portarul José Luis Chilavert marca din lovituri libere și penalty-uri.",
+    "A ajuns în sferturi în 2010, eliminată la limită de viitoarea campioană Spania.",
+  ],
+  Mexic: [
+    "S-a calificat în optimi la șapte ediții consecutive de Mondial (1994–2018).",
+    "Stadionul Azteca va fi primul care găzduiește meciuri la trei Campionate Mondiale.",
+  ],
+  SUA: [
+    "Mondialul din 1994, găzduit de SUA, deține și azi recordul de spectatori.",
+    "În 1950 SUA a produs o mare surpriză, învingând Anglia cu 1-0.",
+  ],
+  Canada: [
+    "Canada și-a marcat primul gol din istoria Campionatelor Mondiale abia în 2022.",
+    "Este, alături de SUA și Mexic, gazda primului Mondial cu 48 de echipe.",
+  ],
+  Panama: [
+    "Calificarea din 2018 a fost sărbătorită în Panama cu o zi liberă națională.",
+    "Și-a marcat primul gol mondial în 2018, prin veteranul Felipe Baloy.",
+  ],
+  Curacao: [
+    "Cu sub 200.000 de locuitori, e printre cele mai mici națiuni calificate vreodată.",
+    "Insula din Caraibe a făcut parte cândva din selecționata Antilelor Olandeze.",
+  ],
+  Haiti: [
+    "La unicul său Mondial, în 1974, Haiti a deschis scorul în poarta lui Dino Zoff.",
+    "Revine la Mondial după o pauză de peste 50 de ani.",
+  ],
+  Maroc: [
+    "În 2022 a eliminat pe rând Belgia, Spania și Portugalia, ajungând în semifinale.",
+    "Portarul Yassine Bono a fost erou la loviturile de departajare din 2022.",
+  ],
+  Senegal: [
+    "La debutul din 2002 a învins campioana mondială Franța în meciul de deschidere.",
+    "Sadio Mané este una dintre marile vedete ale «Leilor din Teranga».",
+  ],
+  Ghana: [
+    "Asamoah Gyan a ratat un penalty în prelungirile sfertului din 2010 cu Uruguay.",
+    "Ghana a câștigat de patru ori Cupa Africii pe Națiuni.",
+  ],
+  Algeria: [
+    "În 1982 a învins Germania de Vest, dar a fost eliminată după «rușinea de la Gijón».",
+    "A câștigat Cupa Africii în 1990 (acasă) și 2019.",
+  ],
+  Egipt: [
+    "Mohamed Salah, starul lui Liverpool, este liderul actual al «Faraonilor».",
+    "Este recordmena Cupei Africii, cu șapte trofee.",
+  ],
+  Tunisia: [
+    "În 1978 a devenit prima echipă africană cu o victorie la Campionatul Mondial.",
+    "S-a calificat la șase ediții de Mondial.",
+  ],
+  "Africa de Sud": [
+    "În 2010 a organizat primul Mondial de pe continentul african, în ritm de vuvuzele.",
+    "Golul de deschidere al lui Siphiwe Tshabalala a aprins turneul din 2010.",
+  ],
+  "Coasta de Fildes": [
+    "Didier Drogba este golgheterul all-time și simbolul naționalei.",
+    "Frații Yaya și Kolo Touré au format o generație de aur care n-a trecut însă de grupe.",
+  ],
+  "RD Congo": [
+    "Ca Zair, în 1974, a fost prima țară din Africa subsahariană la un Mondial.",
+    "A câștigat de două ori Cupa Africii (1968 și 1974).",
+  ],
+  "Capul Verde": [
+    "Arhipelag cu sub un milion de locuitori, debutează la Mondial în 2026.",
+    "«Rechinii Albaștri» au urcat spectaculos în clasamentul FIFA în ultimul deceniu.",
+  ],
+  "Coreea de Sud": [
+    "În 2002, ca țară co-gazdă, a ajuns în semifinale, eliminând Italia și Spania.",
+    "Son Heung-min, starul lui Tottenham, este căpitanul actual.",
+  ],
+  Japonia: [
+    "În grupa din 2022 a învins atât Germania, cât și Spania.",
+    "Suporterii japonezi sunt celebri pentru că strâng gunoiul din tribune după meciuri.",
+  ],
+  "Arabia Saudita": [
+    "În 2022 a învins Argentina, viitoarea campioană, cu 2-1.",
+    "Saeed Al-Owairan a marcat în 1994 un gol-solo memorabil.",
+  ],
+  Iran: [
+    "Iranul a învins SUA cu 2-1 la Mondialul din 1998.",
+    "Este una dintre cele mai constante prezențe asiatice la Mondial.",
+  ],
+  Australia: [
+    "S-a calificat în 2006 printr-un baraj dramatic cu Uruguay, la penalty-uri.",
+    "A trecut în 2006 din Oceania în confederația asiatică (AFC).",
+  ],
+  Irak: [
+    "Irakul a câștigat Cupa Asiei în 2007, în plin război — o poveste emoționantă.",
+    "Revine la Mondial după unica prezență din 1986.",
+  ],
+  Iordania: [
+    "A ajuns în premieră în finala Cupei Asiei în 2024.",
+    "2026 marchează primul său Campionat Mondial.",
+  ],
+  Uzbekistan: [
+    "Debutează la Mondial în 2026, prima calificare din istoria țării.",
+    "Înainte de 1991 jucătorii săi evoluau pentru selecționata sovietică.",
+  ],
+  Qatar: [
+    "A câștigat Cupa Asiei în 2019 și 2023.",
+    "A fost prima națiune din Orientul Mijlociu care a găzduit un Mondial, în 2022.",
+  ],
+  "Noua Zeelanda": [
+    "A încheiat Mondialul din 2010 neînvinsă, cu trei remize, dar tot eliminată în grupe.",
+    "Domină confederația Oceaniei, pe care o câștigă aproape constant.",
+  ],
+  "Bosnia si Hertegovina": [
+    "Edin Džeko este golgheterul all-time al naționalei.",
+    "A jucat la un singur Mondial, în 2014, după destrămarea Iugoslaviei.",
+  ],
+};
+
+/** All facts we know about a team: its country blurb plus the extra trivia. */
+export function teamFacts(team: string): string[] {
+  const blurb = COUNTRY_INFO[team]?.blurb;
+  const extra = TEAM_FACTS[team] ?? [];
+  return blurb ? [blurb, ...extra] : extra;
+}
+
+/**
+ * A fact tied to a specific (usually live) match: picks from the pooled trivia
+ * of both teams, stable within the calendar day so it doesn't flicker. Returns
+ * null when we have nothing for either side (caller falls back to the daily fact).
+ */
+export function factForMatch(
+  home: string,
+  away: string,
+  now: Date = new Date()
+): string | null {
+  const pool = [...teamFacts(home), ...teamFacts(away)];
+  if (pool.length === 0) return null;
+  const dayNumber = Math.floor(now.getTime() / 86_400_000);
+  return pool[dayNumber % pool.length];
 }

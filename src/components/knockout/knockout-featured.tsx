@@ -87,8 +87,8 @@ export function KnockoutFeatured({
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-6">
           <TeamSide name={f.home.label} align="right" tone="home" dim={done && f.outcome !== "1"} />
           <KoScore
-            home={done ? f.homeGoals90 : null}
-            away={done ? f.awayGoals90 : null}
+            home={done ? f.homeGoals90 : live ? f.homeScore : null}
+            away={done ? f.awayGoals90 : live ? f.awayScore : null}
           />
           <TeamSide name={f.away.label} align="left" tone="away" dim={done && f.outcome !== "2"} />
         </div>

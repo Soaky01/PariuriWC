@@ -209,6 +209,10 @@ export interface KnockoutFixture {
   /** Goals at 90 minutes (regulation), once finished. */
   homeGoals90: number | null;
   awayGoals90: number | null;
+  /** Current running score as reported by ESPN, while live or finished
+   *  (incl. extra-time goals). Used to show the live scoreline. */
+  homeScore: number | null;
+  awayScore: number | null;
   /** 1/X/2 at 90 minutes, once finished. */
   outcome: Pick | null;
   /** Bookmaker favorite at 90' (1/X/2), used for the AI player's pick. */
@@ -335,6 +339,17 @@ export async function fetchKnockoutFixtures(opts?: {
         }
       }
 
+      // Current reported score (live or finished) — includes any extra-time
+      // goals, unlike the 90' figures above.
+      let homeScore: number | null = null;
+      let awayScore: number | null = null;
+      if (status === "live" || status === "finished") {
+        const h = Number(homeC.score);
+        const a = Number(awayC.score);
+        if (Number.isFinite(h)) homeScore = h;
+        if (Number.isFinite(a)) awayScore = a;
+      }
+
       const outcome =
         homeGoals90 !== null && awayGoals90 !== null
           ? outcomeFrom(homeGoals90, awayGoals90)
@@ -353,6 +368,8 @@ export async function fetchKnockoutFixtures(opts?: {
         bothReal: !isSlot(homeC.team.displayName) && !isSlot(awayC.team.displayName),
         homeGoals90,
         awayGoals90,
+        homeScore,
+        awayScore,
         outcome,
         favorite: favoriteFromOdds(comp.odds?.[0]),
       });
