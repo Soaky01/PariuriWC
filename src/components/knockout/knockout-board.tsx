@@ -202,7 +202,6 @@ function FixturePickCard({
   const open = !isKoLocked(f); // betting closes at kickoff
   const live = f.status === "live";
   const done = f.status === "finished";
-  const locked = !open && !done; // started but not yet finished
   const ai = aiPick(f);
 
   const counts: Record<Pick, number> = { "1": 0, X: 0, "2": 0 };
@@ -322,11 +321,6 @@ function FixturePickCard({
             )}
           >
             {myHit ? "✓ Ai nimerit · +1" : "✗ N-ai nimerit"}
-          </p>
-        )}
-        {locked && (
-          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber">
-            🔒 Pronosticuri închise — meciul a început.
           </p>
         )}
       </div>

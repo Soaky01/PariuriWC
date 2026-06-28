@@ -38,7 +38,6 @@ export function KnockoutFeatured({
   const open = !isKoLocked(f); // betting closes at kickoff
   const live = f.status === "live";
   const done = f.status === "finished";
-  const locked = !open && !done; // started but not yet finished
 
   const myPick = myPicks.get(f.id) ?? null;
   const aiPick: Pick = f.favorite ?? "1";
@@ -182,11 +181,6 @@ export function KnockoutFeatured({
         {!me && (
           <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-ink-faint">
             Alege-ți numele ca să pui pronosticul.
-          </p>
-        )}
-        {locked && (
-          <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-wider text-amber">
-            🔒 Pronosticuri închise — meciul a început.
           </p>
         )}
       </div>
