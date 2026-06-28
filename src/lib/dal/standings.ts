@@ -1,4 +1,5 @@
 import type {
+  KoPickRow,
   Match,
   Pick,
   PickRow,
@@ -6,6 +7,7 @@ import type {
   StandingRow,
   Tier,
 } from "@/lib/types";
+import type { KnockoutFixture } from "@/lib/providers/espn-knockout";
 
 export function isFinished(m: Match): m is Match & { outcome: Pick } {
   return m.status === "finished" && m.outcome !== null;
@@ -99,33 +101,41 @@ export function computeStandings(
     } satisfies StandingRow;
   });
 
-  // ranking: points desc, then accuracy desc, then name
-  base.sort(
+  return rankAndTier(base);
+}
+
+/**
+ * Sort rows (points desc, accuracy desc, name), assign standard competition
+ * ranks (ties share a rank: 1,2,2,4) and 🦁/🐔/🐧 tiers. Mutates and returns
+ * the rows. Shared by the group and knockout leaderboards.
+ */
+export function rankAndTier(rows: StandingRow[]): StandingRow[] {
+  rows.sort(
     (a, b) =>
       b.points - a.points ||
       b.accuracy - a.accuracy ||
       a.player.name.localeCompare(b.player.name, "ro")
   );
 
-  // standard competition ranking (ties share a rank: 1,2,2,4)
-  base.forEach((row, i) => {
-    if (i > 0 && row.points === base[i - 1].points && row.accuracy === base[i - 1].accuracy) {
-      row.rank = base[i - 1].rank;
+  rows.forEach((row, i) => {
+    if (i > 0 && row.points === rows[i - 1].points && row.accuracy === rows[i - 1].accuracy) {
+      row.rank = rows[i - 1].rank;
     } else {
       row.rank = i + 1;
     }
   });
 
-  // tiers
-  const max = Math.max(...base.map((r) => r.points));
-  const min = Math.min(...base.map((r) => r.points));
-  if (max !== min) {
-    for (const r of base) {
-      r.tier = r.points === max ? "lion" : r.points === min ? "penguin" : "chicken";
+  if (rows.length) {
+    const max = Math.max(...rows.map((r) => r.points));
+    const min = Math.min(...rows.map((r) => r.points));
+    if (max !== min) {
+      for (const r of rows) {
+        r.tier = r.points === max ? "lion" : r.points === min ? "penguin" : "chicken";
+      }
     }
   }
 
-  return base;
+  return rows;
 }
 
 /**
@@ -152,6 +162,75 @@ export function standingsMovement(
     result.set(r.player.slug, prev - r.rank);
   }
   return result;
+}
+
+/* ------------------------------------------------------------------ */
+/* Knockout leaderboard — a fresh, separate race over the 1X2 picks    */
+/* the family self-enters for the elimination rounds. Flat 1 pt each.   */
+/* ------------------------------------------------------------------ */
+
+/** Finished knockout fixtures (with a 90' outcome), in chronological order. */
+export function finishedKoFixtures(fixtures: KnockoutFixture[]): KnockoutFixture[] {
+  return fixtures
+    .filter((f) => f.status === "finished" && f.outcome !== null)
+    .sort((a, b) => ((a.kickoff ?? "") < (b.kickoff ?? "") ? -1 : 1));
+}
+
+/**
+ * The knockout leaderboard. Same scoring as the group game — 1 point per
+ * correct 1/X/2 at 90 minutes — but computed over the knockout fixtures and
+ * the self-entered `koPicks` (which already include the AI player's picks).
+ */
+export function computeKnockoutStandings(
+  players: Player[],
+  fixtures: KnockoutFixture[],
+  koPicks: KoPickRow[]
+): StandingRow[] {
+  const finished = finishedKoFixtures(fixtures);
+  const finishedCount = finished.length;
+
+  const byPlayer = new Map<string, Map<number, Pick>>();
+  for (const p of koPicks) {
+    if (!byPlayer.has(p.player_slug)) byPlayer.set(p.player_slug, new Map());
+    byPlayer.get(p.player_slug)!.set(p.match_id, p.pick);
+  }
+
+  const base = players.map((player) => {
+    const own = byPlayer.get(player.slug) ?? new Map<number, Pick>();
+    let points = 0;
+    let played = 0;
+    let running = 0;
+    let bestStreak = 0;
+    let streak = 0;
+
+    for (const f of finished) {
+      const pick = own.get(f.id) ?? null;
+      if (pick !== null) played++;
+      const correct = pick !== null && pick === f.outcome;
+      if (correct) {
+        points++;
+        running++;
+        bestStreak = Math.max(bestStreak, running);
+      } else {
+        running = 0;
+      }
+      streak = running;
+    }
+
+    return {
+      player,
+      points,
+      played,
+      totalPicks: finishedCount,
+      accuracy: played > 0 ? points / played : 0,
+      streak,
+      bestStreak,
+      tier: "chicken" as Tier,
+      rank: 0,
+    } satisfies StandingRow;
+  });
+
+  return rankAndTier(base);
 }
 
 export const TIER_META: Record<Tier, { emoji: string; label: string; color: string }> = {

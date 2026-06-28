@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getMatches, getPicks, getPlayers } from "@/lib/dal/data";
+import { getKnockoutFixtures, knockoutStarted } from "@/lib/dal/knockout";
 import { computeStandings, finishedMatches, standingsMovement } from "@/lib/dal/standings";
 import {
   humanVsAi,
@@ -9,6 +10,8 @@ import {
   projectedStandings,
 } from "@/lib/dal/insights";
 import { ClasamentBoard } from "@/components/standings/clasament-board";
+import { KnockoutStandings } from "@/components/knockout/knockout-standings";
+import { PhaseSwitch } from "@/components/ui/phase-switch";
 import { LiveRefresher } from "@/components/live/live-refresher";
 import { Panel } from "@/components/ui/panel";
 
@@ -16,11 +19,13 @@ export const revalidate = 60;
 export const metadata: Metadata = { title: "Clasament — CM 2026 × Ciucu" };
 
 export default async function ClasamentPage() {
-  const [players, matches, picks] = await Promise.all([
+  const [players, matches, picks, fixtures] = await Promise.all([
     getPlayers(),
     getMatches(),
     getPicks(),
+    getKnockoutFixtures(),
   ]);
+  const koStarted = knockoutStarted(fixtures);
   const standings = computeStandings(players, matches, picks);
   const movement = standingsMovement(players, matches, picks);
   const sparks = new Map(
@@ -57,7 +62,9 @@ export default async function ClasamentPage() {
           Clasament
         </h1>
         <p className="mt-3 font-mono text-sm uppercase tracking-wider text-ink-dim">
-          După {finishedCount} meciuri din 72 · 1 punct pentru fiecare 1/X/2 corect
+          {koStarted
+            ? "Faza eliminatorie · 1 punct pentru fiecare 1/X/2 corect la 90 min"
+            : `După ${finishedCount} meciuri din 72 · 1 punct pentru fiecare 1/X/2 corect`}
         </p>
         <Link
           href="/cap-la-cap"
@@ -68,7 +75,14 @@ export default async function ClasamentPage() {
       </header>
 
       <div className="mt-8">
-        <ClasamentBoard rows={rows} projected={projected} />
+        {koStarted ? (
+          <PhaseSwitch
+            knockout={<KnockoutStandings players={players} fixtures={fixtures} />}
+            group={<ClasamentBoard rows={rows} projected={projected} />}
+          />
+        ) : (
+          <ClasamentBoard rows={rows} projected={projected} />
+        )}
       </div>
 
       {/* legend */}
@@ -82,7 +96,7 @@ export default async function ClasamentPage() {
         <Panel className="mt-6 flex flex-wrap items-center justify-between gap-4 p-5">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-amber">
-              Om vs. Mașină
+              Om vs. Mașină · grupe
             </p>
             <p className="font-display text-2xl font-bold uppercase tracking-tight">
               AI-ul stă pe locul {vsAi.ai.rank} cu {vsAi.ai.points} p

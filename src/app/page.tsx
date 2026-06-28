@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { getChampions, getMatches, getPicks, getPlayers } from "@/lib/dal/data";
+import {
+  getKnockoutFixtures,
+  knockoutStarted,
+  type KnockoutFixture,
+} from "@/lib/dal/knockout";
 import { ChampionBoard } from "@/components/champions/champion-board";
+import { KnockoutStandings } from "@/components/knockout/knockout-standings";
+import { KnockoutFeatured } from "@/components/knockout/knockout-featured";
+import { PhaseSwitch } from "@/components/ui/phase-switch";
 import {
   computeStandings,
   consensus,
@@ -16,7 +24,7 @@ import {
 } from "@/lib/dal/insights";
 import { PlayerChip } from "@/components/ui/player-chip";
 import { factOfTheDay } from "@/lib/data/fun-facts";
-import { formatDay } from "@/lib/utils/format";
+import { formatDay, formatTime, relativeDay } from "@/lib/utils/format";
 import { SectionHeading, ButtonLink } from "@/components/ui/panel";
 import { MatchCard } from "@/components/match/match-card";
 import { FeaturedMatch } from "@/components/match/featured-match";
@@ -27,14 +35,30 @@ import { Flag } from "@/components/ui/flag";
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [players, matches, picks, champions] = await Promise.all([
+  const [players, matches, picks, champions, fixtures] = await Promise.all([
     getPlayers(),
     getMatches(),
     getPicks(),
     getChampions(),
+    getKnockoutFixtures(),
   ]);
   const standings = computeStandings(players, matches, picks);
   const { live, upcoming, finished } = splitMatches(matches);
+
+  const koStarted = knockoutStarted(fixtures);
+  // The knockout games to surface first: live, then the soonest upcoming. If
+  // none are pending (round between matches), fall back to the latest played.
+  const koPending = fixtures
+    .filter((f) => f.bothReal && f.status !== "finished")
+    .sort((a, b) => {
+      if (a.status !== b.status) return a.status === "live" ? -1 : 1;
+      return (a.kickoff ?? "") < (b.kickoff ?? "") ? -1 : 1;
+    });
+  const koPlayed = fixtures
+    .filter((f) => f.bothReal && f.status === "finished")
+    .sort((a, b) => ((a.kickoff ?? "") > (b.kickoff ?? "") ? -1 : 1));
+  const featuredKo = koPending[0] ?? koPlayed[0] ?? null;
+  const koRest = koPending.filter((f) => f.id !== featuredKo?.id).slice(0, 4);
   const finishedCount = finishedMatches(matches).length;
   const vsAi = humanVsAi(standings);
   const calls = brainCalls(matches, picks, 3);
@@ -67,7 +91,9 @@ export default async function HomePage() {
             Cupa Mondială <span className="text-lime">2026</span>
           </h1>
           <p className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-ink-dim">
-            × Ciucu · {finishedCount}/72 meciuri jucate
+            {koStarted
+              ? "× Ciucu · Faza eliminatorie a început"
+              : `× Ciucu · ${finishedCount}/72 meciuri jucate`}
           </p>
         </div>
         <div className="flex items-start gap-6">
@@ -110,8 +136,25 @@ export default async function HomePage() {
         </span>
       </Link>
 
-      {/* ---------- FEATURED MATCH + PICKS ---------- */}
-      {featured && (
+      {/* ---------- KNOCKOUT FRONT: the main game, playable inline ---------- */}
+      {koStarted && featuredKo && (
+        <section className="mt-6">
+          <KnockoutFeatured fixture={featuredKo} players={players} />
+        </section>
+      )}
+      {koStarted && koRest.length > 0 && (
+        <section className="mt-8">
+          <SectionHeading kicker="Urmează" title="Eliminatorii" href="/pronostic" />
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {koRest.map((f) => (
+              <KoLeadCard key={f.id} f={f} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ---------- FEATURED MATCH + PICKS (group phase) ---------- */}
+      {!koStarted && featured && (
         <section className="mt-6">
           <FeaturedMatch
             match={featured}
@@ -129,7 +172,16 @@ export default async function HomePage() {
         <div>
           <SectionHeading kicker="Cursa pentru 🦁" title="Clasament" href="/clasament" />
           <div className="mt-5">
-            <StandingsTable rows={standings} compact />
+            {koStarted ? (
+              <PhaseSwitch
+                knockout={
+                  <KnockoutStandings players={players} fixtures={fixtures} compact />
+                }
+                group={<StandingsTable rows={standings} compact />}
+              />
+            ) : (
+              <StandingsTable rows={standings} compact />
+            )}
           </div>
         </div>
 
@@ -255,6 +307,48 @@ export default async function HomePage() {
         </ButtonLink>
       </div>
     </div>
+  );
+}
+
+function KoLeadCard({ f }: { f: KnockoutFixture }) {
+  const live = f.status === "live";
+  return (
+    <Link
+      href="/pronostic"
+      className={`block border bg-bg-2 px-4 py-3 clip-notch transition-colors hover:border-lime ${
+        live ? "border-red" : "border-line"
+      }`}
+    >
+      <div className="flex items-center justify-between">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink-dim">
+          {f.roundTitle}
+        </span>
+        <span
+          className={`flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
+            live ? "text-red" : "text-ink-faint"
+          }`}
+        >
+          {live && <span className="h-1 w-1 animate-live bg-red" />}
+          {live
+            ? "Live"
+            : `${relativeDay(f.kickoff) ?? formatDay(f.kickoff)} · ${formatTime(f.kickoff)}`}
+        </span>
+      </div>
+      <div className="mt-2 space-y-1">
+        <span className="flex items-center gap-2">
+          <Flag name={f.home.label} size="sm" />
+          <span className="truncate font-display text-base font-bold uppercase tracking-tight">
+            {f.home.label}
+          </span>
+        </span>
+        <span className="flex items-center gap-2">
+          <Flag name={f.away.label} size="sm" />
+          <span className="truncate font-display text-base font-bold uppercase tracking-tight">
+            {f.away.label}
+          </span>
+        </span>
+      </div>
+    </Link>
   );
 }
 

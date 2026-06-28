@@ -1,5 +1,5 @@
 import { resolveRoTeam } from "./team-map";
-import type { MatchStatus } from "@/lib/types";
+import type { MatchStatus, Pick, Stage } from "@/lib/types";
 
 /**
  * Knockout bracket from ESPN's public scoreboard. The same endpoint that feeds
@@ -96,6 +96,16 @@ function mapState(state: string): MatchStatus {
   return "scheduled";
 }
 
+/** ESPN round slug -> our internal Stage code. */
+const STAGE_BY_KEY: Record<KnockoutRoundKey, Stage> = {
+  "round-of-32": "r32",
+  "round-of-16": "r16",
+  quarterfinals: "qf",
+  semifinals: "sf",
+  "3rd-place-match": "third",
+  final: "final",
+};
+
 interface EspnCompetitor {
   homeAway: "home" | "away";
   score?: string;
@@ -167,6 +177,188 @@ export async function fetchKnockout(opts?: {
         (a.kickoff ?? "") < (b.kickoff ?? "") ? -1 : 1
       ),
     }));
+  } catch {
+    return [];
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Pick-game fixtures: the same ESPN events shaped for the 1X2 game    */
+/* (90-minute outcome, bookmaker favorite for the AI player).          */
+/* ------------------------------------------------------------------ */
+
+export interface KnockoutSide {
+  /** Romanian team name, or a translated slot placeholder. */
+  label: string;
+  /** True once a real qualified team is known (otherwise a placeholder slot). */
+  isReal: boolean;
+}
+
+export interface KnockoutFixture {
+  id: number; // ESPN event id — stable key for picks
+  stage: Stage;
+  roundKey: KnockoutRoundKey;
+  roundTitle: string;
+  kickoff: string | null;
+  venue: string | null;
+  status: MatchStatus;
+  home: KnockoutSide;
+  away: KnockoutSide;
+  /** Both participants are real teams → the match is pickable. */
+  bothReal: boolean;
+  /** Goals at 90 minutes (regulation), once finished. */
+  homeGoals90: number | null;
+  awayGoals90: number | null;
+  /** 1/X/2 at 90 minutes, once finished. */
+  outcome: Pick | null;
+  /** Bookmaker favorite at 90' (1/X/2), used for the AI player's pick. */
+  favorite: Pick | null;
+}
+
+interface EspnScoringDetail {
+  scoringPlay?: boolean;
+  shootout?: boolean;
+  scoreValue?: number;
+  team?: { id?: string };
+  clock?: { value?: number; displayValue?: string };
+}
+interface EspnOddsSide {
+  close?: { odds?: string };
+  open?: { odds?: string };
+}
+interface EspnOdds {
+  moneyline?: { home?: EspnOddsSide; away?: EspnOddsSide; draw?: EspnOddsSide };
+}
+interface EspnFixtureCompetitor extends EspnCompetitor {
+  team: { id?: string; displayName: string };
+}
+interface EspnFixtureEvent extends EspnEvent {
+  competitions?: {
+    venue?: { fullName?: string };
+    competitors: EspnFixtureCompetitor[];
+    details?: EspnScoringDetail[];
+    odds?: EspnOdds[];
+  }[];
+}
+
+/** A scoring play counts toward the 90-minute score when it happened in
+ *  regulation (incl. 2nd-half stoppage "90'+x") and isn't a shootout kick.
+ *  Extra-time goals (shown as 91'..120') are excluded — the bet is on 90'. */
+function inRegulation(clock?: { value?: number; displayValue?: string }): boolean {
+  const dv = clock?.displayValue ?? "";
+  if (dv.startsWith("90'+")) return true; // second-half stoppage
+  const v = clock?.value;
+  if (typeof v === "number") return v <= 5400; // 90 * 60 seconds
+  const m = parseInt(dv, 10);
+  return Number.isFinite(m) ? m <= 90 : true;
+}
+
+/** American odds (e.g. "+475", "-145") -> implied probability (0..1). */
+function impliedProb(odds?: string): number {
+  if (!odds) return 0;
+  const n = parseInt(odds, 10);
+  if (!Number.isFinite(n) || n === 0) return 0;
+  return n < 0 ? -n / (-n + 100) : 100 / (n + 100);
+}
+
+/** The favored 1/X/2 outcome from the moneyline, or null if no odds. */
+function favoriteFromOdds(odds?: EspnOdds): Pick | null {
+  const ml = odds?.moneyline;
+  if (!ml) return null;
+  const probs: { pick: Pick; p: number }[] = [
+    { pick: "1", p: impliedProb(ml.home?.close?.odds ?? ml.home?.open?.odds) },
+    { pick: "X", p: impliedProb(ml.draw?.close?.odds ?? ml.draw?.open?.odds) },
+    { pick: "2", p: impliedProb(ml.away?.close?.odds ?? ml.away?.open?.odds) },
+  ];
+  const best = probs.reduce((a, b) => (b.p > a.p ? b : a));
+  return best.p > 0 ? best.pick : null;
+}
+
+function outcomeFrom(h: number, a: number): Pick {
+  return h > a ? "1" : h < a ? "2" : "X";
+}
+
+export async function fetchKnockoutFixtures(opts?: {
+  revalidate?: number;
+}): Promise<KnockoutFixture[]> {
+  try {
+    const res = await fetch(ESPN_URL, {
+      ...(opts?.revalidate
+        ? { next: { revalidate: opts.revalidate } }
+        : { cache: "no-store" as const }),
+    });
+    if (!res.ok) return [];
+    const json = (await res.json()) as { events?: EspnFixtureEvent[] };
+
+    const fixtures: KnockoutFixture[] = [];
+
+    for (const e of json.events ?? []) {
+      const slug = e.season?.slug as KnockoutRoundKey | undefined;
+      if (!slug || !ROUND_ORDER.includes(slug)) continue;
+      const comp = e.competitions?.[0];
+      if (!comp) continue;
+      const homeC = comp.competitors.find((c) => c.homeAway === "home");
+      const awayC = comp.competitors.find((c) => c.homeAway === "away");
+      if (!homeC || !awayC) continue;
+
+      const status = mapState(e.status?.type?.state ?? "pre");
+      const mkSide = (c: EspnFixtureCompetitor): KnockoutSide => {
+        const dn = c.team.displayName;
+        const real = !isSlot(dn);
+        return { label: real ? resolveRoTeam(dn) : roSlot(dn), isReal: real };
+      };
+
+      // 90-minute score from scoring plays (falls back to reported score).
+      let homeGoals90: number | null = null;
+      let awayGoals90: number | null = null;
+      if (status === "finished") {
+        const details = comp.details ?? [];
+        if (details.some((d) => d.scoringPlay)) {
+          let h = 0;
+          let a = 0;
+          for (const d of details) {
+            if (!d.scoringPlay || d.shootout) continue;
+            if (!inRegulation(d.clock)) continue;
+            const v = d.scoreValue ?? 1;
+            if (d.team?.id && d.team.id === homeC.team.id) h += v;
+            else if (d.team?.id && d.team.id === awayC.team.id) a += v;
+          }
+          homeGoals90 = h;
+          awayGoals90 = a;
+        } else {
+          const h = Number(homeC.score);
+          const a = Number(awayC.score);
+          if (Number.isFinite(h) && Number.isFinite(a)) {
+            homeGoals90 = h;
+            awayGoals90 = a;
+          }
+        }
+      }
+
+      const outcome =
+        homeGoals90 !== null && awayGoals90 !== null
+          ? outcomeFrom(homeGoals90, awayGoals90)
+          : null;
+
+      fixtures.push({
+        id: Number(e.id),
+        stage: STAGE_BY_KEY[slug],
+        roundKey: slug,
+        roundTitle: ROUND_TITLE[slug],
+        kickoff: e.date ?? null,
+        venue: e.venue?.displayName ?? comp.venue?.fullName ?? null,
+        status,
+        home: mkSide(homeC),
+        away: mkSide(awayC),
+        bothReal: !isSlot(homeC.team.displayName) && !isSlot(awayC.team.displayName),
+        homeGoals90,
+        awayGoals90,
+        outcome,
+        favorite: favoriteFromOdds(comp.odds?.[0]),
+      });
+    }
+
+    return fixtures.sort((a, b) => (a.kickoff ?? "") < (b.kickoff ?? "") ? -1 : 1);
   } catch {
     return [];
   }

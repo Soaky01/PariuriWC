@@ -37,6 +37,13 @@ export interface PickRow {
   pick: Pick | null;
 }
 
+/** A player's self-entered knockout 1X2 prediction (match_id = ESPN event id). */
+export interface KoPickRow {
+  match_id: number;
+  player_slug: string;
+  pick: Pick;
+}
+
 export interface ChampionPick {
   player_slug: string;
   team: string;

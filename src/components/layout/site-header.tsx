@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils/cn";
@@ -8,13 +8,15 @@ import { ThemeToggle } from "./theme-toggle";
 import { Marquee } from "./marquee";
 import { HeaderLive } from "@/components/live/header-live";
 
+// The two prediction games sit at the top; the rest are reference pages.
 const NAV = [
   { href: "/", label: "Acasă" },
+  { href: "/pronostic", label: "Pronostic", tag: "Eliminatorii" },
   { href: "/clasament", label: "Clasament" },
+  { href: "/eliminatorii", label: "Eliminatorii" },
   { href: "/meciuri", label: "Meciuri" },
   { href: "/scor-corect", label: "Scor corect" },
   { href: "/grupe", label: "Grupe" },
-  { href: "/eliminatorii", label: "Eliminatorii" },
   { href: "/premii", label: "Premii" },
 ];
 
@@ -25,6 +27,18 @@ function isActive(pathname: string, href: string) {
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  // Close the menu on Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const active = NAV.find((n) => n.href !== "/" && isActive(pathname, n.href));
 
   return (
     <header className="sticky top-0 z-50 border-b border-line-strong bg-bg/92 backdrop-blur">
@@ -43,74 +57,71 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <HeaderLive />
+          <ThemeToggle />
 
-          <nav className="hidden items-center sm:flex">
-            {NAV.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "relative px-2.5 py-1.5 font-display text-base font-bold uppercase tracking-wide transition-colors lg:px-3.5 lg:text-lg",
-                    active ? "text-lime" : "text-ink-dim hover:text-ink"
-                  )}
-                >
-                  {item.label}
-                  {active && (
-                    <span className="absolute inset-x-2.5 -bottom-px h-0.5 bg-lime lg:inset-x-3.5" />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <ThemeToggle className="ml-1 hidden sm:block" />
-
-          {/* mobile menu button */}
+          {/* single menu button — used on both desktop and mobile */}
           <button
             type="button"
             aria-label="Meniu"
+            aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
-            className="grid h-9 w-9 place-items-center border border-line-strong bg-surface clip-chip sm:hidden"
+            className={cn(
+              "flex h-9 items-center gap-2 border border-line-strong px-2.5 transition-colors clip-chip sm:px-3.5",
+              open ? "border-lime bg-lime text-on-lime" : "bg-surface hover:border-lime"
+            )}
           >
             <span className="flex flex-col gap-[3px]">
-              <span className="block h-0.5 w-4 bg-ink" />
-              <span className="block h-0.5 w-4 bg-ink" />
-              <span className="block h-0.5 w-4 bg-ink" />
+              <span className="block h-0.5 w-4 bg-current" />
+              <span className="block h-0.5 w-4 bg-current" />
+              <span className="block h-0.5 w-4 bg-current" />
+            </span>
+            <span className="hidden font-display text-base font-bold uppercase tracking-wide sm:inline">
+              {active ? active.label : "Meniu"}
             </span>
           </button>
         </div>
       </div>
 
-      {/* mobile dropdown */}
+      {/* dropdown — full-width on mobile, right-aligned card on desktop */}
       {open && (
-        <nav className="border-t border-line bg-bg sm:hidden">
-          {NAV.map((item) => {
-            const active = isActive(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "block border-b border-line px-5 py-3 font-display text-xl font-bold uppercase tracking-wide",
-                  active ? "text-lime" : "text-ink"
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-          <div className="flex items-center justify-between px-5 py-3">
-            <span className="font-mono text-xs uppercase tracking-wider text-ink-dim">
-              Temă
-            </span>
-            <ThemeToggle />
-          </div>
-        </nav>
+        <>
+          {/* click-away backdrop */}
+          <button
+            type="button"
+            aria-hidden
+            tabIndex={-1}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-40 cursor-default bg-black/30"
+          />
+          <nav className="absolute inset-x-0 top-full z-50 border-t border-line bg-bg shadow-hard sm:inset-x-auto sm:right-4 sm:top-[calc(100%+0.4rem)] sm:w-64 sm:border sm:border-line-strong sm:clip-notch">
+            {NAV.map((item) => {
+              const isOn = isActive(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "flex items-center justify-between gap-2 border-b border-line px-5 py-3 font-display text-xl font-bold uppercase tracking-wide transition-colors hover:bg-bg-2 sm:text-lg",
+                    isOn ? "text-lime" : "text-ink"
+                  )}
+                >
+                  <span className="flex items-center gap-2">
+                    {isOn && <span className="h-1.5 w-1.5 bg-lime" aria-hidden />}
+                    {item.label}
+                  </span>
+                  {item.tag && (
+                    <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber">
+                      {item.tag}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+        </>
       )}
 
       <Marquee
