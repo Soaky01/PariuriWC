@@ -294,6 +294,23 @@ function MatchCardChrome({
 }) {
   const played = m.status !== "scheduled";
   const live = m.status === "live";
+  const detailHref = m.home.isReal && m.away.isReal ? `/eliminatorii/${m.id}` : null;
+  const headerInner = (
+    <>
+      <span className="truncate font-mono text-[9px] uppercase tracking-wider text-ink-faint">
+        {formatDay(m.kickoff)}
+      </span>
+      <span
+        className={cn(
+          "flex shrink-0 items-center gap-1 font-mono text-[9px] font-bold uppercase tracking-wider",
+          live ? "text-red" : "text-ink-dim"
+        )}
+      >
+        {live && <span className="h-1 w-1 animate-live bg-red" />}
+        {live ? "Live" : detailHref ? "Detalii →" : formatTime(m.kickoff)}
+      </span>
+    </>
+  );
   return (
     <div
       className={cn(
@@ -305,20 +322,18 @@ function MatchCardChrome({
             : "border-line-strong"
       )}
     >
-      <div className="flex items-center justify-between border-b border-line bg-bg-2 px-2 py-1">
-        <span className="truncate font-mono text-[9px] uppercase tracking-wider text-ink-faint">
-          {formatDay(m.kickoff)}
-        </span>
-        <span
-          className={cn(
-            "flex shrink-0 items-center gap-1 font-mono text-[9px] font-bold uppercase tracking-wider",
-            live ? "text-red" : "text-ink-dim"
-          )}
+      {detailHref ? (
+        <Link
+          href={detailHref}
+          className="flex items-center justify-between border-b border-line bg-bg-2 px-2 py-1 transition-colors hover:bg-surface-2 hover:text-lime"
         >
-          {live && <span className="h-1 w-1 animate-live bg-red" />}
-          {live ? "Live" : formatTime(m.kickoff)}
-        </span>
-      </div>
+          {headerInner}
+        </Link>
+      ) : (
+        <div className="flex items-center justify-between border-b border-line bg-bg-2 px-2 py-1">
+          {headerInner}
+        </div>
+      )}
       <div className="space-y-1 px-2 py-1.5">
         <KoTeamRow t={m.home} played={played} />
         <KoTeamRow t={m.away} played={played} />

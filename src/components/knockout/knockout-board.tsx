@@ -329,6 +329,13 @@ function FixturePickCard({
           </p>
         )}
       </div>
+
+      <Link
+        href={`/eliminatorii/${f.id}`}
+        className="block border-t border-line px-4 py-2 text-center font-mono text-[10px] uppercase tracking-wider text-ink-dim transition-colors hover:bg-bg-2 hover:text-lime"
+      >
+        Detalii · stadion · statistici →
+      </Link>
     </div>
   );
 }

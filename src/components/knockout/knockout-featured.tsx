@@ -253,12 +253,20 @@ export function KnockoutFeatured({
         </div>
       </div>
 
-      <Link
-        href="/pronostic"
-        className="block border-t border-line px-4 py-3 text-center font-display text-sm font-bold uppercase tracking-wide text-ink-dim transition-colors hover:bg-surface-2 hover:text-lime"
-      >
-        Toate pronosticurile →
-      </Link>
+      <div className="grid grid-cols-2 divide-x divide-line border-t border-line">
+        <Link
+          href={`/eliminatorii/${f.id}`}
+          className="block px-4 py-3 text-center font-display text-sm font-bold uppercase tracking-wide text-ink-dim transition-colors hover:bg-surface-2 hover:text-lime"
+        >
+          Detalii meci →
+        </Link>
+        <Link
+          href="/pronostic"
+          className="block px-4 py-3 text-center font-display text-sm font-bold uppercase tracking-wide text-ink-dim transition-colors hover:bg-surface-2 hover:text-lime"
+        >
+          Toate pronosticurile →
+        </Link>
+      </div>
     </div>
   );
 }

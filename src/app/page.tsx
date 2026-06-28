@@ -314,7 +314,7 @@ function KoLeadCard({ f }: { f: KnockoutFixture }) {
   const live = f.status === "live";
   return (
     <Link
-      href="/pronostic"
+      href={`/eliminatorii/${f.id}`}
       className={`block border bg-bg-2 px-4 py-3 clip-notch transition-colors hover:border-lime ${
         live ? "border-red" : "border-line"
       }`}

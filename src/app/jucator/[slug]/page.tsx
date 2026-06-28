@@ -3,7 +3,15 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
 import { getChampions, getMatches, getPicks, getPlayers } from "@/lib/dal/data";
+import {
+  getKnockoutFixtures,
+  getKoPicks,
+  knockoutStarted,
+  koTimeline,
+  type KoTimelineRow,
+} from "@/lib/dal/knockout";
 import { computeStandings, TIER_META } from "@/lib/dal/standings";
+import { PhaseSwitch } from "@/components/ui/phase-switch";
 import {
   contrarianScore,
   nemesis,
@@ -18,6 +26,7 @@ import { PlayerChip } from "@/components/ui/player-chip";
 import { Sparkline } from "@/components/ui/sparkline";
 import { CountUp } from "@/components/ui/count-up";
 import { Flag } from "@/components/ui/flag";
+import type { Match, Pick } from "@/lib/types";
 import { formatDay, formatTime, percent } from "@/lib/utils/format";
 
 export const revalidate = 60;
@@ -43,14 +52,24 @@ export default async function PlayerPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [players, matches, picks, champions] = await Promise.all([
+  const [players, matches, picks, champions, fixtures, koPicks] = await Promise.all([
     getPlayers(),
     getMatches(),
     getPicks(),
     getChampions(),
+    getKnockoutFixtures(),
+    getKoPicks(),
   ]);
   const player = playerBySlug(players, slug);
   if (!player) notFound();
+
+  const koStarted = knockoutStarted(fixtures);
+  const koRows = koTimeline(player, fixtures, koPicks);
+  const koPoints = koRows.filter((r) => r.correct === true).length;
+  const koMade = koRows.filter((r) => r.pick !== null).length;
+  const koPlayed = koRows.filter(
+    (r) => r.fixture.status === "finished" && r.fixture.outcome !== null
+  ).length;
 
   const standings = computeStandings(players, matches, picks);
   const me = standings.find((s) => s.player.slug === slug)!;
@@ -187,48 +206,150 @@ export default async function PlayerPage({
         </div>
       )}
 
-      {/* timeline */}
+      {/* timeline: knockout (new) by default, group (old) one tab away */}
       <SectionHeading className="mt-10" kicker="Istoric" title="Toate pronosticurile" />
-      <div className="mt-5 divide-y divide-line border border-line-strong bg-surface clip-notch">
-        {timeline.map(({ match, pick, correct }) => {
+      <div className="mt-5">
+        {koStarted ? (
+          <PhaseSwitch
+            knockout={
+              <KoHistory rows={koRows} points={koPoints} made={koMade} played={koPlayed} />
+            }
+            group={<GroupHistory timeline={timeline} />}
+          />
+        ) : (
+          <GroupHistory timeline={timeline} />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function GroupHistory({
+  timeline,
+}: {
+  timeline: { match: Match; pick: Pick | null; correct: boolean | null }[];
+}) {
+  return (
+    <div className="divide-y divide-line border border-line-strong bg-surface clip-notch">
+      {timeline.map(({ match, pick, correct }) => {
+        const state =
+          correct === null ? (pick ? "neutral" : "pending") : correct ? "correct" : "wrong";
+        return (
+          <Link
+            key={match.id}
+            href={`/meci/${match.id}`}
+            className={cn(
+              "flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-surface-2 sm:px-4",
+              correct === true && "bg-lime/[0.05]"
+            )}
+          >
+            <span className="hidden w-24 shrink-0 font-mono text-[11px] uppercase tracking-wider text-ink-faint sm:block">
+              {formatDay(match.kickoff_at)}
+              <br />
+              {formatTime(match.kickoff_at)}
+            </span>
+            <span className="flex min-w-0 flex-1 items-center gap-2 font-display text-lg font-bold uppercase tracking-tight">
+              <Flag name={match.home} size="xs" />
+              <span className="truncate">{match.home}</span>
+              <span className="px-1 font-mono text-sm text-ink-faint">
+                {match.status === "finished"
+                  ? `${match.home_goals}-${match.away_goals}`
+                  : "v"}
+              </span>
+              <span className="truncate text-ink-dim">{match.away}</span>
+              <Flag name={match.away} size="xs" />
+            </span>
+            <PickPill pick={pick} state={state} size="sm" />
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+function KoHistory({
+  rows,
+  points,
+  made,
+  played,
+}: {
+  rows: KoTimelineRow[];
+  points: number;
+  made: number;
+  played: number;
+}) {
+  if (rows.length === 0) {
+    return (
+      <p className="border border-line bg-bg-2 px-4 py-5 text-center font-mono text-sm text-ink-faint clip-notch">
+        Faza eliminatorie n-a început încă.
+      </p>
+    );
+  }
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-4 border border-line bg-bg-2 px-4 py-3 clip-notch">
+        <Stat value={points} label="puncte eliminatorii" accent />
+        <Stat value={`${points}/${played}`} label="corecte / jucate" />
+        <Stat value={made} label="pronosticuri puse" />
+      </div>
+      <div className="divide-y divide-line border border-line-strong bg-surface clip-notch">
+        {rows.map(({ fixture: f, pick, correct }) => {
           const state =
-            correct === null
-              ? pick
-                ? "neutral"
-                : "pending"
-              : correct
-                ? "correct"
-                : "wrong";
+            correct === null ? (pick ? "neutral" : "pending") : correct ? "correct" : "wrong";
           return (
             <Link
-              key={match.id}
-              href={`/meci/${match.id}`}
+              key={f.id}
+              href={`/eliminatorii/${f.id}`}
               className={cn(
                 "flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-surface-2 sm:px-4",
                 correct === true && "bg-lime/[0.05]"
               )}
             >
-              <span className="hidden w-24 shrink-0 font-mono text-[11px] uppercase tracking-wider text-ink-faint sm:block">
-                {formatDay(match.kickoff_at)}
+              <span className="hidden w-24 shrink-0 font-mono text-[10px] uppercase tracking-wider text-ink-faint sm:block">
+                {f.roundTitle}
                 <br />
-                {formatTime(match.kickoff_at)}
+                {formatDay(f.kickoff)}
               </span>
               <span className="flex min-w-0 flex-1 items-center gap-2 font-display text-lg font-bold uppercase tracking-tight">
-                <Flag name={match.home} size="xs" />
-                <span className="truncate">{match.home}</span>
+                <Flag name={f.home.label} size="xs" />
+                <span className="truncate">{f.home.label}</span>
                 <span className="px-1 font-mono text-sm text-ink-faint">
-                  {match.status === "finished"
-                    ? `${match.home_goals}-${match.away_goals}`
-                    : "v"}
+                  {f.status === "finished" ? `${f.homeGoals90}-${f.awayGoals90}` : "v"}
                 </span>
-                <span className="truncate text-ink-dim">{match.away}</span>
-                <Flag name={match.away} size="xs" />
+                <span className="truncate text-ink-dim">{f.away.label}</span>
+                <Flag name={f.away.label} size="xs" />
               </span>
               <PickPill pick={pick} state={state} size="sm" />
             </Link>
           );
         })}
       </div>
+    </div>
+  );
+}
+
+function Stat({
+  value,
+  label,
+  accent,
+}: {
+  value: React.ReactNode;
+  label: string;
+  accent?: boolean;
+}) {
+  return (
+    <div>
+      <p
+        className={cn(
+          "font-mono text-2xl font-bold leading-none tabular",
+          accent ? "text-lime" : "text-ink"
+        )}
+      >
+        {value}
+      </p>
+      <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+        {label}
+      </p>
     </div>
   );
 }
