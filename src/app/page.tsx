@@ -144,7 +144,7 @@ export default async function HomePage() {
       )}
       {koStarted && koRest.length > 0 && (
         <section className="mt-8">
-          <SectionHeading kicker="Urmează" title="Eliminatorii" href="/pronostic" />
+          <SectionHeading kicker="Urmează" title="Eliminatorii" href="/eliminatorii" />
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {koRest.map((f) => (
               <KoLeadCard key={f.id} f={f} />

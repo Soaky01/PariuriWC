@@ -4,15 +4,13 @@ import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
 import type { Pick, Player } from "@/lib/types";
 import type { KnockoutFixture } from "@/lib/providers/espn-knockout";
-import { koPicksShared } from "@/lib/ko-picks";
-import { useKoPicks, isKoLocked } from "@/components/knockout/use-ko-picks";
+import { useKoPicks } from "@/components/knockout/use-ko-picks";
 import { Flag } from "@/components/ui/flag";
 import { ConsensusBar } from "@/components/ui/consensus-bar";
 import { Countdown } from "@/components/live/countdown";
 import { teamAbbr, teamNameFromSlug, teamSlug } from "@/lib/utils/teams";
 import { formatDayLong, formatTime, relativeDay } from "@/lib/utils/format";
 
-const PICKS: Pick[] = ["1", "X", "2"];
 const VOTE_PILL: Record<Pick, string> = {
   "1": "bg-lime text-on-lime border-lime",
   X: "bg-ink-dim text-bg border-ink-dim",
@@ -20,9 +18,9 @@ const VOTE_PILL: Record<Pick, string> = {
 };
 
 /**
- * The home "front" block for the live knockout game: the next/live elimination
- * match with the 1/X/2 pick buttons, consensus and who-picked-what — the same
- * feel as the old group FeaturedMatch, now playable inline.
+ * The home "front" block for the knockout game: the next/live elimination match
+ * with the consensus and who-picked-what. Read-only — picks are made elsewhere
+ * (or closed); this just surfaces the game and how the family called it.
  */
 export function KnockoutFeatured({
   fixture: f,
@@ -31,15 +29,14 @@ export function KnockoutFeatured({
   fixture: KnockoutFixture;
   players: Player[];
 }) {
-  const { me, setMe, myPicks, picks, loaded, busyId, error, cast } = useKoPicks();
+  const { picks, loaded } = useKoPicks();
 
   const humans = players.filter((p) => !p.is_ai);
   const ai = players.find((p) => p.is_ai);
-  const open = !isKoLocked(f); // betting closes at kickoff
   const live = f.status === "live";
   const done = f.status === "finished";
+  const scheduled = f.status === "scheduled";
 
-  const myPick = myPicks.get(f.id) ?? null;
   const aiPick: Pick = f.favorite ?? "1";
 
   const humanSlugs = new Set(humans.map((h) => h.slug));
@@ -51,11 +48,10 @@ export function KnockoutFeatured({
   for (const p of forMatch) counts[p.pick]++;
   const total = forMatch.length;
 
-  const label = live ? "Acum live" : open ? "Următorul meci" : "Ultimul rezultat";
+  const label = live ? "Acum live" : scheduled ? "Următorul meci" : "Ultimul rezultat";
   const labelFor = (pick: Pick) =>
     pick === "1" ? teamAbbr(f.home.label) : pick === "2" ? teamAbbr(f.away.label) : "Egal";
   const rel = relativeDay(f.kickoff);
-  const myHit = done && myPick !== null ? myPick === f.outcome : null;
 
   return (
     <div className={cn("border bg-surface clip-notch", live ? "border-red" : "border-line-strong")}>
@@ -82,7 +78,7 @@ export function KnockoutFeatured({
           {rel ? <span className="text-amber">{rel} · </span> : null}
           {formatDayLong(f.kickoff)} · ora {formatTime(f.kickoff)}
         </p>
-        {open && (
+        {scheduled && (
           <p className="mb-4 text-center">
             <Countdown to={f.kickoff} />
           </p>
@@ -96,93 +92,6 @@ export function KnockoutFeatured({
           />
           <TeamSide name={f.away.label} align="left" tone="away" dim={done && f.outcome !== "2"} />
         </div>
-      </div>
-
-      {/* your pick */}
-      <div className="border-t border-line px-4 py-4 sm:px-6">
-        {!koPicksShared && (
-          <p className="mb-3 font-mono text-[10px] uppercase tracking-wider text-amber">
-            ⚠ Se salvează doar pe acest dispozitiv.
-          </p>
-        )}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <label className="flex items-center gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-ink-faint">
-              Joci ca
-            </span>
-            <span className="relative block">
-              <select
-                value={me}
-                onChange={(e) => setMe(e.target.value)}
-                className="appearance-none border border-line-strong bg-bg-2 py-1.5 pl-2.5 pr-8 font-display text-base font-bold uppercase tracking-tight text-ink transition-colors clip-chip focus:border-lime"
-              >
-                <option value="">— alege —</option>
-                {humans.map((p) => (
-                  <option key={p.slug} value={p.slug}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-              <span
-                className="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-ink-faint"
-                aria-hidden
-              >
-                ▾
-              </span>
-            </span>
-          </label>
-          {done && myPick !== null && (
-            <span
-              className={cn(
-                "font-mono text-[11px] font-bold uppercase tracking-wider",
-                myHit ? "text-lime" : "text-red"
-              )}
-            >
-              {myHit ? "✓ Ai nimerit · +1" : "✗ N-ai nimerit"}
-            </span>
-          )}
-        </div>
-
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {PICKS.map((pick) => {
-            const selected = myPick === pick;
-            const isResult = done && f.outcome === pick;
-            return (
-              <button
-                key={pick}
-                type="button"
-                disabled={!open || !me || busyId === f.id}
-                onClick={() => cast(f.id, !isKoLocked(f), pick)}
-                aria-pressed={selected}
-                className={cn(
-                  "flex flex-col items-center gap-0.5 border px-2 py-3 transition-colors clip-chip disabled:cursor-default",
-                  selected
-                    ? "border-lime bg-lime text-on-lime"
-                    : isResult
-                      ? "border-lime/50 bg-lime/10 text-lime"
-                      : "border-line-strong bg-bg-2 text-ink-dim",
-                  open && me && !selected && "hover:border-lime hover:text-ink"
-                )}
-              >
-                <span className="font-display text-base font-black uppercase leading-none tracking-tight">
-                  {labelFor(pick)}
-                </span>
-                <span className="font-mono text-[10px] font-bold opacity-80">{pick}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {error && (
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-red">
-            ⚠ {error}
-          </p>
-        )}
-        {!me && (
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-ink-faint">
-            Alege-ți numele ca să pui pronosticul.
-          </p>
-        )}
       </div>
 
       {/* who guessed what */}
@@ -248,20 +157,12 @@ export function KnockoutFeatured({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 divide-x divide-line border-t border-line">
-        <Link
-          href={`/eliminatorii/${f.id}`}
-          className="block px-4 py-3 text-center font-display text-sm font-bold uppercase tracking-wide text-ink-dim transition-colors hover:bg-surface-2 hover:text-lime"
-        >
-          Detalii meci →
-        </Link>
-        <Link
-          href="/pronostic"
-          className="block px-4 py-3 text-center font-display text-sm font-bold uppercase tracking-wide text-ink-dim transition-colors hover:bg-surface-2 hover:text-lime"
-        >
-          Toate pronosticurile →
-        </Link>
-      </div>
+      <Link
+        href={`/eliminatorii/${f.id}`}
+        className="block border-t border-line px-4 py-3 text-center font-display text-sm font-bold uppercase tracking-wide text-ink-dim transition-colors hover:bg-surface-2 hover:text-lime"
+      >
+        Detalii meci →
+      </Link>
     </div>
   );
 }

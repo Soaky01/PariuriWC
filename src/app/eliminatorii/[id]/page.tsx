@@ -204,13 +204,6 @@ export default async function KnockoutMatchPage({
           />
         ))}
       </div>
-
-      <Link
-        href="/pronostic"
-        className="mt-6 inline-flex items-center gap-2 border border-lime bg-lime px-4 py-2.5 font-display text-base font-bold uppercase tracking-wide text-on-lime transition-opacity clip-chip hover:opacity-90"
-      >
-        Pune-ți pronosticul <span aria-hidden>→</span>
-      </Link>
     </div>
   );
 }

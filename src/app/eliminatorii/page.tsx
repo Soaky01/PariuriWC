@@ -79,12 +79,6 @@ export default async function EliminatoriiPage() {
         <p className="mt-3 font-mono text-xs uppercase tracking-wider text-ink-dim sm:text-sm">
           32 de echipe · 6 runde · un singur trofeu
         </p>
-        <Link
-          href="/pronostic"
-          className="mt-4 inline-flex items-center gap-2 border border-lime bg-lime px-4 py-2 font-display text-base font-bold uppercase tracking-wide text-on-lime transition-opacity clip-chip hover:opacity-90"
-        >
-          Pune-ți pronosticul <span aria-hidden>→</span>
-        </Link>
       </header>
 
       {rounds.length === 0 ? (

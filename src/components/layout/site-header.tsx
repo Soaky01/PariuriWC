@@ -11,7 +11,6 @@ import { HeaderLive } from "@/components/live/header-live";
 // The two prediction games sit at the top; the rest are reference pages.
 const NAV = [
   { href: "/", label: "Acasă" },
-  { href: "/pronostic", label: "Pronostic", tag: "Eliminatorii" },
   { href: "/clasament", label: "Clasament" },
   { href: "/eliminatorii", label: "Eliminatorii" },
   { href: "/meciuri", label: "Meciuri" },
@@ -112,11 +111,6 @@ export function SiteHeader() {
                     {isOn && <span className="h-1.5 w-1.5 bg-lime" aria-hidden />}
                     {item.label}
                   </span>
-                  {item.tag && (
-                    <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber">
-                      {item.tag}
-                    </span>
-                  )}
                 </Link>
               );
             })}
