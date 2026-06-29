@@ -8,6 +8,7 @@ import { fetchMatchSummary } from "@/lib/providers/espn-summary";
 import type { KnockoutFixture } from "@/lib/providers/espn-knockout";
 import type { Pick, Player } from "@/lib/types";
 import { MatchDetails } from "@/components/match/match-details";
+import { GoalEvents } from "@/components/match/goal-events";
 import { ConsensusBar } from "@/components/ui/consensus-bar";
 import { OutcomeTag } from "@/components/ui/pick";
 import { Panel, SectionHeading } from "@/components/ui/panel";
@@ -126,6 +127,10 @@ export default async function KnockoutMatchPage({
             </span>
             <TeamCol side={f.away} tone="away" />
           </div>
+
+          {summary && summary.goals.length > 0 && (
+            <GoalEvents goals={summary.goals} />
+          )}
 
           {finished && f.outcome && (
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
