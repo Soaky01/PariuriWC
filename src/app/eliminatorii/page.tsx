@@ -5,9 +5,9 @@ import {
   fetchKnockout,
   type KnockoutMatch,
   type KnockoutRound,
-  type KnockoutRoundKey,
   type KnockoutTeam,
 } from "@/lib/providers/espn-knockout";
+import { buildBracket2026 } from "@/lib/bracket-2026";
 import { Flag } from "@/components/ui/flag";
 import { teamSlug, teamNameFromSlug } from "@/lib/utils/teams";
 import { formatDay, formatTime } from "@/lib/utils/format";
@@ -15,56 +15,39 @@ import { formatDay, formatTime } from "@/lib/utils/format";
 export const revalidate = 300;
 export const metadata: Metadata = { title: "Eliminatorii — CM 2026 × Ciucu" };
 
-// Bracket topology (FIFA 2026), as the seed order top→bottom per column so that
-// adjacent pairs feed the next round. Numbers are the official match index in
-// each round (= ESPN events sorted by id). Verified against ESPN slot labels.
+// Bracket topology (official FIFA 2026 draw), as the seed order top→bottom per
+// column so adjacent pairs feed the next round. Numbers index into the matching
+// array on `Bracket2026` (R32 = ESPN order; R16/QF/SF = official match order).
+// See src/lib/bracket-2026.ts for the full topology and its derivation.
+type ColKey = "r32" | "r16" | "qf" | "sf";
 const ORDER = {
   left: {
-    "round-of-32": [1, 3, 4, 6, 11, 12, 9, 10],
-    "round-of-16": [1, 2, 5, 6],
-    quarterfinals: [1, 2],
-    semifinals: [1],
+    r32: [4, 7, 1, 3, 2, 5, 6, 10],
+    r16: [1, 2, 5, 6], // M89, M90, M93, M94
+    qf: [1, 2], // M97, M98
+    sf: [1], // M101
   },
   right: {
-    "round-of-32": [2, 5, 7, 8, 13, 15, 14, 16],
-    "round-of-16": [3, 4, 7, 8],
-    quarterfinals: [3, 4],
-    semifinals: [2],
+    r32: [11, 12, 9, 8, 15, 14, 13, 16],
+    r16: [3, 4, 7, 8], // M91, M92, M95, M96
+    qf: [3, 4], // M99, M100
+    sf: [2], // M102
   },
 } as const;
 
-const COLS: { key: KnockoutRoundKey; label: string }[] = [
-  { key: "round-of-32", label: "16-imi" },
-  { key: "round-of-16", label: "Optimi" },
-  { key: "quarterfinals", label: "Sferturi" },
-  { key: "semifinals", label: "Semifinale" },
+const COLS: { key: ColKey; label: string }[] = [
+  { key: "r32", label: "16-imi" },
+  { key: "r16", label: "Optimi" },
+  { key: "qf", label: "Sferturi" },
+  { key: "sf", label: "Semifinale" },
 ];
-
-function bySeq(rounds: KnockoutRound[]) {
-  const map = new Map<KnockoutRoundKey, KnockoutMatch[]>();
-  for (const r of rounds) {
-    map.set(r.key, [...r.matches].sort((a, b) => a.id - b.id));
-  }
-  return map;
-}
 
 export default async function EliminatoriiPage() {
   const rounds = await fetchKnockout({ revalidate: 300 });
-  const seq = bySeq(rounds);
+  const bracket = buildBracket2026(rounds);
 
-  const counts: Record<string, number> = {
-    "round-of-32": 16,
-    "round-of-16": 8,
-    quarterfinals: 4,
-    semifinals: 2,
-    final: 1,
-  };
-  const complete = Object.entries(counts).every(
-    ([k, n]) => (seq.get(k as KnockoutRoundKey)?.length ?? 0) >= n
-  );
-
-  const final = seq.get("final")?.[0] ?? null;
-  const third = seq.get("3rd-place-match")?.[0] ?? null;
+  const final = bracket.final;
+  const third = bracket.third;
   const champion = final ? winnerOf(final) : null;
 
   return (
@@ -85,7 +68,7 @@ export default async function EliminatoriiPage() {
         <p className="mt-10 text-center font-mono text-sm text-ink-faint">
           Programul fazei eliminatorii nu este disponibil momentan.
         </p>
-      ) : complete ? (
+      ) : bracket.ready ? (
         <>
           <ChampionBanner champion={champion} />
           <p className="mt-4 text-center font-mono text-[11px] uppercase tracking-wider text-ink-faint sm:hidden">
@@ -100,10 +83,10 @@ export default async function EliminatoriiPage() {
                     <Column
                       key={`l-${c.key}`}
                       label={c.label}
-                      matches={ORDER.left[c.key as keyof typeof ORDER.left].map(
-                        (n) => seq.get(c.key)?.[n - 1] ?? null
+                      matches={ORDER.left[c.key].map(
+                        (n) => bracket[c.key][n - 1] ?? null
                       )}
-                      feed={c.key !== "semifinals"}
+                      feed={c.key !== "sf"}
                     />
                   ))}
                 </div>
@@ -126,10 +109,10 @@ export default async function EliminatoriiPage() {
                     <Column
                       key={`r-${c.key}`}
                       label={c.label}
-                      matches={ORDER.right[c.key as keyof typeof ORDER.right].map(
-                        (n) => seq.get(c.key)?.[n - 1] ?? null
+                      matches={ORDER.right[c.key].map(
+                        (n) => bracket[c.key][n - 1] ?? null
                       )}
-                      feed={c.key !== "semifinals"}
+                      feed={c.key !== "sf"}
                     />
                   ))}
                 </div>
@@ -288,7 +271,11 @@ function MatchCardChrome({
 }) {
   const played = m.status !== "scheduled";
   const live = m.status === "live";
-  const detailHref = m.home.isReal && m.away.isReal ? `/eliminatorii/${m.id}` : null;
+  // Only real, live-feed events have a positive id and a detail page; synthesized
+  // future-round cards use a negative sentinel id and must not link.
+  const realEvent = m.id > 0;
+  const detailHref =
+    m.home.isReal && m.away.isReal && realEvent ? `/eliminatorii/${m.id}` : null;
   const headerInner = (
     <>
       <span className="truncate font-mono text-[9px] uppercase tracking-wider text-ink-faint">
@@ -301,7 +288,7 @@ function MatchCardChrome({
         )}
       >
         {live && <span className="h-1 w-1 animate-live bg-red" />}
-        {live ? "Live" : detailHref ? "Detalii →" : formatTime(m.kickoff)}
+        {live ? "Live" : detailHref ? "Detalii →" : realEvent ? formatTime(m.kickoff) : null}
       </span>
     </>
   );
@@ -338,15 +325,18 @@ function MatchCardChrome({
 
 function FinalCard({ m }: { m: KnockoutMatch }) {
   const played = m.status !== "scheduled";
+  const realEvent = m.id > 0;
   return (
     <div className="ko-card w-full border-2 border-amber/60 bg-surface shadow-hard clip-notch">
       <div className="flex items-center justify-between border-b border-amber/30 bg-amber/[0.08] px-2.5 py-1">
         <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber">
           {formatDay(m.kickoff)}
         </span>
-        <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber">
-          {formatTime(m.kickoff)}
-        </span>
+        {realEvent && (
+          <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber">
+            {formatTime(m.kickoff)}
+          </span>
+        )}
       </div>
       <div className="space-y-1.5 px-2.5 py-2">
         <KoTeamRow t={m.home} played={played} />
