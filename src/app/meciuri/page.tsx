@@ -9,6 +9,7 @@ import { MatchCard } from "@/components/match/match-card";
 import { KnockoutMatchCard } from "@/components/knockout/knockout-match-card";
 import { PhaseSwitch } from "@/components/ui/phase-switch";
 import { ScrollToLive } from "@/components/match/scroll-to-live";
+import { LiveRefresher } from "@/components/live/live-refresher";
 import { dayKey, formatDayLong, relativeDay } from "@/lib/utils/format";
 import { cn } from "@/lib/utils/cn";
 import type { Match, MatchStatus, Pick, PickRow, Player } from "@/lib/types";
@@ -75,6 +76,7 @@ export default async function MeciuriPage({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      {anyLive && <LiveRefresher />}
       <header className="border-b border-line-strong pb-6">
         <p className="font-mono text-xs font-bold uppercase tracking-[0.34em] text-lime">
           {koStarted ? "Faza eliminatorie" : "Programul complet"}

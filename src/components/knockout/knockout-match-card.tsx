@@ -68,7 +68,8 @@ export function KnockoutMatchCard({
   consensus?: { counts: Record<Pick, number>; total: number };
   className?: string;
 }) {
-  const shown = f.status === "finished" || f.status === "live";
+  const live = f.status === "live";
+  const shown = f.status === "finished" || live;
   const rel = relativeDay(f.kickoff);
 
   return (
@@ -89,12 +90,12 @@ export function KnockoutMatchCard({
           {rel ? <span className="text-amber">{rel} · </span> : null}
           {formatDay(f.kickoff)} · {formatTime(f.kickoff)}
         </span>
-        <StatusPill status={f.status} time={formatTime(f.kickoff)} />
+        <StatusPill status={f.status} time={formatTime(f.kickoff)} minute={f.minute} />
       </div>
 
       <div className="pointer-events-none relative space-y-1.5">
-        <TeamRow name={f.home.label} goals={f.homeGoals90} win={f.outcome === "1"} shown={shown} />
-        <TeamRow name={f.away.label} goals={f.awayGoals90} win={f.outcome === "2"} shown={shown} />
+        <TeamRow name={f.home.label} goals={live ? f.homeScore : f.homeGoals90} win={f.outcome === "1"} shown={shown} />
+        <TeamRow name={f.away.label} goals={live ? f.awayScore : f.awayGoals90} win={f.outcome === "2"} shown={shown} />
       </div>
 
       {consensus && consensus.total > 0 && (

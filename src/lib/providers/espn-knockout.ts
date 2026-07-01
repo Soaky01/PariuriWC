@@ -96,6 +96,12 @@ function mapState(state: string): MatchStatus {
   return "scheduled";
 }
 
+/** Live clock label for an in-progress match ("63'", "Pauză"), else null. */
+function liveClock(status?: EspnEvent["status"]): string | null {
+  if (status?.type?.name === "STATUS_HALFTIME") return "Pauză";
+  return status?.displayClock || status?.type?.shortDetail || "Live";
+}
+
 /** ESPN round slug -> our internal Stage code. */
 const STAGE_BY_KEY: Record<KnockoutRoundKey, Stage> = {
   "round-of-32": "r32",
@@ -117,7 +123,10 @@ interface EspnEvent {
   date?: string;
   season?: { slug?: string };
   venue?: { displayName?: string };
-  status?: { type?: { state?: string } };
+  status?: {
+    displayClock?: string;
+    type?: { state?: string; name?: string; shortDetail?: string };
+  };
   competitions?: {
     venue?: { fullName?: string };
     competitors: EspnCompetitor[];
@@ -213,6 +222,8 @@ export interface KnockoutFixture {
    *  (incl. extra-time goals). Used to show the live scoreline. */
   homeScore: number | null;
   awayScore: number | null;
+  /** Live clock label, e.g. "63'", "Pauză" — only while in progress. */
+  minute: string | null;
   /** 1/X/2 at 90 minutes, once finished. */
   outcome: Pick | null;
   /** Bookmaker favorite at 90' (1/X/2), used for the AI player's pick. */
@@ -370,6 +381,7 @@ export async function fetchKnockoutFixtures(opts?: {
         awayGoals90,
         homeScore,
         awayScore,
+        minute: status === "live" ? liveClock(e.status) : null,
         outcome,
         favorite: favoriteFromOdds(comp.odds?.[0]),
       });
