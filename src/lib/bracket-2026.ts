@@ -194,6 +194,7 @@ function buildNode(
     kickoff: espn?.kickoff ?? fallbackDate,
     venue: espn?.venue ?? null,
     status: espn?.status ?? "scheduled",
+    minute: espn?.minute ?? null,
     home,
     away,
   };

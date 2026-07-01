@@ -53,6 +53,8 @@ export interface KnockoutMatch {
   kickoff: string | null;
   venue: string | null;
   status: MatchStatus;
+  /** Live clock label, e.g. "63'", "Pauză" — only while in progress. */
+  minute: string | null;
   home: KnockoutTeam;
   away: KnockoutTeam;
 }
@@ -174,6 +176,7 @@ export async function fetchKnockout(opts?: {
         kickoff: e.date ?? null,
         venue: e.venue?.displayName ?? comp.venue?.fullName ?? null,
         status,
+        minute: status === "live" ? liveClock(e.status) : null,
         home: mkTeam(home),
         away: mkTeam(away),
       });

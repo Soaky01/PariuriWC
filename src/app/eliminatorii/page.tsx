@@ -11,8 +11,11 @@ import { buildBracket2026 } from "@/lib/bracket-2026";
 import { Flag } from "@/components/ui/flag";
 import { teamSlug, teamNameFromSlug } from "@/lib/utils/teams";
 import { formatDay, formatTime } from "@/lib/utils/format";
+import { LiveRefresher } from "@/components/live/live-refresher";
 
-export const revalidate = 300;
+// 60s keeps live scores + the match minute fresh, pairing with the client
+// auto-refresh below (matches the knockout read path).
+export const revalidate = 60;
 export const metadata: Metadata = { title: "Eliminatorii — CM 2026 × Ciucu" };
 
 // Bracket topology (official FIFA 2026 draw), as the seed order top→bottom per
@@ -43,15 +46,17 @@ const COLS: { key: ColKey; label: string }[] = [
 ];
 
 export default async function EliminatoriiPage() {
-  const rounds = await fetchKnockout({ revalidate: 300 });
+  const rounds = await fetchKnockout({ revalidate: 60 });
   const bracket = buildBracket2026(rounds);
 
   const final = bracket.final;
   const third = bracket.third;
   const champion = final ? winnerOf(final) : null;
+  const anyLive = rounds.some((r) => r.matches.some((m) => m.status === "live"));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      {anyLive && <LiveRefresher />}
       <header className="border-b border-line-strong pb-6 text-center">
         <p className="font-mono text-xs font-bold uppercase tracking-[0.34em] text-lime">
           Drumul spre trofeu
@@ -288,7 +293,15 @@ function MatchCardChrome({
         )}
       >
         {live && <span className="h-1 w-1 animate-live bg-red" />}
-        {live ? "Live" : detailHref ? "Detalii →" : realEvent ? formatTime(m.kickoff) : null}
+        {live
+          ? m.minute
+            ? `Live · ${m.minute}`
+            : "Live"
+          : detailHref
+            ? "Detalii →"
+            : realEvent
+              ? formatTime(m.kickoff)
+              : null}
       </span>
     </>
   );
@@ -325,17 +338,35 @@ function MatchCardChrome({
 
 function FinalCard({ m }: { m: KnockoutMatch }) {
   const played = m.status !== "scheduled";
+  const live = m.status === "live";
   const realEvent = m.id > 0;
   return (
-    <div className="ko-card w-full border-2 border-amber/60 bg-surface shadow-hard clip-notch">
-      <div className="flex items-center justify-between border-b border-amber/30 bg-amber/[0.08] px-2.5 py-1">
+    <div
+      className={cn(
+        "ko-card w-full border-2 bg-surface shadow-hard clip-notch",
+        live ? "border-red" : "border-amber/60"
+      )}
+    >
+      <div
+        className={cn(
+          "flex items-center justify-between border-b px-2.5 py-1",
+          live ? "border-red/40 bg-red/[0.08]" : "border-amber/30 bg-amber/[0.08]"
+        )}
+      >
         <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber">
           {formatDay(m.kickoff)}
         </span>
-        {realEvent && (
-          <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber">
-            {formatTime(m.kickoff)}
+        {live ? (
+          <span className="flex items-center gap-1 font-mono text-[9px] font-bold uppercase tracking-wider text-red">
+            <span className="h-1 w-1 animate-live bg-red" />
+            {m.minute ? `Live · ${m.minute}` : "Live"}
           </span>
+        ) : (
+          realEvent && (
+            <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-amber">
+              {formatTime(m.kickoff)}
+            </span>
+          )
         )}
       </div>
       <div className="space-y-1.5 px-2.5 py-2">
