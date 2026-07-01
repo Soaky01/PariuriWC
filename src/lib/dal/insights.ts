@@ -153,7 +153,12 @@ export function projectedStandings(
     }
     return m;
   });
-  return computeStandings(players, projected, picks);
+  const official = new Map(
+    computeStandings(players, matches, picks).map((r) => [r.player.slug, r.points])
+  );
+  const rows = computeStandings(players, projected, picks);
+  for (const r of rows) r.liveBonus = r.points - (official.get(r.player.slug) ?? r.points);
+  return rows;
 }
 
 /** Rank delta (current → projected) keyed by slug. Positive = climbing. */

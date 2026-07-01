@@ -5,10 +5,12 @@ export function StandingsTable({
   rows,
   compact = false,
   showMovement = false,
+  movementTone = "default",
 }: {
   rows: StandingRow[];
   compact?: boolean;
   showMovement?: boolean;
+  movementTone?: "default" | "live";
 }) {
   const maxPoints = Math.max(1, ...rows.map((r) => r.points));
   return (
@@ -20,6 +22,7 @@ export function StandingsTable({
           maxPoints={maxPoints}
           compact={compact}
           showMovement={showMovement}
+          movementTone={movementTone}
         />
       ))}
     </div>

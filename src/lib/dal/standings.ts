@@ -233,6 +233,41 @@ export function computeKnockoutStandings(
   return rankAndTier(base);
 }
 
+/** Provisional 1/X/2 from a live knockout fixture's current running score. */
+export function liveKoOutcome(f: KnockoutFixture): Pick | null {
+  if (f.homeScore == null || f.awayScore == null) return null;
+  return f.homeScore > f.awayScore ? "1" : f.homeScore < f.awayScore ? "2" : "X";
+}
+
+/**
+ * Knockout standings as if every live fixture ended at its current score — the
+ * "if it ends now" projection. Live fixtures are treated as finished with their
+ * provisional outcome. Rows carry `liveBonus` (provisional points now counted)
+ * and `delta` (rank movement vs the official, finished-only standings).
+ */
+export function projectedKnockoutStandings(
+  players: Player[],
+  fixtures: KnockoutFixture[],
+  koPicks: KoPickRow[]
+): StandingRow[] {
+  const projected = fixtures.map((f) => {
+    if (f.status === "live") {
+      const o = liveKoOutcome(f);
+      if (o) return { ...f, status: "finished" as const, outcome: o };
+    }
+    return f;
+  });
+  const base = computeKnockoutStandings(players, fixtures, koPicks);
+  const officialPoints = new Map(base.map((r) => [r.player.slug, r.points]));
+  const officialRank = new Map(base.map((r) => [r.player.slug, r.rank]));
+  const rows = computeKnockoutStandings(players, projected, koPicks);
+  for (const r of rows) {
+    r.liveBonus = r.points - (officialPoints.get(r.player.slug) ?? r.points);
+    r.delta = (officialRank.get(r.player.slug) ?? r.rank) - r.rank;
+  }
+  return rows;
+}
+
 export const TIER_META: Record<Tier, { emoji: string; label: string; color: string }> = {
   lion: { emoji: "🦁", label: "Lider", color: "var(--amber)" },
   chicken: { emoji: "🐔", label: "În pluton", color: "var(--ink-dim)" },

@@ -68,4 +68,5 @@ export interface StandingRow {
   streak: number;       // current correct streak (chronological)
   bestStreak: number;
   delta?: number;       // rank change vs before the last finished match (+ = up)
+  liveBonus?: number;   // provisional points from live matches (already in `points`)
 }

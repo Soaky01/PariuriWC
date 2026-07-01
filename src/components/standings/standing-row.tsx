@@ -98,10 +98,15 @@ export function StandingRowItem({
         </span>
       )}
 
-      <span className="w-11 shrink-0 text-right">
+      <span className="flex shrink-0 items-center justify-end gap-1.5">
+        {row.liveBonus ? (
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-red">
+            <span className="h-1 w-1 animate-live bg-red" aria-hidden />+{row.liveBonus}
+          </span>
+        ) : null}
         <span
           className={cn(
-            "font-mono text-2xl font-bold tabular sm:text-3xl",
+            "w-11 text-right font-mono text-2xl font-bold tabular sm:text-3xl",
             leader ? "text-lime" : "text-ink"
           )}
         >

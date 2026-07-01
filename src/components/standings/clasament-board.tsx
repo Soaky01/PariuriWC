@@ -23,8 +23,9 @@ export function ClasamentBoard({
   rows: BoardRow[];
   projected?: BoardRow[];
 }) {
-  const [mode, setMode] = useState<Mode>("puncte");
-  const maxPoints = Math.max(1, ...rows.map((r) => r.points));
+  // Default to the live projection whenever a match is in play, so the board is
+  // a dynamic scoreboard by default and quietly reverts once nothing is live.
+  const [mode, setMode] = useState<Mode>(projected ? "live" : "puncte");
 
   const live = mode === "live" && projected;
 
@@ -38,6 +39,8 @@ export function ClasamentBoard({
     // "puncte" keeps the incoming (official) order
     return copy;
   }, [rows, projected, mode]);
+
+  const maxPoints = Math.max(1, ...sorted.map((r) => r.points));
 
   return (
     <div>
