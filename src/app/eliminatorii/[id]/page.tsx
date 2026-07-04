@@ -6,8 +6,9 @@ import { getPlayers } from "@/lib/dal/data";
 import { getKnockoutFixtures, getKoPicks, aiKoPick } from "@/lib/dal/knockout";
 import { fetchMatchSummary } from "@/lib/providers/espn-summary";
 import type { KnockoutFixture } from "@/lib/providers/espn-knockout";
-import type { Pick, Player } from "@/lib/types";
+import type { Match, Pick, Player } from "@/lib/types";
 import { MatchDetails } from "@/components/match/match-details";
+import { MatchScoreBets } from "@/components/score/match-score-bets";
 import { GoalEvents } from "@/components/match/goal-events";
 import { ConsensusBar } from "@/components/ui/consensus-bar";
 import { OutcomeTag } from "@/components/ui/pick";
@@ -78,6 +79,23 @@ export default async function KnockoutMatchPage({
     ? humans.filter((p) => pickBySlug.get(p.slug) === f.outcome)
     : [];
   const venue = f.venue ?? summary?.info.venue ?? null;
+
+  // Correct-score pot uses the 90-minute scoreline, same as knockout 1X2 scoring.
+  const scoreMatch: Match = {
+    id: f.id,
+    kickoff_at: f.kickoff,
+    home: f.home.label,
+    away: f.away.label,
+    group_label: null,
+    stage: f.stage,
+    home_goals: f.homeGoals90,
+    away_goals: f.awayGoals90,
+    status: f.status,
+    outcome: f.outcome,
+    result_source: null,
+    provider_fixture_id: f.id,
+    minute: f.minute,
+  };
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
@@ -209,6 +227,8 @@ export default async function KnockoutMatchPage({
           />
         ))}
       </div>
+
+      {f.bothReal && <MatchScoreBets match={scoreMatch} players={players} />}
     </div>
   );
 }

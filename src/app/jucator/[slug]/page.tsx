@@ -15,6 +15,7 @@ import {
 } from "@/lib/dal/knockout";
 import { computeStandings, TIER_META } from "@/lib/dal/standings";
 import { PhaseSwitch } from "@/components/ui/phase-switch";
+import { RoundTabs } from "@/components/knockout/round-tabs";
 import {
   contrarianScore,
   nemesis,
@@ -67,16 +68,28 @@ export default async function PlayerPage({
   if (!player) notFound();
 
   const koStarted = knockoutStarted(fixtures);
-  const koActiveKey = activeRoundKey(fixtures);
-  const koActiveRound =
-    roundsWithFixtures(fixtures).find((r) => r.key === koActiveKey) ?? null;
-  const koScoped = koActiveKey ? roundFixtures(fixtures, koActiveKey) : [];
-  const koRows = koTimeline(player, koScoped, koPicks);
-  const koPoints = koRows.filter((r) => r.correct === true).length;
-  const koMade = koRows.filter((r) => r.pick !== null).length;
-  const koPlayed = koRows.filter(
-    (r) => r.fixture.status === "finished" && r.fixture.outcome !== null
-  ).length;
+  const koRounds = roundsWithFixtures(fixtures);
+  const koActiveKey =
+    activeRoundKey(fixtures) ?? koRounds[koRounds.length - 1]?.key ?? "";
+  // One history panel per round — each round is its own race, and every round
+  // (16-imi, optimi, …) stays viewable behind the switcher.
+  const koPanels: Record<string, React.ReactNode> = {};
+  for (const r of koRounds) {
+    const rows = koTimeline(player, roundFixtures(fixtures, r.key), koPicks);
+    koPanels[r.key] = (
+      <KoHistory
+        rows={rows}
+        points={rows.filter((x) => x.correct === true).length}
+        made={rows.filter((x) => x.pick !== null).length}
+        played={
+          rows.filter(
+            (x) => x.fixture.status === "finished" && x.fixture.outcome !== null
+          ).length
+        }
+        roundTitle={r.title}
+      />
+    );
+  }
 
   const standings = computeStandings(players, matches, picks);
   const me = standings.find((s) => s.player.slug === slug)!;
@@ -219,12 +232,10 @@ export default async function PlayerPage({
         {koStarted ? (
           <PhaseSwitch
             knockout={
-              <KoHistory
-                rows={koRows}
-                points={koPoints}
-                made={koMade}
-                played={koPlayed}
-                roundTitle={koActiveRound?.title ?? "Eliminatorii"}
+              <RoundTabs
+                rounds={koRounds}
+                activeKey={koActiveKey}
+                panels={koPanels}
               />
             }
             group={<GroupHistory timeline={timeline} />}
