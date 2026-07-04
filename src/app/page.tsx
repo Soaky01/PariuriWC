@@ -33,6 +33,7 @@ import { FeaturedMatch } from "@/components/match/featured-match";
 import { StandingsTable } from "@/components/standings/standings-table";
 import { LiveRefresher } from "@/components/live/live-refresher";
 import { Flag } from "@/components/ui/flag";
+import { KO_BETTING_OPEN } from "@/lib/features";
 
 export const revalidate = 60;
 
@@ -167,13 +168,15 @@ export default async function HomePage() {
       {koStarted && featuredKo && (
         <section className="mt-6">
           <KnockoutFeatured fixture={featuredKo} players={players} />
-          <Link
-            href="/pronostic"
-            className="mt-3 flex items-center justify-center gap-2 border border-lime bg-lime px-4 py-3 font-display text-lg font-bold uppercase tracking-wide text-on-lime transition-colors clip-notch hover:bg-transparent hover:text-lime"
-          >
-            Pune-ți pronosticul{koActiveRound ? ` pe ${koActiveRound.title.toLowerCase()}` : ""}
-            <span aria-hidden>→</span>
-          </Link>
+          {KO_BETTING_OPEN && (
+            <Link
+              href="/pronostic"
+              className="mt-3 flex items-center justify-center gap-2 border border-lime bg-lime px-4 py-3 font-display text-lg font-bold uppercase tracking-wide text-on-lime transition-colors clip-notch hover:bg-transparent hover:text-lime"
+            >
+              Pune-ți pronosticul{koActiveRound ? ` pe ${koActiveRound.title.toLowerCase()}` : ""}
+              <span aria-hidden>→</span>
+            </Link>
+          )}
         </section>
       )}
       {koStarted && koRest.length > 0 && (

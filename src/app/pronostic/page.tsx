@@ -11,6 +11,7 @@ import { KnockoutBoard } from "@/components/knockout/knockout-board";
 import { KnockoutRace } from "@/components/knockout/knockout-race";
 import { LiveRefresher } from "@/components/live/live-refresher";
 import { SectionHeading } from "@/components/ui/panel";
+import { KO_BETTING_OPEN } from "@/lib/features";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
@@ -40,9 +41,11 @@ export default async function PronosticPage() {
           {active ? active.title : "Pronostic"}
         </h1>
         <p className="mt-3 font-mono text-sm uppercase tracking-wider text-ink-dim">
-          {active
-            ? `Alege cine ești și pune 1 / X / 2 la 90 de minute · 1 punct pentru fiecare rezultat corect · cursă nouă pe ${active.title.toLowerCase()}`
-            : "Alege cine ești și pune 1 / X / 2 la 90 de minute · 1 punct pentru fiecare rezultat corect"}
+          {!KO_BETTING_OPEN
+            ? "Pariurile s-au închis — meciurile au început. Vezi clasamentul mai jos."
+            : active
+              ? `Alege cine ești și pune 1 / X / 2 la 90 de minute · 1 punct pentru fiecare rezultat corect · cursă nouă pe ${active.title.toLowerCase()}`
+              : "Alege cine ești și pune 1 / X / 2 la 90 de minute · 1 punct pentru fiecare rezultat corect"}
         </p>
         <Link
           href="/eliminatorii"
@@ -53,7 +56,11 @@ export default async function PronosticPage() {
       </header>
 
       <div className="mt-8">
-        {activeKey ? (
+        {!KO_BETTING_OPEN ? (
+          <p className="border border-line-strong bg-surface px-4 py-5 text-center font-mono text-sm uppercase tracking-wider text-ink-dim clip-notch">
+            🔒 Pariurile la 1 / X / 2 sunt închise. Meciurile au început.
+          </p>
+        ) : activeKey ? (
           <KnockoutBoard players={players} fixtures={roundFx} />
         ) : (
           <p className="font-mono text-sm text-ink-faint">

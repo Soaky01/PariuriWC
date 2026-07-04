@@ -18,6 +18,17 @@ export type NewBet = Omit<ScoreBet, "id" | "created_at">;
  *  this browser's localStorage (per-device only). */
 export const betsShared = Boolean(SUPABASE_URL && SUPABASE_ANON);
 
+/** A game is closed for correct-score bets the instant it kicks off — the
+ *  provider already moved it off "scheduled", or its kickoff time has passed
+ *  (firm even if the status lags). Only future (not-yet-started) games are
+ *  bettable. */
+export function hasKickedOff(match: Match): boolean {
+  if (match.status !== "scheduled") return true;
+  if (!match.kickoff_at) return false;
+  const t = Date.parse(match.kickoff_at);
+  return Number.isFinite(t) && Date.now() >= t;
+}
+
 const LS_KEY = "score_bets_v1";
 
 type Client = ReturnType<typeof createClient>;

@@ -3,10 +3,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils/cn";
 import type { Match, Player } from "@/lib/types";
-import { addBet, listBets, removeBet, settle, type ScoreBet } from "@/lib/score-bets";
+import {
+  addBet,
+  hasKickedOff,
+  listBets,
+  removeBet,
+  settle,
+  type ScoreBet,
+} from "@/lib/score-bets";
 import { SectionHeading } from "@/components/ui/panel";
 import { PlayerChip } from "@/components/ui/player-chip";
 import { flag } from "@/lib/utils/teams";
+import { SCORE_BETTING_OPEN } from "@/lib/features";
 
 const INPUT =
   "border border-line-strong bg-bg-2 px-3 py-2.5 font-display text-lg font-bold uppercase tracking-tight text-ink transition-colors clip-chip focus:border-lime";
@@ -37,7 +45,10 @@ export function MatchScoreBets({ match, players }: { match: Match; players: Play
   }, [match.id]);
 
   const result = settle(bets, match);
-  const bettable = match.status === "live" || match.status === "scheduled";
+  // Only future (not-yet-started) games are bettable, and only while the
+  // correct-score game is open. Live/finished games stay visible (pot + picks)
+  // but can no longer be bet on.
+  const bettable = SCORE_BETTING_OPEN && !hasKickedOff(match);
   const buyIn = bets.length > 0 ? bets[0].stake : null;
   const taken = new Set(bets.map((b) => b.bettor_slug));
   const available = humans.filter((p) => !taken.has(p.slug));
@@ -197,6 +208,8 @@ function InlineForm({
 
   async function submit() {
     setError(null);
+    if (hasKickedOff(match))
+      return setError("Meciul a început — pariurile s-au închis.");
     if (!bettor) return setError("Alege cine ești.");
     const s = buyIn ?? Number(stake);
     if (!Number.isFinite(s) || s <= 0) return setError("Miza trebuie să fie > 0.");

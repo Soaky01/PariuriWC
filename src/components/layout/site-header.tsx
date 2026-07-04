@@ -7,11 +7,13 @@ import { cn } from "@/lib/utils/cn";
 import { ThemeToggle } from "./theme-toggle";
 import { Marquee } from "./marquee";
 import { HeaderLive } from "@/components/live/header-live";
+import { KO_BETTING_OPEN } from "@/lib/features";
 
-// The two prediction games sit at the top; the rest are reference pages.
+// The prediction games sit at the top; the rest are reference pages. The
+// knockout-pick page only appears while betting is open.
 const NAV = [
   { href: "/", label: "Acasă" },
-  { href: "/pronostic", label: "Pronostic" },
+  ...(KO_BETTING_OPEN ? [{ href: "/pronostic", label: "Pronostic" }] : []),
   { href: "/clasament", label: "Clasament" },
   { href: "/eliminatorii", label: "Eliminatorii" },
   { href: "/meciuri", label: "Meciuri" },

@@ -7,6 +7,7 @@ import type { Match, Player } from "@/lib/types";
 import {
   addBet,
   betsShared,
+  hasKickedOff,
   listBets,
   removeBet,
   settle,
@@ -15,6 +16,7 @@ import {
 import { PlayerChip } from "@/components/ui/player-chip";
 import { flag } from "@/lib/utils/teams";
 import { formatTime, relativeDay, formatDay } from "@/lib/utils/format";
+import { SCORE_BETTING_OPEN } from "@/lib/features";
 
 export function ScoreBetsBoard({ matches, players }: { matches: Match[]; players: Player[] }) {
   const [bets, setBets] = useState<ScoreBet[]>([]);
@@ -32,15 +34,13 @@ export function ScoreBetsBoard({ matches, players }: { matches: Match[]; players
     return map;
   }, [bets]);
 
-  // Games you can still bet on: live or upcoming, kickoff order, live first.
+  // Games you can still bet on: only ones that haven't kicked off yet, soonest
+  // first. Live and finished games are excluded; bets close at kickoff.
   const bettable = useMemo(
     () =>
       matches
-        .filter((m) => m.status === "live" || m.status === "scheduled")
-        .sort((a, b) => {
-          if (a.status !== b.status) return a.status === "live" ? -1 : 1;
-          return (a.kickoff_at ?? "") < (b.kickoff_at ?? "") ? -1 : 1;
-        }),
+        .filter((m) => !hasKickedOff(m))
+        .sort((a, b) => ((a.kickoff_at ?? "") < (b.kickoff_at ?? "") ? -1 : 1)),
     [matches]
   );
 
@@ -81,12 +81,18 @@ export function ScoreBetsBoard({ matches, players }: { matches: Match[]; players
         </p>
       )}
 
-      <BetForm
-        bettable={bettable}
-        humans={humans}
-        betsByMatch={betsByMatch}
-        onAdded={reload}
-      />
+      {SCORE_BETTING_OPEN ? (
+        <BetForm
+          bettable={bettable}
+          humans={humans}
+          betsByMatch={betsByMatch}
+          onAdded={reload}
+        />
+      ) : (
+        <p className="border border-line-strong bg-surface px-4 py-5 text-center font-mono text-sm uppercase tracking-wider text-ink-dim clip-notch">
+          🔒 Pariurile la scor corect sunt închise.
+        </p>
+      )}
 
       <section>
         <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-ink-dim">
@@ -160,6 +166,8 @@ function BetForm({
   async function submit() {
     setError(null);
     if (matchId === "") return setError("Alege un meci.");
+    if (!selMatch || hasKickedOff(selMatch))
+      return setError("Meciul a început — pariurile s-au închis.");
     if (!bettor) return setError("Alege cine ești.");
     const s = buyIn ?? Number(stake);
     if (!Number.isFinite(s) || s <= 0) return setError("Miza trebuie să fie > 0.");
