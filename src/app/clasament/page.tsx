@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getMatches, getPicks, getPlayers } from "@/lib/dal/data";
-import { getKnockoutFixtures, knockoutStarted } from "@/lib/dal/knockout";
+import {
+  getKnockoutFixtures,
+  knockoutStarted,
+  activeRoundKey,
+  roundsWithFixtures,
+} from "@/lib/dal/knockout";
 import { computeStandings, finishedMatches, standingsMovement } from "@/lib/dal/standings";
 import {
   humanVsAi,
@@ -10,7 +15,7 @@ import {
   projectedStandings,
 } from "@/lib/dal/insights";
 import { ClasamentBoard } from "@/components/standings/clasament-board";
-import { KnockoutStandings } from "@/components/knockout/knockout-standings";
+import { KnockoutRace } from "@/components/knockout/knockout-race";
 import { PhaseSwitch } from "@/components/ui/phase-switch";
 import { LiveRefresher } from "@/components/live/live-refresher";
 import { Panel } from "@/components/ui/panel";
@@ -26,6 +31,9 @@ export default async function ClasamentPage() {
     getKnockoutFixtures(),
   ]);
   const koStarted = knockoutStarted(fixtures);
+  const activeKey = activeRoundKey(fixtures);
+  const koRounds = roundsWithFixtures(fixtures);
+  const activeRound = koRounds.find((r) => r.key === activeKey) ?? null;
   const standings = computeStandings(players, matches, picks);
   const movement = standingsMovement(players, matches, picks);
   const sparks = new Map(
@@ -63,7 +71,7 @@ export default async function ClasamentPage() {
         </h1>
         <p className="mt-3 font-mono text-sm uppercase tracking-wider text-ink-dim">
           {koStarted
-            ? "Faza eliminatorie · 1 punct pentru fiecare 1/X/2 corect la 90 min"
+            ? `${activeRound ? activeRound.title : "Faza eliminatorie"} · cursă nouă pe rundă · 1 punct pentru fiecare 1/X/2 corect la 90 min`
             : `După ${finishedCount} meciuri din 72 · 1 punct pentru fiecare 1/X/2 corect`}
         </p>
         <Link
@@ -75,9 +83,16 @@ export default async function ClasamentPage() {
       </header>
 
       <div className="mt-8">
-        {koStarted ? (
+        {koStarted && activeKey ? (
           <PhaseSwitch
-            knockout={<KnockoutStandings players={players} fixtures={fixtures} />}
+            knockout={
+              <KnockoutRace
+                players={players}
+                fixtures={fixtures}
+                rounds={koRounds}
+                activeKey={activeKey}
+              />
+            }
             group={<ClasamentBoard rows={rows} projected={projected} />}
           />
         ) : (

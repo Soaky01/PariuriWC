@@ -3,6 +3,8 @@ import { getChampions, getMatches, getPicks, getPlayers } from "@/lib/dal/data";
 import {
   getKnockoutFixtures,
   knockoutStarted,
+  activeRoundKey,
+  roundsWithFixtures,
   type KnockoutFixture,
 } from "@/lib/dal/knockout";
 import { ChampionBoard } from "@/components/champions/champion-board";
@@ -46,6 +48,9 @@ export default async function HomePage() {
   const { live, upcoming, finished } = splitMatches(matches);
 
   const koStarted = knockoutStarted(fixtures);
+  const koActiveKey = activeRoundKey(fixtures);
+  const koActiveRound =
+    roundsWithFixtures(fixtures).find((r) => r.key === koActiveKey) ?? null;
   const koLive = fixtures.some((f) => f.bothReal && f.status === "live");
   // The knockout games to surface first: live, then the soonest upcoming. If
   // none are pending (round between matches), fall back to the latest played.
@@ -162,6 +167,13 @@ export default async function HomePage() {
       {koStarted && featuredKo && (
         <section className="mt-6">
           <KnockoutFeatured fixture={featuredKo} players={players} />
+          <Link
+            href="/pronostic"
+            className="mt-3 flex items-center justify-center gap-2 border border-lime bg-lime px-4 py-3 font-display text-lg font-bold uppercase tracking-wide text-on-lime transition-colors clip-notch hover:bg-transparent hover:text-lime"
+          >
+            Pune-ți pronosticul{koActiveRound ? ` pe ${koActiveRound.title.toLowerCase()}` : ""}
+            <span aria-hidden>→</span>
+          </Link>
         </section>
       )}
       {koStarted && koRest.length > 0 && (
@@ -194,10 +206,16 @@ export default async function HomePage() {
         <div>
           <SectionHeading kicker="Cursa pentru 🦁" title="Clasament" href="/clasament" />
           <div className="mt-5">
-            {koStarted ? (
+            {koStarted && koActiveKey ? (
               <PhaseSwitch
                 knockout={
-                  <KnockoutStandings players={players} fixtures={fixtures} compact />
+                  <KnockoutStandings
+                    players={players}
+                    fixtures={fixtures}
+                    roundKey={koActiveKey}
+                    roundLabel={koActiveRound?.title.toLowerCase()}
+                    compact
+                  />
                 }
                 group={<StandingsTable rows={standings} compact />}
               />

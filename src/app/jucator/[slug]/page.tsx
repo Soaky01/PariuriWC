@@ -7,6 +7,9 @@ import {
   getKnockoutFixtures,
   getKoPicks,
   knockoutStarted,
+  activeRoundKey,
+  roundFixtures,
+  roundsWithFixtures,
   koTimeline,
   type KoTimelineRow,
 } from "@/lib/dal/knockout";
@@ -64,7 +67,11 @@ export default async function PlayerPage({
   if (!player) notFound();
 
   const koStarted = knockoutStarted(fixtures);
-  const koRows = koTimeline(player, fixtures, koPicks);
+  const koActiveKey = activeRoundKey(fixtures);
+  const koActiveRound =
+    roundsWithFixtures(fixtures).find((r) => r.key === koActiveKey) ?? null;
+  const koScoped = koActiveKey ? roundFixtures(fixtures, koActiveKey) : [];
+  const koRows = koTimeline(player, koScoped, koPicks);
   const koPoints = koRows.filter((r) => r.correct === true).length;
   const koMade = koRows.filter((r) => r.pick !== null).length;
   const koPlayed = koRows.filter(
@@ -212,7 +219,13 @@ export default async function PlayerPage({
         {koStarted ? (
           <PhaseSwitch
             knockout={
-              <KoHistory rows={koRows} points={koPoints} made={koMade} played={koPlayed} />
+              <KoHistory
+                rows={koRows}
+                points={koPoints}
+                made={koMade}
+                played={koPlayed}
+                roundTitle={koActiveRound?.title ?? "Eliminatorii"}
+              />
             }
             group={<GroupHistory timeline={timeline} />}
           />
@@ -272,23 +285,25 @@ function KoHistory({
   points,
   made,
   played,
+  roundTitle,
 }: {
   rows: KoTimelineRow[];
   points: number;
   made: number;
   played: number;
+  roundTitle: string;
 }) {
   if (rows.length === 0) {
     return (
       <p className="border border-line bg-bg-2 px-4 py-5 text-center font-mono text-sm text-ink-faint clip-notch">
-        Faza eliminatorie n-a început încă.
+        Runda curentă n-a început încă.
       </p>
     );
   }
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-4 border border-line bg-bg-2 px-4 py-3 clip-notch">
-        <Stat value={points} label="puncte eliminatorii" accent />
+        <Stat value={points} label={`puncte ${roundTitle.toLowerCase()}`} accent />
         <Stat value={`${points}/${played}`} label="corecte / jucate" />
         <Stat value={made} label="pronosticuri puse" />
       </div>

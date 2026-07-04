@@ -2,7 +2,10 @@ import { cache } from "react";
 import type { KoPickRow, Pick, Player } from "@/lib/types";
 import {
   fetchKnockoutFixtures,
+  ROUND_ORDER,
+  ROUND_TITLE,
   type KnockoutFixture,
+  type KnockoutRoundKey,
 } from "@/lib/providers/espn-knockout";
 import { supabaseEnabled } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -84,4 +87,52 @@ export function knockoutStarted(fixtures: KnockoutFixture[]): boolean {
   return fixtures.some((f) => f.bothReal);
 }
 
-export type { KnockoutFixture } from "@/lib/providers/espn-knockout";
+/* ------------------------------------------------------------------ */
+/* Per-round scoping — each knockout round is its own fresh race, so   */
+/* the board/standings/timelines focus on a single round at a time.    */
+/* ------------------------------------------------------------------ */
+
+/** Only the pickable (both-real) fixtures of one round. */
+export function roundFixtures(
+  fixtures: KnockoutFixture[],
+  key: KnockoutRoundKey
+): KnockoutFixture[] {
+  return fixtures.filter((f) => f.bothReal && f.roundKey === key);
+}
+
+/**
+ * The round the family is currently betting on: the earliest round (in bracket
+ * order) that still has a real fixture not yet finished. Once every real fixture
+ * is finished, the latest round with real fixtures (so the just-played round's
+ * results stay in focus). Null when no real fixtures exist yet.
+ */
+export function activeRoundKey(
+  fixtures: KnockoutFixture[]
+): KnockoutRoundKey | null {
+  const real = fixtures.filter((f) => f.bothReal);
+  if (real.length === 0) return null;
+  for (const key of ROUND_ORDER) {
+    const inRound = real.filter((f) => f.roundKey === key);
+    if (inRound.length && inRound.some((f) => f.status !== "finished")) return key;
+  }
+  // All real fixtures finished — surface the latest round that has any.
+  for (let i = ROUND_ORDER.length - 1; i >= 0; i--) {
+    if (real.some((f) => f.roundKey === ROUND_ORDER[i])) return ROUND_ORDER[i];
+  }
+  return null;
+}
+
+/** Rounds that have at least one real fixture, in bracket order — for the
+ *  round switcher (so past rounds' races stay viewable). */
+export function roundsWithFixtures(
+  fixtures: KnockoutFixture[]
+): { key: KnockoutRoundKey; title: string }[] {
+  return ROUND_ORDER.filter((key) =>
+    fixtures.some((f) => f.bothReal && f.roundKey === key)
+  ).map((key) => ({ key, title: ROUND_TITLE[key] }));
+}
+
+export type {
+  KnockoutFixture,
+  KnockoutRoundKey,
+} from "@/lib/providers/espn-knockout";

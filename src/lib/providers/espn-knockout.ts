@@ -21,7 +21,7 @@ export type KnockoutRoundKey =
   | "3rd-place-match"
   | "final";
 
-const ROUND_ORDER: KnockoutRoundKey[] = [
+export const ROUND_ORDER: KnockoutRoundKey[] = [
   "round-of-32",
   "round-of-16",
   "quarterfinals",
@@ -30,7 +30,7 @@ const ROUND_ORDER: KnockoutRoundKey[] = [
   "final",
 ];
 
-const ROUND_TITLE: Record<KnockoutRoundKey, string> = {
+export const ROUND_TITLE: Record<KnockoutRoundKey, string> = {
   "round-of-32": "Șaisprezecimi",
   "round-of-16": "Optimi",
   quarterfinals: "Sferturi",
