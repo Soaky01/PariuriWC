@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getMatches, getPicks, getPlayers } from "@/lib/dal/data";
-import { computeStandings, finishedMatches, standingsMovement } from "@/lib/dal/standings";
+import {
+  computeStandings,
+  finishedMatches,
+  stagePoints,
+  stagesPresent,
+  standingsMovement,
+} from "@/lib/dal/standings";
 import {
   humanVsAi,
   pointsTimeline,
@@ -26,10 +32,13 @@ export default async function ClasamentPage() {
   const sparks = new Map(
     players.map((p) => [p.slug, pointsTimeline(p.slug, matches, picks)])
   );
+  const stages = stagePoints(players, matches, picks);
+  const stageKeys = stagesPresent(matches);
   const rows = standings.map((r) => ({
     ...r,
     delta: movement.get(r.player.slug),
     spark: sparks.get(r.player.slug) ?? [],
+    stages: stages.get(r.player.slug) ?? {},
   }));
   const finishedCount = finishedMatches(matches).length;
   const vsAi = humanVsAi(standings);
@@ -42,6 +51,7 @@ export default async function ClasamentPage() {
           ...r,
           delta: move.get(r.player.slug),
           spark: sparks.get(r.player.slug) ?? [],
+          stages: stages.get(r.player.slug) ?? {},
         }));
       })()
     : undefined;
@@ -57,7 +67,7 @@ export default async function ClasamentPage() {
           Clasament
         </h1>
         <p className="mt-3 font-mono text-sm uppercase tracking-wider text-ink-dim">
-          După {finishedCount} meciuri din 72 · 1 punct pentru fiecare 1/X/2 corect
+          După {finishedCount} meciuri · 1 punct pentru fiecare 1/X/2 corect
         </p>
         <Link
           href="/cap-la-cap"
@@ -68,7 +78,7 @@ export default async function ClasamentPage() {
       </header>
 
       <div className="mt-8">
-        <ClasamentBoard rows={rows} projected={projected} />
+        <ClasamentBoard rows={rows} projected={projected} stageKeys={stageKeys} />
       </div>
 
       {/* legend */}

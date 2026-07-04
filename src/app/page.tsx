@@ -63,7 +63,7 @@ export default async function HomePage() {
             Cupa Mondială <span className="text-lime">2026</span>
           </h1>
           <p className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-ink-dim">
-            × Ciucu · {finishedCount}/72 meciuri jucate
+            × Ciucu · {finishedCount} meciuri jucate
           </p>
         </div>
         <div className="flex items-start gap-6">
@@ -169,7 +169,11 @@ export default async function HomePage() {
                     key={m.id}
                     match={m}
                     consensus={consensus(picks, m.id)}
-                    missing={missingPickers(m, players, picks).length}
+                    missing={
+                      picks.some((p) => p.match_id === m.id && p.pick)
+                        ? missingPickers(m, players, picks).length
+                        : undefined
+                    }
                   />
                 ))}
               </div>

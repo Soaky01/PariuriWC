@@ -15,7 +15,6 @@ import { flag } from "@/lib/utils/teams";
 import { formatDayLong, formatTime } from "@/lib/utils/format";
 import { fetchMatchSummary, type GoalEvent } from "@/lib/providers/espn-summary";
 import { MatchDetails } from "@/components/match/match-details";
-import { MatchScoreBets } from "@/components/score/match-score-bets";
 
 export const revalidate = 60;
 
@@ -54,6 +53,7 @@ export default async function MatchPage({
   const matchPicks = picksForMatch(picks, match.id);
   const cons = consensus(picks, match.id);
   const locked = isLocked(match);
+  const matchHasPicks = picks.some((p) => p.match_id === match.id && p.pick);
   const missing = match.status === "scheduled" ? missingPickers(match, players, picks) : [];
   const finished = match.status === "finished" && match.outcome !== null;
   const correct =
@@ -139,7 +139,7 @@ export default async function MatchPage({
         title="Cine ce a zis"
       />
 
-      {match.status === "scheduled" && (
+      {match.status === "scheduled" && matchHasPicks && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
           {locked ? (
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-ink-dim">
@@ -170,8 +170,6 @@ export default async function MatchPage({
       <div className="mt-5">
         <PickGrid players={players} picks={matchPicks} match={match} />
       </div>
-
-      <MatchScoreBets match={match} players={players} />
     </div>
   );
 }

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
-import type { StandingRow } from "@/lib/types";
+import type { Stage, StandingRow } from "@/lib/types";
 import { TierBadge } from "@/components/ui/tier-badge";
 import { PlayerChip } from "@/components/ui/player-chip";
 import { Sparkline } from "@/components/ui/sparkline";
+import { STAGE_LABEL } from "@/lib/dal/standings";
 import { percent } from "@/lib/utils/format";
 
 function Movement({ delta, tone }: { delta?: number; tone: "default" | "live" }) {
@@ -23,6 +24,8 @@ export function StandingRowItem({
   showMovement = false,
   movementTone = "default",
   spark,
+  stageBreakdown,
+  stageKeys = [],
 }: {
   row: StandingRow;
   maxPoints: number;
@@ -30,7 +33,10 @@ export function StandingRowItem({
   showMovement?: boolean;
   movementTone?: "default" | "live";
   spark?: number[];
+  stageBreakdown?: Record<string, number>;
+  stageKeys?: Stage[];
 }) {
+  const showStages = !compact && stageKeys.length > 1;
   const leader = row.rank === 1 && row.tier === "lion";
   return (
     <Link
@@ -74,13 +80,26 @@ export function StandingRowItem({
             </span>
           )}
         </span>
-        {!compact && (
-          <span className="mt-1 flex h-1 w-full max-w-[16rem] overflow-hidden bg-bg">
-            <span
-              className="bg-lime/70"
-              style={{ width: `${(row.points / maxPoints) * 100}%` }}
-            />
+        {showStages ? (
+          <span className="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+            {stageKeys.map((s) => (
+              <span key={s}>
+                {STAGE_LABEL[s]}{" "}
+                <span className="font-bold tabular text-ink-dim">
+                  {stageBreakdown?.[s] ?? 0}
+                </span>
+              </span>
+            ))}
           </span>
+        ) : (
+          !compact && (
+            <span className="mt-1 flex h-1 w-full max-w-[16rem] overflow-hidden bg-bg">
+              <span
+                className="bg-lime/70"
+                style={{ width: `${(row.points / maxPoints) * 100}%` }}
+              />
+            </span>
+          )
         )}
       </span>
 

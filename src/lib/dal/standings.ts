@@ -3,6 +3,7 @@ import type {
   Pick,
   PickRow,
   Player,
+  Stage,
   StandingRow,
   Tier,
 } from "@/lib/types";
@@ -152,6 +153,51 @@ export function standingsMovement(
     result.set(r.player.slug, prev - r.rank);
   }
   return result;
+}
+
+const STAGE_ORDER: Stage[] = ["group", "r32", "r16", "qf", "sf", "third", "final"];
+
+export const STAGE_LABEL: Record<Stage, string> = {
+  group: "Grupe",
+  r32: "16-imi",
+  r16: "Optimi",
+  qf: "Sferturi",
+  sf: "Semi",
+  third: "Loc 3",
+  final: "Finală",
+};
+
+/** Points each player earned per stage (finished matches only), slug -> stage -> pts. */
+export function stagePoints(
+  players: Player[],
+  matches: Match[],
+  picks: PickRow[]
+): Map<string, Record<string, number>> {
+  const finished = finishedMatches(matches);
+  const byPlayer = picksByPlayer(picks);
+  const out = new Map<string, Record<string, number>>();
+  for (const player of players) {
+    const own = byPlayer.get(player.slug) ?? new Map();
+    const per: Record<string, number> = {};
+    for (const m of finished) {
+      const pick = own.get(m.id) ?? null;
+      if (pick !== null && pick === m.outcome) per[m.stage] = (per[m.stage] ?? 0) + 1;
+    }
+    out.set(player.slug, per);
+  }
+  return out;
+}
+
+/** Ordered stages that have at least one finished match. */
+export function finishedStages(matches: Match[]): Stage[] {
+  const present = new Set(finishedMatches(matches).map((m) => m.stage));
+  return STAGE_ORDER.filter((s) => present.has(s));
+}
+
+/** Ordered stages that have at least one match (any status) — for phase tabs. */
+export function stagesPresent(matches: Match[]): Stage[] {
+  const present = new Set(matches.map((m) => m.stage));
+  return STAGE_ORDER.filter((s) => present.has(s));
 }
 
 export const TIER_META: Record<Tier, { emoji: string; label: string; color: string }> = {

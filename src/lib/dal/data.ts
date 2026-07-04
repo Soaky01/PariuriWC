@@ -63,7 +63,19 @@ export const getPicks = cache(async (): Promise<PickRow[]> => {
     const { data } = await sb
       .from("picks")
       .select("match_id, player_slug, pick");
-    return data && data.length ? (data as PickRow[]) : SEED.picks;
+    let base: PickRow[] = data && data.length ? (data as PickRow[]) : SEED.picks;
+
+    // Merge knockout predictions entered live through the app (ko_picks) on top.
+    const { data: ko } = await sb
+      .from("ko_picks")
+      .select("match_id, player_slug, pick");
+    if (ko && ko.length) {
+      const key = (m: number, s: string) => `${m}|${s}`;
+      const merged = new Map(base.map((p) => [key(p.match_id, p.player_slug), p]));
+      for (const k of ko as PickRow[]) merged.set(key(k.match_id, k.player_slug), k);
+      base = [...merged.values()];
+    }
+    return base;
   } catch {
     return SEED.picks;
   }

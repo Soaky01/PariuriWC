@@ -37,8 +37,13 @@ export default async function MeciuriPage({
     getPlayers(),
   ]);
 
+  // Only meaningful for matches the family actually predicts (group stage);
+  // knockout matches have no picks yet, so don't nag "16 lipsesc".
+  const hasPicks = (m: Match) => picks.some((p) => p.match_id === m.id && p.pick);
   const missingFor = (m: Match) =>
-    m.status === "scheduled" ? missingPickers(m, players, picks).length : undefined;
+    m.status === "scheduled" && hasPicks(m)
+      ? missingPickers(m, players, picks).length
+      : undefined;
 
   const filtered = applyFilter(matches, f);
 
