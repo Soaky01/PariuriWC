@@ -1,5 +1,5 @@
 import { cache } from "react";
-import type { KoPickRow, Pick, Player } from "@/lib/types";
+import type { KoPickRow, Match, Pick, Player } from "@/lib/types";
 import {
   fetchKnockoutFixtures,
   ROUND_ORDER,
@@ -139,6 +139,29 @@ export function activeRoundKey(
     if (real.some((f) => f.roundKey === ROUND_ORDER[i])) return ROUND_ORDER[i];
   }
   return null;
+}
+
+/**
+ * Adapt a knockout fixture to the group-stage `Match` shape, so features built
+ * for group matches (e.g. the correct-score board) work on knockout ties too.
+ * Score is the 90-minute regulation score — the site's betting convention.
+ */
+export function knockoutFixtureToMatch(f: KnockoutFixture): Match {
+  return {
+    id: f.id,
+    kickoff_at: f.kickoff,
+    home: f.home.label,
+    away: f.away.label,
+    group_label: null,
+    stage: f.stage,
+    home_goals: f.homeGoals90,
+    away_goals: f.awayGoals90,
+    status: f.status,
+    outcome: f.outcome,
+    result_source: null,
+    provider_fixture_id: f.id,
+    minute: f.minute,
+  };
 }
 
 /** Rounds that have at least one real fixture, in bracket order — for the

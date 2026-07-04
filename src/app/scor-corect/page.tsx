@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getMatches, getPlayers } from "@/lib/dal/data";
+import { getKnockoutFixtures, knockoutFixtureToMatch } from "@/lib/dal/knockout";
 import { ScoreBetsBoard } from "@/components/score/score-bets-board";
 import { LiveRefresher } from "@/components/live/live-refresher";
 
@@ -7,7 +8,14 @@ export const revalidate = 60;
 export const metadata: Metadata = { title: "Scor corect — CM 2026 × Ciucu" };
 
 export default async function ScorCorectPage() {
-  const [matches, players] = await Promise.all([getMatches(), getPlayers()]);
+  const [groupMatches, players, fixtures] = await Promise.all([
+    getMatches(),
+    getPlayers(),
+    getKnockoutFixtures(),
+  ]);
+  // Knockout ties (both teams known) become bettable too, adapted to Match shape.
+  const koMatches = fixtures.filter((f) => f.bothReal).map(knockoutFixtureToMatch);
+  const matches = [...groupMatches, ...koMatches];
   const hasLive = matches.some((m) => m.status === "live");
 
   return (

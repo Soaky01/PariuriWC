@@ -348,7 +348,7 @@ function PotCard({
       {/* header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-bg-2 px-4 py-3">
         <Link
-          href={`/meci/${match.id}`}
+          href={match.stage === "group" ? `/meci/${match.id}` : `/eliminatorii/${match.id}`}
           className="flex min-w-0 items-center gap-2 font-display text-lg font-bold uppercase tracking-tight hover:text-lime"
         >
           <span aria-hidden>{flag(match.home)}</span>
