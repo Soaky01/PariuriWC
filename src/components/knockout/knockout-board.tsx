@@ -20,6 +20,11 @@ function aiPick(f: KnockoutFixture): Pick {
   return f.favorite ?? "1";
 }
 
+/** Decimal odds in Romanian format ("1,71"). */
+function fmtCote(n: number): string {
+  return n.toFixed(2).replace(".", ",");
+}
+
 export function KnockoutBoard({
   players,
   fixtures,
@@ -106,6 +111,14 @@ export function KnockoutBoard({
           </p>
         )}
       </section>
+
+      {/* cote legend */}
+      <p className="flex items-center gap-2 border border-red/40 bg-red/[0.06] px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-red clip-chip">
+        <span className="font-bold tabular">SUPERBET</span>
+        <span className="text-ink-dim">
+          Cifrele roșii sunt cotele Superbet (rezultat final, 90 min) — orientative.
+        </span>
+      </p>
 
       {real.length === 0 ? (
         <p className="font-mono text-sm text-ink-faint">
@@ -284,6 +297,16 @@ function FixturePickCard({
               <span className="font-mono text-[10px] font-bold opacity-80">
                 {pick}
               </span>
+              {f.odds && (
+                <span
+                  className={cn(
+                    "font-mono text-[11px] font-bold tabular",
+                    selected ? "opacity-90" : "text-red"
+                  )}
+                >
+                  {fmtCote(f.odds[pick])}
+                </span>
+              )}
             </button>
           );
         })}

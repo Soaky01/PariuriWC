@@ -231,6 +231,9 @@ export interface KnockoutFixture {
   outcome: Pick | null;
   /** Bookmaker favorite at 90' (1/X/2), used for the AI player's pick. */
   favorite: Pick | null;
+  /** Decimal (European) odds per 1/X/2 — the "cote", from the market moneyline
+   *  (DraftKings via ESPN). Null when the fixture has no odds yet. */
+  odds: Record<Pick, number> | null;
 }
 
 interface EspnScoringDetail {
@@ -277,6 +280,26 @@ function impliedProb(odds?: string): number {
   const n = parseInt(odds, 10);
   if (!Number.isFinite(n) || n === 0) return 0;
   return n < 0 ? -n / (-n + 100) : 100 / (n + 100);
+}
+
+/** American odds ("+450", "-140") -> decimal ("cote"), or null. */
+function americanToDecimal(odds?: string): number | null {
+  if (!odds) return null;
+  const n = parseInt(odds, 10);
+  if (!Number.isFinite(n) || n === 0) return null;
+  return n > 0 ? 1 + n / 100 : 1 + 100 / -n;
+}
+
+/** Decimal 1/X/2 odds from the moneyline (close, falling back to open). Null
+ *  unless all three are present. */
+function decimalOddsFrom(odds?: EspnOdds): Record<Pick, number> | null {
+  const ml = odds?.moneyline;
+  if (!ml) return null;
+  const h = americanToDecimal(ml.home?.close?.odds ?? ml.home?.open?.odds);
+  const d = americanToDecimal(ml.draw?.close?.odds ?? ml.draw?.open?.odds);
+  const a = americanToDecimal(ml.away?.close?.odds ?? ml.away?.open?.odds);
+  if (h == null || d == null || a == null) return null;
+  return { "1": h, X: d, "2": a };
 }
 
 /** The favored 1/X/2 outcome from the moneyline, or null if no odds. */
@@ -387,6 +410,7 @@ export async function fetchKnockoutFixtures(opts?: {
         minute: status === "live" ? liveClock(e.status) : null,
         outcome,
         favorite: favoriteFromOdds(comp.odds?.[0]),
+        odds: decimalOddsFrom(comp.odds?.[0]),
       });
     }
 

@@ -7,6 +7,8 @@ import {
   type KnockoutFixture,
   type KnockoutRoundKey,
 } from "@/lib/providers/espn-knockout";
+import { superbetOdds } from "@/lib/data/superbet-odds";
+import { teamSlug } from "@/lib/utils/teams";
 import { supabaseEnabled } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -14,10 +16,27 @@ import { createClient } from "@/lib/supabase/server";
 // pairing with the client auto-refresh during live matches.
 const KO_REVALIDATE = 60;
 
+const ALL_PICKS: Pick[] = ["1", "X", "2"];
+
+/**
+ * Overlay hand-entered Superbet cote on a fixture when we have them: the shown
+ * odds become Superbet's, and the AI's favorite is realigned to the shortest of
+ * those cote so the board and the AI agree. Ties without Superbet odds keep the
+ * live market odds (DraftKings via ESPN).
+ */
+function applySuperbet(f: KnockoutFixture): KnockoutFixture {
+  if (!f.bothReal) return f;
+  const sb = superbetOdds(teamSlug(f.home.label), teamSlug(f.away.label));
+  if (!sb) return f;
+  const favorite = ALL_PICKS.reduce((a, b) => (sb[b] < sb[a] ? b : a), "1" as Pick);
+  return { ...f, odds: sb, favorite };
+}
+
 /** Knockout fixtures from ESPN, deduped per request. Empty array on any error
  *  (the UI then shows the "not available yet" state — never blank/broken). */
 export const getKnockoutFixtures = cache(async (): Promise<KnockoutFixture[]> => {
-  return fetchKnockoutFixtures({ revalidate: KO_REVALIDATE });
+  const fixtures = await fetchKnockoutFixtures({ revalidate: KO_REVALIDATE });
+  return fixtures.map(applySuperbet);
 });
 
 /**
