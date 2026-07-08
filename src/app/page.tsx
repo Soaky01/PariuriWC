@@ -8,7 +8,7 @@ import {
   type KnockoutFixture,
 } from "@/lib/dal/knockout";
 import { ChampionBoard } from "@/components/champions/champion-board";
-import { KnockoutStandings } from "@/components/knockout/knockout-standings";
+import { KnockoutRace } from "@/components/knockout/knockout-race";
 import { KnockoutFeatured } from "@/components/knockout/knockout-featured";
 import { PhaseSwitch } from "@/components/ui/phase-switch";
 import {
@@ -50,8 +50,8 @@ export default async function HomePage() {
 
   const koStarted = knockoutStarted(fixtures);
   const koActiveKey = activeRoundKey(fixtures);
-  const koActiveRound =
-    roundsWithFixtures(fixtures).find((r) => r.key === koActiveKey) ?? null;
+  const koRounds = roundsWithFixtures(fixtures);
+  const koActiveRound = koRounds.find((r) => r.key === koActiveKey) ?? null;
   const koLive = fixtures.some((f) => f.bothReal && f.status === "live");
   // The knockout games to surface first: live, then the soonest upcoming. If
   // none are pending (round between matches), fall back to the latest played.
@@ -212,11 +212,11 @@ export default async function HomePage() {
             {koStarted && koActiveKey ? (
               <PhaseSwitch
                 knockout={
-                  <KnockoutStandings
+                  <KnockoutRace
                     players={players}
                     fixtures={fixtures}
-                    roundKey={koActiveKey}
-                    roundLabel={koActiveRound?.title.toLowerCase()}
+                    rounds={koRounds}
+                    activeKey={koActiveKey}
                     compact
                   />
                 }
