@@ -19,15 +19,15 @@ import {
  * match grid (FIFA matches 73–102):
  *
  *   R16 (matches 89–96), each = the two R32 indices whose winners meet:
- *     M89 {4,7}  M90 {1,3}  M91 {11,12} M92 {9,8}
- *     M93 {2,5}  M94 {6,10} M95 {15,14} M96 {13,16}
+ *     M89 {4,7}  M90 {1,3}  M91 {2,5}  M92 {6,10}
+ *     M93 {11,12} M94 {9,8} M95 {15,14} M96 {13,16}
  *   QF  (97–100) = R16 numbers {89,90} {93,94} {91,92} {95,96}
  *   SF  (101,102) = QF {97,98} {99,100}
  *   Final = SF {101,102};  3rd place = the two SF losers.
  *
  * The bracket is split into two halves that only meet in the final:
- *   left  half (semifinal 101): R32 indices 4,7,1,3,2,5,6,10
- *   right half (semifinal 102): R32 indices 11,12,9,8,15,14,13,16
+ *   left  half (semifinal 101): R32 indices 4,7,1,3,11,12,9,8
+ *   right half (semifinal 102): R32 indices 2,5,6,10,15,14,13,16
  *
  * France (R32 index 7) therefore sits on the left and meets the winner of the
  * Germany/Paraguay tie (index 4) in the Round of 16 — matching the official draw.
@@ -37,10 +37,10 @@ import {
 const R16_FEEDERS: [number, number][] = [
   [4, 7], // M89
   [1, 3], // M90
-  [11, 12], // M91
-  [9, 8], // M92
-  [2, 5], // M93
-  [6, 10], // M94
+  [2, 5], // M91
+  [6, 10], // M92
+  [11, 12], // M93
+  [9, 8], // M94
   [15, 14], // M95
   [13, 16], // M96
 ];
@@ -61,10 +61,10 @@ const SF_FEEDERS: [number, number][] = [
 const R16_DATES = [
   "2026-07-04", // M89
   "2026-07-04", // M90
-  "2026-07-06", // M91
-  "2026-07-06", // M92
-  "2026-07-05", // M93
-  "2026-07-05", // M94
+  "2026-07-05", // M91
+  "2026-07-05", // M92
+  "2026-07-06", // M93
+  "2026-07-06", // M94
   "2026-07-07", // M95
   "2026-07-07", // M96
 ];

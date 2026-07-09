@@ -25,13 +25,13 @@ export const metadata: Metadata = { title: "Eliminatorii — CM 2026 × Ciucu" }
 type ColKey = "r32" | "r16" | "qf" | "sf";
 const ORDER = {
   left: {
-    r32: [4, 7, 1, 3, 2, 5, 6, 10],
+    r32: [4, 7, 1, 3, 11, 12, 9, 8],
     r16: [1, 2, 5, 6], // M89, M90, M93, M94
     qf: [1, 2], // M97, M98
     sf: [1], // M101
   },
   right: {
-    r32: [11, 12, 9, 8, 15, 14, 13, 16],
+    r32: [2, 5, 6, 10, 15, 14, 13, 16],
     r16: [3, 4, 7, 8], // M91, M92, M95, M96
     qf: [3, 4], // M99, M100
     sf: [2], // M102
